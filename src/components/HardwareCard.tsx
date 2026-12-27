@@ -39,7 +39,7 @@ export function HardwareCard({
       <Link
         href={`/prebuilds/${slug}`}
         prefetch={true}
-        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#0E0F12]/15 bg-white shadow-[0_2px_10px_rgba(14,15,18,0.03)] transition-[border-color,box-shadow] duration-300 hover:border-[#0E0F12]/35 hover:shadow-[0_20px_48px_rgba(14,15,18,0.10)] ${
+        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#0E0F12]/20 bg-white shadow-[0_8px_24px_rgba(14,15,18,0.05)] transition-[border-color,box-shadow] duration-300 hover:border-[#0E0F12]/50 hover:shadow-[0_24px_56px_rgba(14,15,18,0.12)] ${
         isHorizontal ? "gap-6 p-5 pb-12 sm:flex-row sm:items-stretch" : "p-6 pb-14"
       }`}
     >
@@ -81,7 +81,7 @@ export function HardwareCard({
           <CardTop id={id} badge={badge} flagship={flagship} />
 
           {/* Vertical Center Stage */}
-          <div className="my-5 flex h-[240px] items-center justify-center overflow-hidden rounded-xl bg-[#F8F9FA] p-4">
+          <div className="my-5 flex h-[260px] items-center justify-center overflow-hidden rounded-xl border border-[#0E0F12]/[0.08] bg-gradient-to-b from-[#F4F5F7] to-[#EAECEF] p-4">
             {imgFailed ? (
               <span className="font-mono text-[11px] text-[#52525B]">
                 {name}
@@ -95,7 +95,7 @@ export function HardwareCard({
                 decoding="async"
                 onError={() => setImgFailed(true)}
                 style={{ viewTransitionName: `pc-hero-${slug}` }}
-                className="h-full max-h-[206px] w-full object-contain drop-shadow-[0_16px_22px_rgba(14,15,18,0.14)]"
+                className="h-full max-h-[224px] w-full object-contain drop-shadow-[0_18px_28px_rgba(14,15,18,0.18)]"
               />
             )}
           </div>

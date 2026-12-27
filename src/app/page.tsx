@@ -553,26 +553,26 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          CHAPTER 02 — FLAGSHIP SYSTEMS STAGE (Refined Light Studio Showcase)
+          CHAPTER 02 — FLAGSHIP SYSTEMS STAGE (Solid Studio Architectural Stage)
          ===================================================================== */}
       <section
         ref={lineupRef}
         id="lineup"
-        className="relative flex min-h-screen flex-col justify-center overflow-hidden border-t border-[#09090B]/[0.08] bg-[#F5F6F8] py-28 text-[#09090B] lg:py-32"
+        className="relative flex min-h-screen flex-col justify-center overflow-hidden border-t border-[#09090B]/15 bg-[#F2F3F5] py-20 text-[#09090B] lg:py-24"
       >
         <div className="relative z-10 mx-auto w-full max-w-[1480px] px-6 md:px-10 lg:px-12">
           {/* Header + Single-Row Underlined System Switcher */}
-          <div className="flex flex-col items-start justify-between gap-8 border-b border-[#09090B]/12 pb-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col items-start justify-between gap-8 border-b-2 border-[#09090B] pb-6 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-[12px] font-bold tracking-[0.06em] text-[#E11D48]">
+              <p className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#E11D48]">
                 02 / Flagship Systems
               </p>
-              <h2 className="mt-2.5 text-[clamp(2.2rem,3.8vw,3.4rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#09090B]">
+              <h2 className="mt-2 text-[clamp(2.4rem,4.2vw,3.75rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#09090B]">
                 Pick your architecture.
               </h2>
             </div>
 
-            <div className="flex w-full gap-2 overflow-x-auto pb-1 lg:w-auto lg:gap-6 lg:pb-0">
+            <div className="flex w-full gap-2 overflow-x-auto pb-1 lg:w-auto lg:gap-7 lg:pb-0">
               {PREBUILDS_DATA.map((rig, idx) => {
                 const active = idx === activeRigIdx;
                 return (
@@ -580,13 +580,13 @@ export default function HomePage() {
                     key={rig.slug}
                     type="button"
                     onClick={() => setActiveRigIdx(idx)}
-                    className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-3 text-left text-[13.5px] font-semibold transition-colors ${
+                    className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-3 text-left text-[14px] font-bold transition-colors ${
                       active
                         ? "text-[#09090B]"
                         : "text-[#52525B] hover:text-[#09090B]"
                     }`}
                   >
-                    <span className="mr-2 font-mono text-[11px] font-bold text-[#E11D48]">
+                    <span className="mr-2 font-mono text-[11.5px] font-bold text-[#E11D48]">
                       0{idx + 1}
                     </span>
                     {rig.name}
@@ -598,7 +598,7 @@ export default function HomePage() {
                           stiffness: 400,
                           damping: 32,
                         }}
-                        className="absolute inset-x-0 bottom-0 h-[2px] bg-[#E11D48]"
+                        className="absolute inset-x-0 -bottom-[2px] h-[3px] bg-[#E11D48]"
                       />
                     )}
                   </button>
@@ -608,7 +608,7 @@ export default function HomePage() {
           </div>
 
           {/* 2-Column Connected Product Stage */}
-          <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="mt-12 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Left Live Spec Panel */}
             <div className="lg:col-span-5">
               <AnimatePresence mode="wait">
@@ -620,61 +620,61 @@ export default function HomePage() {
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-[12px] font-bold text-[#E11D48]">
+                    <span className="font-mono text-[12.5px] font-bold text-[#E11D48]">
                       {activeRig.id}
                     </span>
-                    <span className="rounded-full border border-[#09090B]/15 bg-white px-3 py-0.5 font-mono text-[11px] font-bold text-[#09090B]">
+                    <span className="rounded-full border border-[#09090B]/20 bg-white px-3 py-1 font-mono text-[11px] font-bold text-[#09090B] shadow-sm">
                       {activeRig.badge}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-[clamp(2rem,3vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#09090B]">
+                  <h3 className="mt-4 text-[clamp(2.2rem,3.4vw,3.1rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#09090B]">
                     {activeRig.name}
                   </h3>
 
-                  <p className="mt-4 max-w-[42ch] text-[16px] leading-[1.65] text-[#27272A]">
+                  <p className="mt-4 max-w-[42ch] text-[16.5px] leading-[1.6] text-[#18181B]">
                     {activeRig.tagline}
                   </p>
 
                   {/* Spec Lines */}
-                  <div className="mt-7 space-y-3 border-y border-[#09090B]/12 py-6">
+                  <div className="mt-7 space-y-3 border-y border-[#09090B]/20 py-5">
                     {activeRig.cardSpecs.map((spec) => (
                       <div
                         key={spec}
-                        className="flex items-center gap-3 text-[15px] font-medium text-[#09090B]"
+                        className="flex items-center gap-3 text-[15.5px] font-semibold text-[#09090B]"
                       >
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D48]" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#E11D48]" />
                         <span>{spec}</span>
                       </div>
                     ))}
                   </div>
 
                   {/* Live Acoustic / Thermal / Power Mini Bento */}
-                  <div className="mt-7 grid grid-cols-3 gap-3">
-                    <div className="rounded-xl border border-[#09090B]/10 bg-white p-3.5 shadow-sm">
-                      <Volume2 className="h-4 w-4 text-[#E11D48]" />
-                      <p className="mt-2 text-[19px] font-bold text-[#09090B] tabular-nums">
+                  <div className="mt-6 grid grid-cols-3 gap-3.5">
+                    <div className="rounded-2xl border border-[#09090B]/15 bg-white p-4 shadow-[0_6px_18px_rgba(9,9,11,0.05)]">
+                      <Volume2 className="h-4.5 w-4.5 text-[#E11D48]" />
+                      <p className="mt-2.5 text-[21px] font-bold text-[#09090B] tabular-nums">
                         {activeRig.acousticDba} dBA
                       </p>
-                      <p className="text-[11.5px] font-medium text-[#3F3F46]">
+                      <p className="text-[12px] font-medium text-[#3F3F46]">
                         Noise floor
                       </p>
                     </div>
-                    <div className="rounded-xl border border-[#09090B]/10 bg-white p-3.5 shadow-sm">
-                      <Gauge className="h-4 w-4 text-[#E11D48]" />
-                      <p className="mt-2 text-[19px] font-bold text-[#09090B] tabular-nums">
+                    <div className="rounded-2xl border border-[#09090B]/15 bg-white p-4 shadow-[0_6px_18px_rgba(9,9,11,0.05)]">
+                      <Gauge className="h-4.5 w-4.5 text-[#E11D48]" />
+                      <p className="mt-2.5 text-[21px] font-bold text-[#09090B] tabular-nums">
                         {activeRig.peakTempC}°C
                       </p>
-                      <p className="text-[11.5px] font-medium text-[#3F3F46]">
+                      <p className="text-[12px] font-medium text-[#3F3F46]">
                         Peak load
                       </p>
                     </div>
-                    <div className="rounded-xl border border-[#09090B]/10 bg-white p-3.5 shadow-sm">
-                      <Zap className="h-4 w-4 text-[#E11D48]" />
-                      <p className="mt-2 text-[19px] font-bold text-[#09090B] tabular-nums">
+                    <div className="rounded-2xl border border-[#09090B]/15 bg-white p-4 shadow-[0_6px_18px_rgba(9,9,11,0.05)]">
+                      <Zap className="h-4.5 w-4.5 text-[#E11D48]" />
+                      <p className="mt-2.5 text-[21px] font-bold text-[#09090B] tabular-nums">
                         {activeRig.powerDrawW}W
                       </p>
-                      <p className="text-[11.5px] font-medium text-[#3F3F46]">
+                      <p className="text-[12px] font-medium text-[#3F3F46]">
                         Draw peak
                       </p>
                     </div>
@@ -683,10 +683,10 @@ export default function HomePage() {
                   {/* Price & CTAs */}
                   <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
                     <div>
-                      <p className="font-mono text-[11px] font-semibold text-[#3F3F46]">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#3F3F46]">
                         Starting at (incl. GST)
                       </p>
-                      <p className="text-[34px] font-bold tracking-[-0.025em] text-[#09090B] tabular-nums">
+                      <p className="text-[38px] font-bold leading-tight tracking-[-0.03em] text-[#09090B] tabular-nums">
                         {formatINR(activeRig.slug, activeRig.basePrice)}
                       </p>
                     </div>
@@ -694,13 +694,13 @@ export default function HomePage() {
                     <div className="flex flex-wrap items-center gap-3">
                       <Link
                         href={`/prebuilds/${activeRig.slug}`}
-                        className="inline-flex h-12 items-center justify-center rounded-full bg-[#09090B] px-6 text-[14px] font-bold text-white transition-transform hover:scale-[1.02]"
+                        className="inline-flex h-12 items-center justify-center rounded-full bg-[#09090B] px-7 text-[14.5px] font-bold text-white shadow-[0_10px_24px_rgba(9,9,11,0.18)] transition-transform hover:scale-[1.02]"
                       >
                         Inspect build
                       </Link>
                       <a
                         href="#architecture"
-                        className="inline-flex h-12 items-center justify-center rounded-full border border-[#09090B]/20 bg-white px-5 text-[14px] font-semibold text-[#09090B] transition-colors hover:border-[#09090B]"
+                        className="inline-flex h-12 items-center justify-center rounded-full border border-[#09090B]/25 bg-white px-5 text-[14px] font-semibold text-[#09090B] transition-colors hover:border-[#09090B]"
                       >
                         View teardown
                       </a>
@@ -710,9 +710,23 @@ export default function HomePage() {
               </AnimatePresence>
             </div>
 
-            {/* Right Clean White Studio Stage */}
+            {/* Right Grounded High-Impact Studio Stage */}
             <div className="flex items-center justify-center lg:col-span-7">
-              <div className="relative flex h-[380px] w-full items-center justify-center rounded-3xl border border-[#09090B]/10 bg-white p-8 shadow-[0_20px_50px_rgba(9,9,11,0.06)] sm:h-[460px] lg:h-[520px]">
+              <div className="relative flex h-[430px] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#09090B]/15 bg-gradient-to-b from-white to-[#EAECEF] p-6 shadow-[0_24px_60px_rgba(9,9,11,0.09)] sm:h-[500px] lg:h-[580px]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-6 top-5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#52525B]"
+                >
+                  {activeRig.id} // Studio Render
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-6 top-5 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#09090B]"
+                >
+                  <span className="h-2 w-2 rounded-full bg-[#E11D48]" />
+                  In Stock · Custom Built
+                </span>
+
                 <motion.div
                   style={
                     prefersReducedMotion
@@ -728,12 +742,12 @@ export default function HomePage() {
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 1.03, y: -14 }}
                       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      className="flex h-full w-full items-center justify-center"
+                      className="flex h-full w-full items-center justify-center p-4"
                     >
                       <StudioImage
                         src={activeRig.image}
                         alt={activeRig.name}
-                        className="max-h-full w-full object-contain drop-shadow-[0_28px_48px_rgba(9,9,11,0.16)]"
+                        className="max-h-[92%] w-full object-contain drop-shadow-[0_34px_56px_rgba(9,9,11,0.24)]"
                       />
                     </motion.div>
                   </AnimatePresence>
@@ -750,20 +764,20 @@ export default function HomePage() {
       <section
         ref={teardownRef}
         id="architecture"
-        className="relative flex min-h-screen flex-col justify-center bg-white py-28 lg:py-32"
+        className="relative flex min-h-screen flex-col justify-center border-t border-[#09090B]/15 bg-white py-20 lg:py-24"
       >
         <div className="mx-auto w-full max-w-[1480px] px-6 md:px-10 lg:px-12">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b-2 border-[#09090B] pb-6">
             <div>
-              <p className="font-mono text-[12px] font-bold tracking-[0.06em] text-[#E11D48]">
+              <p className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#E11D48]">
                 03 / Internal Teardown
               </p>
-              <h2 className="mt-2.5 text-[clamp(2.2rem,3.6vw,3.2rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#09090B]">
+              <h2 className="mt-2 text-[clamp(2.4rem,4.2vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#09090B]">
                 Engineered from the inside out.
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#09090B]/15 bg-[#F3F4F6] px-4 py-2 text-[13px] font-semibold text-[#09090B]">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#09090B]/20 bg-[#F2F3F5] px-4 py-2 text-[13px] font-bold text-[#09090B] shadow-sm">
               <Cpu className="h-4 w-4 text-[#E11D48]" />
               <span>Inspecting: {activeRig.name}</span>
             </div>
@@ -780,10 +794,10 @@ export default function HomePage() {
                     type="button"
                     onClick={() => setActiveZoneIdx(idx)}
                     onMouseEnter={() => setActiveZoneIdx(idx)}
-                    className={`relative w-full cursor-pointer rounded-2xl border p-5 text-left transition-all ${
+                    className={`relative w-full cursor-pointer rounded-2xl border-2 p-5 text-left transition-all ${
                       active
-                        ? "border-[#09090B] bg-[#09090B] text-white shadow-[0_18px_40px_rgba(9,9,11,0.16)]"
-                        : "border-[#09090B]/12 bg-[#F8F9FA] text-[#09090B] hover:border-[#09090B]/35 hover:bg-white"
+                        ? "border-[#09090B] bg-[#09090B] text-white shadow-[0_20px_44px_rgba(9,9,11,0.20)]"
+                        : "border-[#09090B]/15 bg-[#F4F5F7] text-[#09090B] hover:border-[#09090B]/40 hover:bg-white"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-4">
@@ -841,10 +855,10 @@ export default function HomePage() {
             {/* Right Blueprint Exploded Diagram with Live Animated SVG Connector */}
             <div className="lg:col-span-7">
               <div
-                className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#09090B]/12 bg-[#F3F4F6] p-6 sm:p-10"
+                className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#09090B]/18 bg-[#F2F3F5] p-6 shadow-[0_24px_60px_rgba(9,9,11,0.08)] sm:p-10"
                 style={{
                   backgroundImage:
-                    "radial-gradient(rgba(9,9,11,0.10) 1px, transparent 1px)",
+                    "radial-gradient(rgba(9,9,11,0.13) 1px, transparent 1px)",
                   backgroundSize: "22px 22px",
                 }}
               >
@@ -939,20 +953,20 @@ export default function HomePage() {
          ===================================================================== */}
       <section
         id="builds"
-        className="flex min-h-screen flex-col justify-center border-t border-[#09090B]/10 bg-[#F3F4F6] py-28 lg:py-32"
+        className="flex min-h-screen flex-col justify-center border-t border-[#09090B]/15 bg-[#F2F3F5] py-20 lg:py-24"
       >
-        <div className="mx-auto flex w-full max-w-[1480px] flex-col gap-12 px-6 md:px-10 lg:px-12">
-          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="mx-auto flex w-full max-w-[1480px] flex-col gap-10 px-6 md:px-10 lg:px-12">
+          <div className="flex flex-col items-start justify-between gap-6 border-b-2 border-[#09090B] pb-6 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-[12px] font-bold tracking-[0.06em] text-[#E11D48]">
+              <p className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#E11D48]">
                 04 / Signature Catalog
               </p>
-              <h2 className="mt-2.5 text-[clamp(2.2rem,3.6vw,3.2rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#09090B]">
+              <h2 className="mt-2 text-[clamp(2.4rem,4.2vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#09090B]">
                 Curated for peak workloads.
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 rounded-full border border-[#09090B]/15 bg-white p-1.5 shadow-sm sm:flex-nowrap">
+            <div className="flex flex-wrap items-center gap-1 rounded-full border border-[#09090B]/20 bg-white p-1.5 shadow-sm sm:flex-nowrap">
               {FILTER_TABS.map((tab) => {
                 const isActive = activeFilter === tab;
                 return (
@@ -1014,7 +1028,7 @@ export default function HomePage() {
           </div>
 
           {/* Strong Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#09090B]/12 bg-white px-6 py-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-[#09090B]/15 bg-white px-7 py-5 shadow-[0_12px_30px_rgba(9,9,11,0.06)]">
             <p className="text-[15px] font-medium text-[#27272A]">
               Want custom components, water-cooling, or studio color matching?
             </p>
@@ -1042,26 +1056,26 @@ export default function HomePage() {
          ===================================================================== */}
       <section
         id="telemetry"
-        className="flex min-h-[92vh] flex-col justify-center border-t border-[#09090B]/[0.08] bg-white py-28 text-[#09090B] lg:py-32"
+        className="flex min-h-[90vh] flex-col justify-center border-t border-[#09090B]/15 bg-white py-20 text-[#09090B] lg:py-24"
       >
         <div className="mx-auto grid w-full max-w-[1480px] grid-cols-1 items-center gap-12 px-6 md:px-10 lg:grid-cols-12 lg:gap-16 lg:px-12">
           {/* Left Narrative & Key Proof */}
           <div className="flex flex-col gap-8 lg:col-span-5">
             <div>
-              <p className="font-mono text-[12px] font-bold tracking-[0.06em] text-[#E11D48]">
+              <p className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#E11D48]">
                 05 / The Workshop Standard
               </p>
-              <h2 className="mt-2.5 text-[clamp(2.2rem,3.6vw,3.2rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#09090B]">
+              <h2 className="mt-2 text-[clamp(2.4rem,4.2vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#09090B]">
                 Tested to the limit before it ships.
               </h2>
-              <p className="mt-4 text-[16px] leading-[1.65] text-[#27272A]">
+              <p className="mt-5 text-[16.5px] leading-[1.6] text-[#18181B]">
                 Every GAMERZWORKSHOP rig is hand-built by a single lead
                 technician, soaked for 24 continuous hours, and delivered with a
                 signed thermal and acoustic certification report.
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 border-t border-[#09090B]/12 pt-7">
+            <div className="grid grid-cols-3 gap-4 border-t-2 border-[#09090B] pt-6">
               <div>
                 <p className="text-[28px] font-bold tracking-[-0.02em] text-[#09090B] tabular-nums">
                   24H
@@ -1090,7 +1104,7 @@ export default function HomePage() {
           </div>
 
           {/* Right Crisp White Telemetry Lab Card */}
-          <div className="rounded-3xl border border-[#09090B]/12 bg-[#F8F9FA] p-6 shadow-[0_20px_50px_rgba(9,9,11,0.06)] sm:p-8 lg:col-span-7">
+          <div className="rounded-3xl border-2 border-[#09090B]/15 bg-[#F4F5F7] p-6 shadow-[0_24px_60px_rgba(9,9,11,0.09)] sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#09090B]/10 pb-5">
               <div className="flex items-center gap-2.5">
                 <span className="h-2 w-2 rounded-full bg-[#E11D48]" />
