@@ -51,8 +51,8 @@ const TEARDOWN_PARTS = [
     metric: "24 dBA floor",
     summary:
       "High-density micro-fin copper loop drawing heat directly away from sustained multi-core loads.",
-    pinX: 37,
-    pinY: 44,
+    pinX: 36,
+    pinY: 47,
   },
   {
     id: "board",
@@ -360,41 +360,45 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          2. INTERACTIVE EXPLODED TEARDOWN — Full-Bleed Studio Canvas
+          2. INTERACTIVE EXPLODED TEARDOWN — Full-Frame Single-Viewport Canvas
          ===================================================================== */}
       <section
         ref={teardownRef}
         id="architecture"
-        className="w-full bg-[#ECEFF2] py-20 lg:py-28"
+        className="flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#EEF0F5] pb-7 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-8 lg:pt-24"
       >
-        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
-          <div className="mx-auto max-w-[700px] text-center">
-            <h2 className="text-[clamp(2.2rem,4vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B]">
-              Every millimeter, accounted for.
-            </h2>
-            <p className="mt-4 text-[17px] leading-[1.6] text-[#3F3F46]">
-              Select any point on the teardown to inspect how airflow, cooling,
-              and power come together inside a single enclosure.
-            </p>
-          </div>
+        <div className="mx-auto w-full max-w-[1440px] shrink-0 px-6 text-center md:px-10 lg:px-12">
+          <h2 className="text-[clamp(1.8rem,3.1vw,2.75rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B]">
+            Every millimeter, accounted for.
+          </h2>
+          <p className="mx-auto mt-2 max-w-[58ch] text-[15px] leading-[1.5] text-[#3F3F46]">
+            Select any point on the teardown to inspect airflow, cooling, and
+            power inside a single enclosure.
+          </p>
         </div>
 
-        {/* Seamless Panoramic Exploded Studio Photograph — Zero Box Border */}
+        {/* Flex-1 Auto-Fitted Panoramic Exploded Photograph — Fits Entirely in One Frame */}
         <motion.div
           style={prefersReducedMotion ? undefined : { scale: teardownScale }}
-          className="relative mx-auto mt-8 w-full max-w-[1520px] px-2 will-change-transform sm:px-6 lg:mt-10"
+          className="relative flex min-h-0 flex-1 items-center justify-center px-4 py-3 will-change-transform sm:px-8 lg:py-4"
         >
-          <div className="relative aspect-[16/9] w-full overflow-hidden">
+          <div className="relative aspect-[16/9] h-full max-h-full w-full max-w-full sm:w-auto">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/exploded-light.jpg"
               alt="Exploded industrial design teardown of a GAMERZWORKSHOP custom PC"
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover"
+              style={{
+                maskImage:
+                  "radial-gradient(ellipse 92% 92% at 50% 50%, black 76%, transparent 100%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 92% 92% at 50% 50%, black 76%, transparent 100%)",
+              }}
+              className="h-full w-full object-contain"
             />
 
-            {/* Precision-Aligned Interactive Pins (Zero Ugly Diagonal Lines) */}
+            {/* Precision-Aligned Interactive Pins */}
             {TEARDOWN_PARTS.map((part) => {
               const active = part.id === activePartId;
               return (
@@ -406,7 +410,7 @@ export default function HomePage() {
                   onClick={() => setActivePartId(part.id)}
                   onMouseEnter={() => setActivePartId(part.id)}
                   style={{ left: `${part.pinX}%`, top: `${part.pinY}%` }}
-                  className="group absolute z-20 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC1F3B]"
+                  className="group absolute z-20 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC1F3B]"
                 >
                   <span
                     className={`absolute inset-0 rounded-full transition-all duration-300 ${
@@ -426,8 +430,8 @@ export default function HomePage() {
           </div>
         </motion.div>
 
-        {/* Clean Single-Line Selector + Seamless Active Readout (No Heavy Boxes) */}
-        <div className="mx-auto mt-6 max-w-[1280px] px-6 md:px-10 lg:px-12">
+        {/* Compact Single-Row Selector + Active Readout Anchored Inside the Same Frame */}
+        <div className="mx-auto w-full max-w-[1280px] shrink-0 px-6 md:px-10 lg:px-12">
           <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 border-b border-[#0A0A0B]/12 lg:flex-nowrap">
             {TEARDOWN_PARTS.map((part) => {
               const active = part.id === activePartId;
@@ -436,14 +440,14 @@ export default function HomePage() {
                   key={part.id}
                   type="button"
                   onClick={() => setActivePartId(part.id)}
-                  className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-4 text-[13.5px] font-medium transition-colors ${
+                  className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-3 text-[13px] font-medium transition-colors ${
                     active
                       ? "font-semibold text-[#0A0A0B]"
                       : "text-[#52525B] hover:text-[#0A0A0B]"
                   }`}
                 >
                   <span
-                    className={`mr-1.5 font-mono text-[11.5px] tabular-nums ${
+                    className={`mr-1.5 font-mono text-[11px] tabular-nums ${
                       active ? "text-[#DC1F3B]" : "text-[#71717A]"
                     }`}
                   >
@@ -469,21 +473,21 @@ export default function HomePage() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activePart.id}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto mt-7 flex max-w-[780px] flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto mt-3.5 flex max-w-[900px] flex-col items-center justify-between gap-2 text-center sm:flex-row sm:gap-6 sm:text-left"
             >
-              <div>
-                <p className="text-[19px] font-semibold tracking-[-0.015em] text-[#0A0A0B]">
+              <div className="flex flex-col items-center gap-1 sm:flex-row sm:items-baseline sm:gap-3">
+                <p className="shrink-0 text-[15px] font-semibold text-[#0A0A0B]">
                   {activePart.label}
                 </p>
-                <p className="mt-1.5 max-w-[54ch] text-[15px] leading-[1.6] text-[#3F3F46]">
+                <p className="text-[14px] leading-[1.45] text-[#3F3F46]">
                   {activePart.summary}
                 </p>
               </div>
-              <p className="shrink-0 font-mono text-[14px] font-semibold text-[#DC1F3B] tabular-nums">
+              <p className="shrink-0 font-mono text-[13px] font-semibold text-[#DC1F3B] tabular-nums">
                 {activePart.metric}
               </p>
             </motion.div>
