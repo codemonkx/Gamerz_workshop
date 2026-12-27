@@ -502,10 +502,10 @@ export default function HomePage() {
         id="craft"
         className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-white pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-12 lg:pt-24"
       >
-        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 md:px-10 lg:px-12">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-center px-6 md:px-10 lg:px-12">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="max-w-[20ch] text-[clamp(2.2rem,3.6vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0A0A0B]">
+              <h2 className="text-[clamp(2.2rem,3.6vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0A0A0B]">
                 Built from parts that outlast the trend.
               </h2>
             </div>
@@ -518,7 +518,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid flex-1 min-h-0 grid-cols-1 gap-7 md:grid-cols-3 lg:gap-9">
+          <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3 lg:gap-9">
             {COMPONENT_CRAFT.map((item, idx) => (
               <motion.article
                 key={item.label}
@@ -530,16 +530,16 @@ export default function HomePage() {
                   delay: idx * 0.07,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex min-h-0 flex-col"
+                className="group flex flex-col"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#ECEFF2] md:aspect-auto md:flex-1 md:min-h-0">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#ECEFF2]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.image}
                     alt={item.alt}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
                 <div className="shrink-0 pt-5">
