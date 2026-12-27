@@ -263,12 +263,10 @@ export default function StorePage() {
     <div className="space-y-6">
       {/* Category */}
       <div>
-        <p className="font-mono text-[10px] font-bold tracking-[0.08em] text-[#52525B]">
-          CATEGORY
-        </p>
+        <p className="text-[12px] font-semibold text-[#52525B]">Category</p>
         <div
           data-lenis-prevent
-          className="mt-3 flex max-h-[300px] flex-col gap-1 overflow-y-auto overscroll-contain pr-1"
+          className="mt-2.5 flex max-h-[300px] flex-col gap-0.5 overflow-y-auto overscroll-contain pr-1"
         >
           {STORE_CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
@@ -277,15 +275,15 @@ export default function StorePage() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-1.5 text-left text-[12.5px] transition-colors ${
+                className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-1.5 text-left text-[13px] transition-colors ${
                   active
-                    ? "bg-[#0E0F12] font-semibold text-white"
-                    : "text-[#52525B] hover:bg-[#F5F5F7] hover:text-[#0E0F12]"
+                    ? "bg-[#0A0A0B] font-semibold text-white"
+                    : "text-[#3F3F46] hover:bg-[#EAECEF] hover:text-[#0A0A0B]"
                 }`}
               >
                 <span>{cat}</span>
                 {active && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#E60000]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#DC1F3B]" />
                 )}
               </button>
             );
@@ -294,18 +292,16 @@ export default function StorePage() {
       </div>
 
       {/* Brand */}
-      <div className="border-t border-[#0E0F12]/10 pt-5">
-        <p className="font-mono text-[10px] font-bold tracking-[0.08em] text-[#52525B]">
-          PARTNER BRAND
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
+      <div className="border-t border-[#0A0A0B]/10 pt-5">
+        <p className="text-[12px] font-semibold text-[#52525B]">Brand</p>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
           <button
             type="button"
             onClick={() => setSelectedBrand("All")}
-            className={`cursor-pointer rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+            className={`cursor-pointer rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
               selectedBrand === "All"
-                ? "bg-[#0E0F12] text-white"
-                : "border border-[#0E0F12]/10 bg-[#F5F5F7] text-[#52525B] hover:text-[#0E0F12]"
+                ? "bg-[#0A0A0B] text-white"
+                : "bg-white text-[#3F3F46] hover:text-[#0A0A0B]"
             }`}
           >
             All
@@ -319,15 +315,12 @@ export default function StorePage() {
                 onClick={() =>
                   setSelectedBrand((prev) => (prev === b.id ? "All" : b.id))
                 }
-                className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+                className={`cursor-pointer rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
                   active
-                    ? "bg-[#0E0F12] text-white"
-                    : "border border-[#0E0F12]/10 bg-[#F5F5F7] text-[#52525B] hover:text-[#0E0F12]"
+                    ? "bg-[#0A0A0B] text-white"
+                    : "bg-white text-[#3F3F46] hover:text-[#0A0A0B]"
                 }`}
               >
-                {active && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#E60000]" />
-                )}
                 {b.id}
               </button>
             );
@@ -336,12 +329,10 @@ export default function StorePage() {
       </div>
 
       {/* Price Range Slider */}
-      <div className="border-t border-[#0E0F12]/10 pt-5">
+      <div className="border-t border-[#0A0A0B]/10 pt-5">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[10px] font-bold tracking-[0.08em] text-[#52525B]">
-            MAX PRICE
-          </p>
-          <span className="font-mono text-[12px] font-bold text-[#0E0F12]">
+          <p className="text-[12px] font-semibold text-[#52525B]">Max price</p>
+          <span className="text-[13px] font-bold text-[#0A0A0B] tabular-nums">
             {formatInr(maxPrice)}
           </span>
         </div>
@@ -353,16 +344,16 @@ export default function StorePage() {
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           aria-label="Maximum price in INR"
-          className="mt-3 w-full cursor-pointer accent-[#0E0F12]"
+          className="mt-3 w-full cursor-pointer accent-[#0A0A0B]"
         />
-        <div className="mt-1.5 flex justify-between font-mono text-[10px] text-[#52525B]">
+        <div className="mt-1 flex justify-between text-[11.5px] text-[#52525B] tabular-nums">
           <span>{formatInr(MIN_PRICE_INR)}</span>
           <span>{formatInr(MAX_PRICE_INR)}</span>
         </div>
       </div>
 
       {/* In Stock Only Toggle */}
-      <div className="border-t border-[#0E0F12]/10 pt-5">
+      <div className="border-t border-[#0A0A0B]/10 pt-5">
         <button
           type="button"
           role="switch"
@@ -371,27 +362,21 @@ export default function StorePage() {
           className="flex w-full cursor-pointer items-center justify-between gap-3 text-left"
         >
           <div>
-            <p className="text-[13px] font-semibold text-[#0E0F12]">
-              In Stock Only
+            <p className="text-[13.5px] font-semibold text-[#0A0A0B]">
+              In stock only
             </p>
-            <p className="font-mono text-[10px] text-[#52525B]">
-              Ready for immediate dispatch
-            </p>
+            <p className="text-[12px] text-[#52525B]">Ready to dispatch</p>
           </div>
           <span
             className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-              inStockOnly ? "bg-[#0E0F12]" : "bg-[#0E0F12]/15"
+              inStockOnly ? "bg-[#0A0A0B]" : "bg-[#0A0A0B]/15"
             }`}
           >
             <span
-              className={`inline-flex h-4 w-4 items-center justify-center rounded-full bg-white shadow transition-transform ${
+              className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${
                 inStockOnly ? "translate-x-6" : "translate-x-1"
               }`}
-            >
-              {inStockOnly && (
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E60000]" />
-              )}
-            </span>
+            />
           </span>
         </button>
       </div>
@@ -399,161 +384,120 @@ export default function StorePage() {
       <button
         type="button"
         onClick={resetFilters}
-        className="w-full cursor-pointer rounded-full border border-[#0E0F12]/15 py-2.5 font-mono text-[11px] font-semibold text-[#0E0F12] transition-colors hover:border-[#0E0F12]"
+        className="w-full cursor-pointer rounded-full bg-white py-2.5 text-[12.5px] font-semibold text-[#0A0A0B] ring-1 ring-[#0A0A0B]/12 transition-colors hover:ring-[#0A0A0B]"
       >
-        Reset All Filters
+        Reset filters
       </button>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-white text-[#0E0F12]">
-      {/* 1. STORE HEADER & SEARCH BAR */}
-      <section className="bg-gradient-to-b from-[#F2F4F7] via-[#FFFFFF] to-[#F5F5F7] pb-10 pt-28 lg:pt-32">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="min-w-0">
-              <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#E60000]">
-                GAMERZWORKSHOP // HARDWARE STORE
+    <div className="min-h-screen bg-white font-sans text-[#0A0A0B]">
+      {/* 1. CLEAN STUDIO HEADER & SEARCH */}
+      <section className="border-b border-[#0A0A0B]/10 bg-white pb-10 pt-28 lg:pt-32">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="text-[13px] font-semibold text-[#DC1F3B]">
+                Authorized components &amp; peripherals
               </p>
-              <h1 className="font-display mt-2 text-[32px] font-extrabold leading-[0.98] tracking-tight text-[#0E0F12] sm:text-[42px] xl:text-[46px]">
-                COMPONENTS &amp; STUDIO RIGS.
+              <h1 className="mt-2 text-[clamp(2.4rem,4.4vw,3.9rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#0A0A0B]">
+                Hardware store.
               </h1>
-              <p className="mt-3 max-w-2xl text-[15px] text-[#52525B]">
-                Pre-tested custom PCs, flagship GPUs, OLED monitors, and
-                workshop-grade peripherals with insured PAN India delivery.
+              <p className="mt-2.5 max-w-[56ch] text-[16px] leading-[1.55] text-[#3F3F46]">
+                Genuine GPUs, CPUs, OLED monitors, and studio peripherals with
+                GST billing and insured pan-India shipping.
               </p>
             </div>
 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-2.5 self-start rounded-full bg-[#0E0F12] px-5 py-3 text-[13px] font-semibold text-white shadow-sm transition-transform hover:scale-[1.02] lg:self-auto"
+              className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2.5 self-start rounded-full bg-[#0A0A0B] px-6 text-[13.5px] font-semibold text-white transition-transform hover:scale-[1.02] lg:self-auto"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#E60000]" />
               <ShoppingBag className="h-4 w-4" />
               <span>Cart ({cartCount})</span>
               {cartCount > 0 && (
-                <span className="font-mono text-[12px] text-[#D4D4D8]">
+                <span className="text-[#D4D4D8] tabular-nums">
                   · {formatInr(cartSubtotal)}
                 </span>
               )}
             </button>
           </div>
 
-          {/* Search Input + Studio Trust Badges */}
-          <div className="mt-7 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="relative w-full lg:max-w-xl">
+          {/* Search Input + Minimal Brand Filter Strip */}
+          <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="relative w-full lg:max-w-md">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52525B]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search RTX 5090, Ryzen 9, OLED monitors..."
-                className="h-12 w-full rounded-full border border-[#0E0F12]/12 bg-white pl-11 pr-10 text-[13px] text-[#0E0F12] shadow-sm placeholder:text-[#71717A] focus:border-[#0E0F12] focus:outline-none"
+                className="h-11 w-full rounded-full bg-[#F3F4F6] pl-11 pr-10 text-[13.5px] text-[#0A0A0B] placeholder:text-[#52525B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0B]/20"
               />
               {searchQuery && (
                 <button
                   type="button"
                   aria-label="Clear search"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#52525B] hover:text-[#0E0F12]"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#52525B] hover:text-[#0A0A0B]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
             </div>
 
-            <div className="hidden shrink-0 flex-wrap items-center gap-2.5 sm:flex">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#0E0F12]/10 bg-white/80 px-3.5 py-2 font-mono text-[11px] font-medium text-[#52525B]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E60000]" />
-                {STORE_CATEGORIES.length - 1} Hardware Categories
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0E0F12]/10 bg-white/80 px-3.5 py-2 font-mono text-[11px] font-medium text-[#52525B]">
-                <Truck className="h-3.5 w-3.5 text-[#0E0F12]" />
-                Insured PAN India
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0E0F12]/10 bg-white/80 px-3.5 py-2 font-mono text-[11px] font-medium text-[#52525B]">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#0E0F12]" />
-                100% Genuine · GST
-              </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSelectedBrand("All")}
+                className={`cursor-pointer rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors ${
+                  selectedBrand === "All"
+                    ? "bg-[#0A0A0B] text-white"
+                    : "bg-[#F3F4F6] text-[#3F3F46] hover:text-[#0A0A0B]"
+                }`}
+              >
+                All brands
+              </button>
+              {PARTNER_BRANDS.map((brand) => {
+                const active = selectedBrand === brand.id;
+                return (
+                  <button
+                    key={brand.id}
+                    type="button"
+                    onClick={() =>
+                      setSelectedBrand((prev) =>
+                        prev === brand.id ? "All" : brand.id
+                      )
+                    }
+                    className={`cursor-pointer rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors ${
+                      active
+                        ? "bg-[#0A0A0B] text-white"
+                        : "bg-[#F3F4F6] text-[#3F3F46] hover:text-[#0A0A0B]"
+                    }`}
+                  >
+                    {brand.id}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. PARTNER BRAND BANNERS STRIP */}
-      <section className="border-y border-[#0E0F12]/[0.08] bg-white py-6">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="mb-3 flex items-center justify-between">
-            <p className="font-mono text-[10px] font-bold tracking-[0.08em] text-[#52525B]">
-              AUTHORIZED PARTNER HARDWARE // CLICK TO FILTER
-            </p>
-            {selectedBrand !== "All" && (
-              <button
-                type="button"
-                onClick={() => setSelectedBrand("All")}
-                className="cursor-pointer font-mono text-[10px] font-bold text-[#E60000] hover:underline"
-              >
-                CLEAR BRAND ({selectedBrand}) ×
-              </button>
-            )}
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {PARTNER_BRANDS.map((brand) => {
-              const active = selectedBrand === brand.id;
-              return (
-                <button
-                  key={brand.id}
-                  type="button"
-                  onClick={() =>
-                    setSelectedBrand((prev) =>
-                      prev === brand.id ? "All" : brand.id
-                    )
-                  }
-                  className={`flex cursor-pointer flex-col items-start justify-between rounded-xl border px-4 py-3 text-left transition-all ${
-                    active
-                      ? "border-[#0E0F12] bg-[#0E0F12] text-white shadow-md"
-                      : "border-[#0E0F12]/[0.08] bg-[#F8F9FA] text-[#0E0F12] hover:border-[#0E0F12]/30 hover:bg-white"
-                  }`}
-                >
-                  <div className="flex w-full items-center justify-between">
-                    <span className="font-display text-[15px] font-extrabold tracking-tight">
-                      {brand.id}
-                    </span>
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        active ? "bg-[#E60000]" : "bg-[#0E0F12]/20"
-                      }`}
-                    />
-                  </div>
-                  <span
-                    className={`mt-1 font-mono text-[10px] ${
-                      active ? "text-[#D4D4D8]" : "text-[#52525B]"
-                    }`}
-                  >
-                    {brand.tagline}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. FILTER SIDEBAR + PRODUCT GRID */}
-      <section className="py-12 lg:py-16">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+      {/* 2. FILTER SIDEBAR + OPEN STUDIO PRODUCT GRID */}
+      <section className="py-10 lg:py-14">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
           {/* Mobile Filter Bar */}
           <div className="mb-6 flex items-center justify-between lg:hidden">
-            <p className="font-mono text-[11px] font-bold text-[#52525B]">
-              SHOWING {filteredProducts.length} PRODUCTS
+            <p className="text-[13px] font-semibold text-[#52525B]">
+              {filteredProducts.length} items
             </p>
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#0E0F12]/15 bg-white px-4 py-2 text-[12px] font-semibold text-[#0E0F12]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0A0A0B]/15 bg-white px-4 py-2 text-[13px] font-semibold text-[#0A0A0B]"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Filters
@@ -561,14 +505,14 @@ export default function StorePage() {
           </div>
 
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
-            {/* Desktop Left Filter Sidebar */}
-            <aside className="hidden w-[270px] shrink-0 rounded-2xl border border-[#0E0F12]/[0.08] bg-white p-6 lg:sticky lg:top-24 lg:block">
-              <div className="mb-5 flex items-center justify-between border-b border-[#0E0F12]/10 pb-3">
-                <span className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#0E0F12]">
-                  FILTERS
+            {/* Clean Recessed Filter Sidebar */}
+            <aside className="hidden w-[250px] shrink-0 rounded-2xl bg-[#F5F6F8] p-5 lg:sticky lg:top-24 lg:block">
+              <div className="mb-4 flex items-center justify-between border-b border-[#0A0A0B]/10 pb-3">
+                <span className="text-[13px] font-bold text-[#0A0A0B]">
+                  Filters
                 </span>
-                <span className="font-mono text-[11px] text-[#52525B]">
-                  {filteredProducts.length} ITEMS
+                <span className="text-[12px] font-medium text-[#52525B] tabular-nums">
+                  {filteredProducts.length} items
                 </span>
               </div>
               {renderFilterControls()}
@@ -577,99 +521,97 @@ export default function StorePage() {
             {/* Right Product Grid */}
             <div className="flex-1">
               {filteredProducts.length === 0 ? (
-                <div className="rounded-2xl border border-[#0E0F12]/10 bg-[#F8F9FA] p-12 text-center">
-                  <p className="font-display text-[20px] font-extrabold text-[#0E0F12]">
-                    NO MATCHING HARDWARE FOUND
+                <div className="rounded-3xl bg-[#F5F6F8] p-14 text-center">
+                  <p className="text-[22px] font-bold text-[#0A0A0B]">
+                    No matching hardware found
                   </p>
-                  <p className="mt-2 text-[14px] text-[#52525B]">
+                  <p className="mt-2 text-[15px] text-[#52525B]">
                     Try clearing a brand or increasing your maximum INR budget.
                   </p>
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="mt-6 rounded-full bg-[#0E0F12] px-6 py-2.5 text-[12px] font-semibold text-white"
+                    className="mt-6 rounded-full bg-[#0A0A0B] px-6 py-2.5 text-[13.5px] font-semibold text-white"
                   >
-                    Reset Filters
+                    Reset filters
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-1 gap-x-7 gap-y-11 sm:grid-cols-2 xl:grid-cols-3">
                   {filteredProducts.map((product) => (
                     <article
                       key={product.id}
-                      className="flex flex-col justify-between rounded-2xl border border-[#0E0F12]/[0.08] bg-white p-5 transition-[border-color,box-shadow] duration-300 hover:border-[#0E0F12]/25 hover:shadow-[0_16px_40px_rgba(14,15,18,0.06)]"
+                      className="group flex flex-col justify-between"
                     >
                       <div>
-                        {/* Top Badges */}
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[10px] font-bold tracking-[0.06em] text-[#52525B]">
-                            {product.brand.toUpperCase()} //{" "}
-                            {product.category.toUpperCase()}
+                        {/* Seamless Studio Image Stage */}
+                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F3F4F6]">
+                          <span
+                            className={`absolute left-3.5 top-3.5 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                              product.inStock
+                                ? "bg-white/95 text-[#047857] shadow-sm"
+                                : "bg-white/90 text-[#52525B]"
+                            }`}
+                          >
+                            {product.inStock ? "In stock" : "Restocking"}
                           </span>
-                          {product.inStock ? (
-                            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F4F4F5] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0E0F12]">
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#E60000]" />
-                              In Stock
-                            </span>
-                          ) : (
-                            <span className="rounded-md bg-[#F4F4F5] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#71717A]">
-                              Restocking
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Product Image Stage */}
-                        <div className="my-4 flex h-[200px] items-center justify-center overflow-hidden rounded-xl bg-[#F8F9FA] p-4">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={product.image}
                             alt={product.title}
                             loading="lazy"
                             decoding="async"
-                            className="h-full max-h-[172px] w-full object-contain drop-shadow-[0_12px_18px_rgba(14,15,18,0.12)]"
+                            className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
+                              product.image.endsWith(".png")
+                                ? "object-contain p-5"
+                                : "object-cover"
+                            }`}
                           />
                         </div>
 
-                        {/* Title & Key Spec */}
-                        <h2 className="font-display text-[18px] font-bold leading-snug tracking-[-0.01em] text-[#0E0F12]">
+                        {/* Metadata & Title */}
+                        <p className="mt-4 text-[12px] font-medium text-[#52525B]">
+                          {product.brand} · {product.category}
+                        </p>
+                        <h2 className="mt-1 text-[17.5px] font-semibold leading-snug tracking-[-0.015em] text-[#0A0A0B]">
                           {product.title}
                         </h2>
-                        <p className="mt-1.5 truncate font-mono text-[11px] text-[#52525B]">
+                        <p className="mt-1 line-clamp-1 text-[13.5px] text-[#52525B]">
                           {product.spec}
                         </p>
                       </div>
 
-                      {/* Price, PAN India Micro-badge & Actions */}
-                      <div className="mt-5 border-t border-[#0E0F12]/[0.08] pt-4">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-display text-[22px] font-extrabold text-[#0E0F12]">
+                      {/* Price & Action Row */}
+                      <div className="mt-4 border-t border-[#0A0A0B]/10 pt-3.5">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-[20px] font-bold tracking-[-0.02em] text-[#0A0A0B] tabular-nums">
                             {formatInr(product.priceInr)}
                           </span>
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#0E0F12]/10 bg-[#F8F9FA] px-2.5 py-1 font-mono text-[9.5px] font-semibold text-[#52525B]">
-                            <Truck className="h-3 w-3 text-[#0E0F12]" />
-                            PAN India Delivery
+                          <span className="inline-flex shrink-0 items-center gap-1 text-[11.5px] font-medium text-[#52525B]">
+                            <Truck className="h-3 w-3" />
+                            PAN India
                           </span>
                         </div>
 
-                        <div className="mt-4 grid grid-cols-2 gap-2.5">
+                        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
                           <button
                             type="button"
                             disabled={!product.inStock}
                             onClick={() => addToCart(product)}
-                            className={`inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-[12px] font-semibold transition-all ${
+                            className={`inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full px-4 text-[13px] font-semibold transition-colors ${
                               product.inStock
-                                ? "cursor-pointer bg-[#0E0F12] text-white hover:bg-[#1C1D22]"
-                                : "cursor-not-allowed bg-[#F4F4F5] text-[#A1A1AA]"
+                                ? "cursor-pointer bg-[#0A0A0B] text-white hover:bg-[#27272A]"
+                                : "cursor-not-allowed bg-[#E4E4E7] text-[#71717A]"
                             }`}
                           >
-                            {product.inStock ? "Add to Cart" : "Out of Stock"}
+                            {product.inStock ? "Add to cart" : "Out of stock"}
                           </button>
 
                           <a
                             href={buildProductWhatsAppUrl(product)}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#0E0F12]/15 bg-white px-4 text-[12px] font-semibold text-[#0E0F12] transition-colors hover:border-[#0E0F12]"
+                            className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#0A0A0B]/15 bg-white px-4 text-[13px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#0A0A0B]"
                           >
                             <svg
                               viewBox="0 0 24 24"
@@ -1016,18 +958,17 @@ export default function StorePage() {
       </AnimatePresence>
 
       {/* 5. MATTE-BLACK ARCHITECTURAL FOOTER */}
-      <footer className="bg-[#0E0F12] py-14 text-white lg:py-16">
-        <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-12 px-6 md:px-10 lg:px-12">
+      <footer className="bg-[#0A0A0B] py-16 text-white">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-6 md:px-10 lg:px-12">
           <div className="flex flex-col items-start justify-between gap-6 border-b border-white/15 pb-10 lg:flex-row lg:items-center">
-            <h2 className="font-display text-[26px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white sm:text-[34px]">
-              NEED A CUSTOM BUILD SPEC?
+            <h2 className="text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+              Need a custom build spec?
             </h2>
             <Link
               href="/configurator"
-              className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-white px-7 text-[14px] font-bold text-[#0E0F12] transition-transform hover:scale-[1.02]"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-[14px] font-semibold text-[#0A0A0B] transition-transform hover:scale-[1.02]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#E60000]" />
-              Open Configurator →
+              Open configurator
             </Link>
           </div>
 
@@ -1040,86 +981,82 @@ export default function StorePage() {
                   alt="GW"
                   className="h-7 w-7 object-contain"
                 />
-                <span className="text-[16px] font-bold tracking-[-0.02em] text-white">
+                <span className="text-[16px] font-bold tracking-[0.04em] text-white">
                   {WORKSHOP_INFO.name}
                 </span>
               </div>
-              <p className="max-w-[260px] text-[13px] leading-[1.55] text-[#A1A1AA]">
-                Architectural custom PCs &amp; hardware studio engineered for
-                silent, sustained performance.
+              <p className="max-w-[260px] text-[14px] leading-[1.6] text-[#D4D4D8]">
+                Hand-built custom PCs and hardware studio engineered in Gaya,
+                Bihar.
               </p>
             </div>
 
             <div className="flex flex-col gap-2.5">
-              <h3 className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#A1A1AA]">
-                SYSTEMS
-              </h3>
+              <h3 className="text-[13px] font-semibold text-white">Systems</h3>
               <Link
                 href="/prebuilds"
-                className="text-[13px] text-[#D4D4D8] hover:text-white"
+                className="text-[14px] text-[#E4E4E7] hover:text-white"
               >
                 Prebuilds
               </Link>
               <Link
                 href="/store"
-                className="text-[13px] text-[#D4D4D8] hover:text-white"
+                className="text-[14px] text-[#E4E4E7] hover:text-white"
               >
                 Hardware Store
               </Link>
               <Link
                 href="/configurator"
-                className="text-[13px] text-[#D4D4D8] hover:text-white"
+                className="text-[14px] text-[#E4E4E7] hover:text-white"
               >
                 Custom Configurator
               </Link>
             </div>
 
             <div className="flex flex-col gap-2.5">
-              <h3 className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#A1A1AA]">
-                WORKSHOP
-              </h3>
+              <h3 className="text-[13px] font-semibold text-white">Workshop</h3>
               <Link
                 href="/process"
-                className="text-[13px] text-[#D4D4D8] hover:text-white"
+                className="text-[14px] text-[#E4E4E7] hover:text-white"
               >
                 24h Stress Testing
               </Link>
               <Link
                 href="/gallery"
-                className="text-[13px] text-[#D4D4D8] hover:text-white"
+                className="text-[14px] text-[#E4E4E7] hover:text-white"
               >
                 Gallery
               </Link>
               <Link
                 href="/support"
-                className="text-[13px] text-[#D4D4D8] hover:text-white"
+                className="text-[14px] text-[#E4E4E7] hover:text-white"
               >
                 Support &amp; Warranty
               </Link>
             </div>
 
             <div className="flex flex-col gap-2.5">
-              <h3 className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#A1A1AA]">
-                VISIT &amp; CONTACT
+              <h3 className="text-[13px] font-semibold text-white">
+                Visit &amp; Contact
               </h3>
-              <p className="text-[13px] leading-[1.55] text-[#D4D4D8]">
+              <p className="text-[14px] leading-[1.6] text-[#E4E4E7]">
                 {WORKSHOP_INFO.address}
               </p>
               <a
                 href={WORKSHOP_INFO.phoneHref}
-                className="font-mono text-[13px] font-semibold text-white hover:text-[#E60000]"
+                className="font-mono text-[14px] font-semibold text-white hover:text-[#DC1F3B]"
               >
                 {WORKSHOP_INFO.phoneDisplay}
               </a>
-              <p className="font-mono text-[11px] text-[#A1A1AA]">
+              <p className="text-[13px] text-[#D4D4D8]">
                 {WORKSHOP_INFO.hours}
               </p>
             </div>
           </div>
 
-          <div className="border-t border-white/10 pt-6">
-            <p className="font-mono text-[11px] text-[#A1A1AA]">
-              © 2026 {WORKSHOP_INFO.name}. ALL RIGHTS RESERVED.
+          <div className="border-t border-white/15 pt-6">
+            <p className="text-[13px] text-[#D4D4D8]">
+              © 2026 {WORKSHOP_INFO.name}. All rights reserved.
             </p>
           </div>
         </div>
