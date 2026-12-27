@@ -80,7 +80,7 @@ export default function PrebuildsPage() {
         </header>
 
         {/* Full-Width Alternating Flagship Exhibition Rows */}
-        <div className="divide-y divide-[#0A0A0B]/10">
+        <div>
           {visible.map((prebuild, idx) => {
             const reverse = idx % 2 === 1;
             return (
@@ -144,7 +144,7 @@ export default function PrebuildsPage() {
                   </p>
 
                   {/* Inline Thermal / Acoustic / Power Metrics */}
-                  <div className="mt-8 grid max-w-[460px] grid-cols-3 gap-6 border-y border-[#0A0A0B]/12 py-5">
+                  <div className="mt-8 grid max-w-[460px] grid-cols-3 gap-6 py-2">
                     <div>
                       <p className="text-[22px] font-bold tracking-[-0.02em] text-[#0A0A0B] tabular-nums">
                         {prebuild.acousticDba} dBA
@@ -222,84 +222,6 @@ export default function PrebuildsPage() {
             );
           })}
         </div>
-
-        {/* At-a-Glance Comparison Ledger */}
-        <section className="mt-10 border-t border-[#0A0A0B]/12 pt-16">
-          <div className="flex flex-col items-start justify-between gap-4 pb-8 sm:flex-row sm:items-end">
-            <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-[-0.03em] text-[#0A0A0B]">
-              Compare at a glance.
-            </h2>
-            <Link
-              href="/configurator"
-              className="inline-flex items-center gap-1.5 border-b border-[#0A0A0B]/35 pb-0.5 text-[14px] font-semibold text-[#0A0A0B] hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
-            >
-              Start a blank custom build
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-[14px]">
-              <thead>
-                <tr className="border-b border-[#0A0A0B]/15 text-[12.5px] font-semibold text-[#52525B]">
-                  <th className="py-3.5 pr-4">System</th>
-                  <th className="py-3.5 pr-4">Compute</th>
-                  <th className="py-3.5 pr-4">Noise</th>
-                  <th className="py-3.5 pr-4">Peak Temp</th>
-                  <th className="py-3.5 pr-4">Power</th>
-                  <th className="py-3.5 pr-4">Pricing</th>
-                  <th className="py-3.5 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#0A0A0B]/10">
-                {PREBUILDS_DATA.map((p) => (
-                  <tr key={p.slug} className="hover:bg-[#F5F6F8]/70">
-                    <td className="py-4 pr-4 font-semibold text-[#0A0A0B]">
-                      {p.name}
-                      {p.flagship && (
-                        <span className="ml-2 rounded-full bg-[#DC1F3B]/10 px-2 py-0.5 text-[11px] font-semibold text-[#DC1F3B]">
-                          Flagship
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-4 pr-4 text-[#3F3F46]">
-                      {p.cardSpecs[0]}
-                    </td>
-                    <td className="py-4 pr-4 font-mono text-[13px] text-[#0A0A0B] tabular-nums">
-                      {p.acousticDba} dBA
-                    </td>
-                    <td className="py-4 pr-4 font-mono text-[13px] text-[#0A0A0B] tabular-nums">
-                      {p.peakTempC}°C
-                    </td>
-                    <td className="py-4 pr-4 font-mono text-[13px] text-[#0A0A0B] tabular-nums">
-                      {p.powerDrawW}W
-                    </td>
-                    <td className="py-4 pr-4">
-                      <a
-                        href={buildPriceInquiryHref(p.name)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-[#0A0A0B] hover:text-[#DC1F3B]"
-                      >
-                        Contact us
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    </td>
-                    <td className="py-4 text-right">
-                      <Link
-                        href={`/prebuilds/${p.slug}`}
-                        className="inline-flex items-center gap-1 font-semibold text-[#0A0A0B] hover:text-[#DC1F3B]"
-                      >
-                        Inspect
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
       </div>
     </div>
   );
