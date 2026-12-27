@@ -17,17 +17,11 @@ import { PREBUILDS_DATA } from "@/lib/prebuilds";
 type FilterCategory = "All Builds" | "4K Gaming" | "Creator" | "AI / Render";
 type WorkloadId = "gaming" | "render" | "idle";
 
-const PREBUILD_INR_PRICES: Record<string, number> = {
-  "gw-01-studio": 295000,
-  "gw-02-apex": 415000,
-  "gw-03-monolith": 760000,
-  "gw-04-compact": 245000,
-};
-
-function formatINR(slug: string, fallbackUsd: number): string {
-  const inr =
-    PREBUILD_INR_PRICES[slug] ?? Math.round((fallbackUsd * 85) / 1000) * 1000;
-  return `₹${inr.toLocaleString("en-IN")}`;
+function buildPriceInquiryHref(rigName: string): string {
+  const msg = encodeURIComponent(
+    `Hi GAMERZWORKSHOP, I'd like the latest pricing for the ${rigName} build.`
+  );
+  return `https://wa.me/${WORKSHOP_INFO.whatsappNumber}?text=${msg}`;
 }
 
 // Verified directly against public/images/exploded-light.jpg (1344 x 756)
@@ -656,15 +650,21 @@ export default function HomePage() {
                     </div>
                   </dl>
 
-                  {/* Price & Actions */}
+                  {/* Dynamic Pricing Notice & Actions */}
                   <div className="mt-8 flex flex-wrap items-end justify-between gap-5">
                     <div>
-                      <p className="text-[12.5px] font-medium text-[#52525B]">
-                        Starting at, incl. GST
+                      <p className="text-[12px] font-medium text-[#52525B]">
+                        Prices may vary with market rates
                       </p>
-                      <p className="mt-0.5 text-[36px] font-bold leading-none tracking-[-0.03em] text-[#0A0A0B] tabular-nums">
-                        {formatINR(activeRig.slug, activeRig.basePrice)}
-                      </p>
+                      <a
+                        href={buildPriceInquiryHref(activeRig.name)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-0.5 inline-flex items-center gap-1.5 text-[20px] font-bold leading-tight tracking-[-0.02em] text-[#0A0A0B] transition-colors hover:text-[#DC1F3B]"
+                      >
+                        Contact for latest price
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4">
@@ -809,8 +809,8 @@ export default function HomePage() {
                   </div>
 
                   <div className="mt-3 flex items-center justify-between border-t border-[#0A0A0B]/10 pt-3">
-                    <span className="text-[18px] font-bold tracking-[-0.02em] text-[#0A0A0B] tabular-nums">
-                      {formatINR(build.slug, build.basePrice)}
+                    <span className="text-[13.5px] font-semibold text-[#3F3F46]">
+                      Contact for price
                     </span>
                     <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0A0A0B]">
                       Configure

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link } from "next-view-transitions";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { WORKSHOP_INFO } from "@/lib/workshop";
 import { PREBUILDS_DATA, type PrebuildFilter } from "@/lib/prebuilds";
 
 const FILTERS: PrebuildFilter[] = [
@@ -14,17 +15,11 @@ const FILTERS: PrebuildFilter[] = [
   "Compact SFF",
 ];
 
-const PREBUILD_INR_PRICES: Record<string, number> = {
-  "gw-01-studio": 295000,
-  "gw-02-apex": 415000,
-  "gw-03-monolith": 760000,
-  "gw-04-compact": 245000,
-};
-
-function formatINR(slug: string, fallbackUsd: number): string {
-  const inr =
-    PREBUILD_INR_PRICES[slug] ?? Math.round((fallbackUsd * 85) / 1000) * 1000;
-  return `₹${inr.toLocaleString("en-IN")}`;
+function buildPriceInquiryHref(rigName: string): string {
+  const msg = encodeURIComponent(
+    `Hi GAMERZWORKSHOP, I'd like the latest pricing for the ${rigName} build.`
+  );
+  return `https://wa.me/${WORKSHOP_INFO.whatsappNumber}?text=${msg}`;
 }
 
 export default function PrebuildsPage() {
@@ -188,15 +183,21 @@ export default function PrebuildsPage() {
                     </p>
                   </div>
 
-                  {/* Price & CTAs */}
+                  {/* Dynamic Pricing Notice & CTAs */}
                   <div className="mt-9 flex flex-wrap items-end justify-between gap-6">
                     <div>
                       <p className="text-[12.5px] font-medium text-[#52525B]">
-                        Starting at, incl. GST
+                        Prices may vary with market rates
                       </p>
-                      <p className="mt-0.5 text-[36px] font-bold leading-none tracking-[-0.03em] text-[#0A0A0B] tabular-nums">
-                        {formatINR(prebuild.slug, prebuild.basePrice)}
-                      </p>
+                      <a
+                        href={buildPriceInquiryHref(prebuild.name)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-0.5 inline-flex items-center gap-1.5 text-[22px] font-bold leading-tight tracking-[-0.02em] text-[#0A0A0B] transition-colors hover:text-[#DC1F3B]"
+                      >
+                        Contact for latest price
+                        <ArrowUpRight className="h-4.5 w-4.5" />
+                      </a>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-5">
@@ -205,7 +206,7 @@ export default function PrebuildsPage() {
                         prefetch={true}
                         className="inline-flex h-12 items-center justify-center rounded-full bg-[#0A0A0B] px-7 text-[14.5px] font-semibold text-white transition-transform hover:scale-[1.02]"
                       >
-                        Configure &amp; buy
+                        Configure build
                       </Link>
                       <Link
                         href={`/prebuilds/${prebuild.slug}#highlights`}
@@ -246,7 +247,7 @@ export default function PrebuildsPage() {
                   <th className="py-3.5 pr-4">Noise</th>
                   <th className="py-3.5 pr-4">Peak Temp</th>
                   <th className="py-3.5 pr-4">Power</th>
-                  <th className="py-3.5 pr-4">Starting Price</th>
+                  <th className="py-3.5 pr-4">Pricing</th>
                   <th className="py-3.5 text-right">Action</th>
                 </tr>
               </thead>
@@ -273,8 +274,16 @@ export default function PrebuildsPage() {
                     <td className="py-4 pr-4 font-mono text-[13px] text-[#0A0A0B] tabular-nums">
                       {p.powerDrawW}W
                     </td>
-                    <td className="py-4 pr-4 font-bold text-[#0A0A0B] tabular-nums">
-                      {formatINR(p.slug, p.basePrice)}
+                    <td className="py-4 pr-4">
+                      <a
+                        href={buildPriceInquiryHref(p.name)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-[#0A0A0B] hover:text-[#DC1F3B]"
+                      >
+                        Contact us
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
                     </td>
                     <td className="py-4 text-right">
                       <Link
