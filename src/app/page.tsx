@@ -157,11 +157,11 @@ const WORKLOAD_PROFILES: Record<
     power: "640 W",
     note: "Sustained 4K path-tracing soak test across 24 continuous hours",
     gpuPath:
-      "M 48 92 L 116 74 L 184 70 L 252 72 L 320 68 L 388 70 L 456 68 L 524 70 L 592 68 L 656 69",
+      "M 48 152 L 116 116 L 184 106 L 252 108 L 320 104 L 388 106 L 456 103 L 524 105 L 592 103 L 656 104",
     gpuArea:
-      "M 48 92 L 116 74 L 184 70 L 252 72 L 320 68 L 388 70 L 456 68 L 524 70 L 592 68 L 656 69 L 656 170 L 48 170 Z",
+      "M 48 152 L 116 116 L 184 106 L 252 108 L 320 104 L 388 106 L 456 103 L 524 105 L 592 103 L 656 104 L 656 268 L 48 268 Z",
     cpuPath:
-      "M 48 112 L 116 94 L 184 90 L 252 92 L 320 88 L 388 90 L 456 89 L 524 91 L 592 88 L 656 89",
+      "M 48 172 L 116 136 L 184 126 L 252 128 L 320 124 L 388 126 L 456 123 L 524 125 L 592 122 L 656 124",
     status: "Passed · 0 errors",
   },
   render: {
@@ -172,11 +172,11 @@ const WORKLOAD_PROFILES: Record<
     power: "760 W",
     note: "Dual-load Blender Cycles and local LLM inference soak across 24 hours",
     gpuPath:
-      "M 48 74 L 116 56 L 184 52 L 252 54 L 320 50 L 388 52 L 456 49 L 524 51 L 592 49 L 656 50",
+      "M 48 128 L 116 92 L 184 82 L 252 84 L 320 79 L 388 82 L 456 78 L 524 81 L 592 78 L 656 80",
     gpuArea:
-      "M 48 74 L 116 56 L 184 52 L 252 54 L 320 50 L 388 52 L 456 49 L 524 51 L 592 49 L 656 50 L 656 170 L 48 170 Z",
+      "M 48 128 L 116 92 L 184 82 L 252 84 L 320 79 L 388 82 L 456 78 L 524 81 L 592 78 L 656 80 L 656 268 L 48 268 Z",
     cpuPath:
-      "M 48 94 L 116 74 L 184 70 L 252 72 L 320 68 L 388 70 L 456 67 L 524 69 L 592 67 L 656 68",
+      "M 48 148 L 116 110 L 184 98 L 252 100 L 320 96 L 388 98 L 456 94 L 524 97 L 592 94 L 656 96",
     status: "Passed · Zero throttle",
   },
   idle: {
@@ -187,11 +187,11 @@ const WORKLOAD_PROFILES: Record<
     power: "82 W",
     note: "Zero-RPM acoustic stop engaged for color grading and audio rooms",
     gpuPath:
-      "M 48 144 L 116 142 L 184 143 L 252 142 L 320 141 L 388 142 L 456 141 L 524 142 L 592 141 L 656 141",
+      "M 48 218 L 116 214 L 184 215 L 252 213 L 320 212 L 388 213 L 456 211 L 524 213 L 592 211 L 656 212",
     gpuArea:
-      "M 48 144 L 116 142 L 184 143 L 252 142 L 320 141 L 388 142 L 456 141 L 524 142 L 592 141 L 656 141 L 656 170 L 48 170 Z",
+      "M 48 218 L 116 214 L 184 215 L 252 213 L 320 212 L 388 213 L 456 211 L 524 213 L 592 211 L 656 212 L 656 268 L 48 268 Z",
     cpuPath:
-      "M 48 154 L 116 152 L 184 153 L 252 152 L 320 151 L 388 152 L 456 151 L 524 152 L 592 151 L 656 151",
+      "M 48 230 L 116 226 L 184 227 L 252 225 L 320 224 L 388 225 L 456 223 L 524 225 L 592 223 L 656 224",
     status: "Silent · Zero-RPM",
   },
 };
@@ -999,8 +999,8 @@ export default function HomePage() {
               </div>
 
               <svg
-                viewBox="0 0 680 185"
-                className="mt-6 min-h-[200px] w-full flex-1 overflow-visible"
+                viewBox="0 0 680 310"
+                className="mt-6 min-h-[260px] w-full flex-1 overflow-visible"
                 preserveAspectRatio="xMidYMid meet"
                 role="img"
                 aria-label="24-hour thermal stability telemetry chart"
@@ -1018,16 +1018,16 @@ export default function HomePage() {
                   </linearGradient>
                 </defs>
 
-                {[34, 92, 150].map((y, i) => (
+                {[28, 88, 148, 208, 268].map((y, i) => (
                   <g key={y}>
                     <line
                       x1="48"
                       y1={y}
                       x2="656"
                       y2={y}
-                      stroke="rgba(10,10,11,0.12)"
+                      stroke="rgba(10,10,11,0.10)"
                       strokeWidth="1"
-                      strokeDasharray={i === 1 ? "4 4" : undefined}
+                      strokeDasharray={i === 2 ? "4 4" : undefined}
                     />
                     <text
                       x="0"
@@ -1037,7 +1037,7 @@ export default function HomePage() {
                       fontWeight="500"
                       className="font-mono"
                     >
-                      {["80°C", "60°C", "40°C"][i]}
+                      {["80°C", "65°C", "50°C", "35°C", "20°C"][i]}
                     </text>
                   </g>
                 ))}
@@ -1085,7 +1085,7 @@ export default function HomePage() {
                   <text
                     key={label}
                     x={48 + idx * 146}
-                    y="178"
+                    y="296"
                     fill="#3F3F46"
                     fontSize="12"
                     fontWeight="500"
@@ -1131,7 +1131,21 @@ export default function HomePage() {
                   <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
                     <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
                     <span>
+                      <strong>BIOS &amp; memory tuning:</strong> EXPO &amp; fan
+                      curves calibrated
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
+                    <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
+                    <span>
                       <strong>Cable &amp; airflow sign-off</strong> included
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
+                    <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
+                    <span>
+                      <strong>Ambient baseline:</strong> 24°C controlled test
+                      room
                     </span>
                   </li>
                   <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
