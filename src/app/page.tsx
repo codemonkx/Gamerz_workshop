@@ -553,27 +553,21 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          CHAPTER 02 — FLAGSHIP SYSTEMS STAGE (Full-Viewport Matte-Black Shift)
+          CHAPTER 02 — FLAGSHIP SYSTEMS STAGE (Refined Light Studio Showcase)
          ===================================================================== */}
       <section
         ref={lineupRef}
         id="lineup"
-        className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[#09090B] py-28 text-white lg:py-32"
+        className="relative flex min-h-screen flex-col justify-center overflow-hidden border-t border-[#09090B]/[0.08] bg-[#F5F6F8] py-28 text-[#09090B] lg:py-32"
       >
-        {/* Subtle Architectural Radial Studio Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[12%] top-1/2 h-[560px] w-[560px] -translate-y-1/2 rounded-full bg-white/[0.06] blur-[120px]"
-        />
-
         <div className="relative z-10 mx-auto w-full max-w-[1480px] px-6 md:px-10 lg:px-12">
           {/* Header + Single-Row Underlined System Switcher */}
-          <div className="flex flex-col items-start justify-between gap-8 border-b border-white/15 pb-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col items-start justify-between gap-8 border-b border-[#09090B]/12 pb-8 lg:flex-row lg:items-end">
             <div>
               <p className="font-mono text-[12px] font-bold tracking-[0.06em] text-[#E11D48]">
                 02 / Flagship Systems
               </p>
-              <h2 className="mt-2.5 text-[clamp(2.2rem,3.8vw,3.4rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+              <h2 className="mt-2.5 text-[clamp(2.2rem,3.8vw,3.4rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#09090B]">
                 Pick your architecture.
               </h2>
             </div>
@@ -587,7 +581,9 @@ export default function HomePage() {
                     type="button"
                     onClick={() => setActiveRigIdx(idx)}
                     className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-3 text-left text-[13.5px] font-semibold transition-colors ${
-                      active ? "text-white" : "text-[#A1A1AA] hover:text-white"
+                      active
+                        ? "text-[#09090B]"
+                        : "text-[#52525B] hover:text-[#09090B]"
                     }`}
                   >
                     <span className="mr-2 font-mono text-[11px] font-bold text-[#E11D48]">
@@ -627,25 +623,25 @@ export default function HomePage() {
                     <span className="font-mono text-[12px] font-bold text-[#E11D48]">
                       {activeRig.id}
                     </span>
-                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-0.5 font-mono text-[11px] font-bold text-white">
+                    <span className="rounded-full border border-[#09090B]/15 bg-white px-3 py-0.5 font-mono text-[11px] font-bold text-[#09090B]">
                       {activeRig.badge}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-[clamp(2rem,3vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.025em] text-white">
+                  <h3 className="mt-4 text-[clamp(2rem,3vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#09090B]">
                     {activeRig.name}
                   </h3>
 
-                  <p className="mt-4 max-w-[42ch] text-[16px] leading-[1.65] text-[#E4E4E7]">
+                  <p className="mt-4 max-w-[42ch] text-[16px] leading-[1.65] text-[#27272A]">
                     {activeRig.tagline}
                   </p>
 
                   {/* Spec Lines */}
-                  <div className="mt-7 space-y-3 border-y border-white/15 py-6">
+                  <div className="mt-7 space-y-3 border-y border-[#09090B]/12 py-6">
                     {activeRig.cardSpecs.map((spec) => (
                       <div
                         key={spec}
-                        className="flex items-center gap-3 text-[15px] font-medium text-white"
+                        className="flex items-center gap-3 text-[15px] font-medium text-[#09090B]"
                       >
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D48]" />
                         <span>{spec}</span>
@@ -655,36 +651,42 @@ export default function HomePage() {
 
                   {/* Live Acoustic / Thermal / Power Mini Bento */}
                   <div className="mt-7 grid grid-cols-3 gap-3">
-                    <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3.5">
+                    <div className="rounded-xl border border-[#09090B]/10 bg-white p-3.5 shadow-sm">
                       <Volume2 className="h-4 w-4 text-[#E11D48]" />
-                      <p className="mt-2 text-[19px] font-bold text-white tabular-nums">
+                      <p className="mt-2 text-[19px] font-bold text-[#09090B] tabular-nums">
                         {activeRig.acousticDba} dBA
                       </p>
-                      <p className="text-[11.5px] text-[#D4D4D8]">Noise floor</p>
+                      <p className="text-[11.5px] font-medium text-[#3F3F46]">
+                        Noise floor
+                      </p>
                     </div>
-                    <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3.5">
+                    <div className="rounded-xl border border-[#09090B]/10 bg-white p-3.5 shadow-sm">
                       <Gauge className="h-4 w-4 text-[#E11D48]" />
-                      <p className="mt-2 text-[19px] font-bold text-white tabular-nums">
+                      <p className="mt-2 text-[19px] font-bold text-[#09090B] tabular-nums">
                         {activeRig.peakTempC}°C
                       </p>
-                      <p className="text-[11.5px] text-[#D4D4D8]">Peak load</p>
+                      <p className="text-[11.5px] font-medium text-[#3F3F46]">
+                        Peak load
+                      </p>
                     </div>
-                    <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3.5">
+                    <div className="rounded-xl border border-[#09090B]/10 bg-white p-3.5 shadow-sm">
                       <Zap className="h-4 w-4 text-[#E11D48]" />
-                      <p className="mt-2 text-[19px] font-bold text-white tabular-nums">
+                      <p className="mt-2 text-[19px] font-bold text-[#09090B] tabular-nums">
                         {activeRig.powerDrawW}W
                       </p>
-                      <p className="text-[11.5px] text-[#D4D4D8]">Draw peak</p>
+                      <p className="text-[11.5px] font-medium text-[#3F3F46]">
+                        Draw peak
+                      </p>
                     </div>
                   </div>
 
                   {/* Price & CTAs */}
                   <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
                     <div>
-                      <p className="font-mono text-[11px] font-semibold text-[#D4D4D8]">
+                      <p className="font-mono text-[11px] font-semibold text-[#3F3F46]">
                         Starting at (incl. GST)
                       </p>
-                      <p className="text-[34px] font-bold tracking-[-0.025em] text-white tabular-nums">
+                      <p className="text-[34px] font-bold tracking-[-0.025em] text-[#09090B] tabular-nums">
                         {formatINR(activeRig.slug, activeRig.basePrice)}
                       </p>
                     </div>
@@ -692,13 +694,13 @@ export default function HomePage() {
                     <div className="flex flex-wrap items-center gap-3">
                       <Link
                         href={`/prebuilds/${activeRig.slug}`}
-                        className="inline-flex h-12 items-center justify-center rounded-full bg-white px-6 text-[14px] font-bold text-[#09090B] transition-transform hover:scale-[1.02]"
+                        className="inline-flex h-12 items-center justify-center rounded-full bg-[#09090B] px-6 text-[14px] font-bold text-white transition-transform hover:scale-[1.02]"
                       >
                         Inspect build
                       </Link>
                       <a
                         href="#architecture"
-                        className="inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-5 text-[14px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+                        className="inline-flex h-12 items-center justify-center rounded-full border border-[#09090B]/20 bg-white px-5 text-[14px] font-semibold text-[#09090B] transition-colors hover:border-[#09090B]"
                       >
                         View teardown
                       </a>
@@ -708,9 +710,9 @@ export default function HomePage() {
               </AnimatePresence>
             </div>
 
-            {/* Right Illuminated Studio Stage */}
+            {/* Right Clean White Studio Stage */}
             <div className="flex items-center justify-center lg:col-span-7">
-              <div className="relative flex h-[380px] w-full items-center justify-center rounded-3xl border border-white/12 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-8 sm:h-[460px] lg:h-[520px]">
+              <div className="relative flex h-[380px] w-full items-center justify-center rounded-3xl border border-[#09090B]/10 bg-white p-8 shadow-[0_20px_50px_rgba(9,9,11,0.06)] sm:h-[460px] lg:h-[520px]">
                 <motion.div
                   style={
                     prefersReducedMotion
@@ -731,7 +733,7 @@ export default function HomePage() {
                       <StudioImage
                         src={activeRig.image}
                         alt={activeRig.name}
-                        className="max-h-full w-full object-contain drop-shadow-[0_32px_64px_rgba(0,0,0,0.65)]"
+                        className="max-h-full w-full object-contain drop-shadow-[0_28px_48px_rgba(9,9,11,0.16)]"
                       />
                     </motion.div>
                   </AnimatePresence>
@@ -1036,11 +1038,11 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          CHAPTER 05 — 24-HOUR STRESS LAB TELEMETRY (High-Contrast Dark Lab)
+          CHAPTER 05 — 24-HOUR STRESS LAB TELEMETRY (Clean Light Studio Lab)
          ===================================================================== */}
       <section
         id="telemetry"
-        className="flex min-h-[92vh] flex-col justify-center bg-[#09090B] py-28 text-white lg:py-32"
+        className="flex min-h-[92vh] flex-col justify-center border-t border-[#09090B]/[0.08] bg-white py-28 text-[#09090B] lg:py-32"
       >
         <div className="mx-auto grid w-full max-w-[1480px] grid-cols-1 items-center gap-12 px-6 md:px-10 lg:grid-cols-12 lg:gap-16 lg:px-12">
           {/* Left Narrative & Key Proof */}
@@ -1049,55 +1051,55 @@ export default function HomePage() {
               <p className="font-mono text-[12px] font-bold tracking-[0.06em] text-[#E11D48]">
                 05 / The Workshop Standard
               </p>
-              <h2 className="mt-2.5 text-[clamp(2.2rem,3.6vw,3.2rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+              <h2 className="mt-2.5 text-[clamp(2.2rem,3.6vw,3.2rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#09090B]">
                 Tested to the limit before it ships.
               </h2>
-              <p className="mt-4 text-[16px] leading-[1.65] text-[#E4E4E7]">
+              <p className="mt-4 text-[16px] leading-[1.65] text-[#27272A]">
                 Every GAMERZWORKSHOP rig is hand-built by a single lead
                 technician, soaked for 24 continuous hours, and delivered with a
                 signed thermal and acoustic certification report.
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 border-t border-white/15 pt-7">
+            <div className="grid grid-cols-3 gap-4 border-t border-[#09090B]/12 pt-7">
               <div>
-                <p className="text-[28px] font-bold tracking-[-0.02em] text-white tabular-nums">
+                <p className="text-[28px] font-bold tracking-[-0.02em] text-[#09090B] tabular-nums">
                   24H
                 </p>
-                <p className="mt-1 text-[13px] font-medium text-[#D4D4D8]">
+                <p className="mt-1 text-[13px] font-medium text-[#3F3F46]">
                   Continuous burn-in
                 </p>
               </div>
               <div>
-                <p className="whitespace-nowrap text-[28px] font-bold tracking-[-0.02em] text-white tabular-nums">
+                <p className="whitespace-nowrap text-[28px] font-bold tracking-[-0.02em] text-[#09090B] tabular-nums">
                   {currentWorkload.noise}
                 </p>
-                <p className="mt-1 text-[13px] font-medium text-[#D4D4D8]">
+                <p className="mt-1 text-[13px] font-medium text-[#3F3F46]">
                   Acoustic reading
                 </p>
               </div>
               <div>
-                <p className="text-[28px] font-bold tracking-[-0.02em] text-white tabular-nums">
+                <p className="text-[28px] font-bold tracking-[-0.02em] text-[#09090B] tabular-nums">
                   3-Year
                 </p>
-                <p className="mt-1 text-[13px] font-medium text-[#D4D4D8]">
+                <p className="mt-1 text-[13px] font-medium text-[#3F3F46]">
                   Workshop warranty
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Dark Telemetry Lab Card */}
-          <div className="rounded-3xl border border-white/15 bg-[#141417] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8 lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-5">
+          {/* Right Crisp White Telemetry Lab Card */}
+          <div className="rounded-3xl border border-[#09090B]/12 bg-[#F8F9FA] p-6 shadow-[0_20px_50px_rgba(9,9,11,0.06)] sm:p-8 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#09090B]/10 pb-5">
               <div className="flex items-center gap-2.5">
                 <span className="h-2 w-2 rounded-full bg-[#E11D48]" />
-                <span className="font-mono text-[12px] font-bold text-white">
+                <span className="font-mono text-[12px] font-bold text-[#09090B]">
                   QC Telemetry · Unit #GW-0942
                 </span>
               </div>
 
-              <div className="flex items-center gap-1 rounded-full border border-white/15 bg-black/50 p-1">
+              <div className="flex items-center gap-1 rounded-full border border-[#09090B]/12 bg-white p-1 shadow-sm">
                 {(Object.keys(WORKLOAD_PROFILES) as WorkloadId[]).map((id) => {
                   const active = activeWorkload === id;
                   return (
@@ -1107,8 +1109,8 @@ export default function HomePage() {
                       onClick={() => setActiveWorkload(id)}
                       className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
                         active
-                          ? "text-[#09090B]"
-                          : "text-[#D4D4D8] hover:text-white"
+                          ? "text-white"
+                          : "text-[#3F3F46] hover:text-[#09090B]"
                       }`}
                     >
                       {active && (
@@ -1119,7 +1121,7 @@ export default function HomePage() {
                             stiffness: 420,
                             damping: 34,
                           }}
-                          className="absolute inset-0 rounded-full bg-white"
+                          className="absolute inset-0 rounded-full bg-[#09090B]"
                         />
                       )}
                       <span className="relative z-10">
@@ -1131,17 +1133,17 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Luminous SVG Thermal Chart */}
-            <div className="my-6 rounded-2xl border border-white/10 bg-[#0C0C0F] p-5">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-[13px] font-medium text-[#E4E4E7]">
+            {/* Clean Light Studio SVG Thermal Chart */}
+            <div className="my-6 rounded-2xl border border-[#09090B]/10 bg-white p-5">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-[13px] font-medium text-[#27272A]">
                 <span>{currentWorkload.note}</span>
-                <div className="flex items-center gap-5 font-semibold text-white">
+                <div className="flex items-center gap-5 font-semibold text-[#09090B]">
                   <span className="inline-flex items-center gap-2">
                     <span className="h-[3px] w-4 rounded-full bg-[#E11D48]" />
                     GPU {currentWorkload.gpuTemp}
                   </span>
                   <span className="inline-flex items-center gap-2">
-                    <span className="h-[3px] w-4 rounded-full bg-white" />
+                    <span className="h-[3px] w-4 rounded-full bg-[#09090B]" />
                     CPU {currentWorkload.cpuTemp}
                   </span>
                 </div>
@@ -1155,7 +1157,7 @@ export default function HomePage() {
               >
                 <defs>
                   <linearGradient id="gpuGlowFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#E11D48" stopOpacity="0.32" />
+                    <stop offset="0%" stopColor="#E11D48" stopOpacity="0.18" />
                     <stop offset="100%" stopColor="#E11D48" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
@@ -1167,14 +1169,14 @@ export default function HomePage() {
                       y1={y}
                       x2="592"
                       y2={y}
-                      stroke="rgba(255,255,255,0.12)"
+                      stroke="rgba(9,9,11,0.12)"
                       strokeWidth="1"
                       strokeDasharray={i === 1 ? "4 4" : undefined}
                     />
                     <text
                       x="0"
                       y={y + 4}
-                      fill="#E4E4E7"
+                      fill="#27272A"
                       fontSize="12"
                       fontWeight="600"
                       className="font-mono"
@@ -1199,7 +1201,7 @@ export default function HomePage() {
                   animate={{ pathLength: 1 }}
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   fill="none"
-                  stroke="#FFFFFF"
+                  stroke="#09090B"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -1228,7 +1230,7 @@ export default function HomePage() {
                     key={label}
                     x={46 + idx * 130}
                     y="162"
-                    fill="#E4E4E7"
+                    fill="#27272A"
                     fontSize="12"
                     fontWeight="600"
                     className="font-mono"
@@ -1240,37 +1242,37 @@ export default function HomePage() {
             </div>
 
             {/* High-Contrast Certification Checklist */}
-            <div className="divide-y divide-white/12">
+            <div className="divide-y divide-[#09090B]/10">
               <div className="flex flex-wrap items-center justify-between gap-3 py-3.5 text-[15px]">
-                <span className="flex items-center gap-3 font-medium text-white">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#10B981]" />
+                <span className="flex items-center gap-3 font-semibold text-[#09090B]">
+                  <CheckCircle2 className="h-4.5 w-4.5 text-[#059669]" />
                   OCCT 24-hour full-load stability
                 </span>
                 <span
                   className={`rounded-md px-3 py-1 font-mono text-[11.5px] font-bold ${
                     currentWorkload.statusTone === "emerald"
-                      ? "bg-[#10B981]/15 text-[#34D399]"
-                      : "bg-[#E11D48]/20 text-[#FDA4AF]"
+                      ? "bg-[#10B981]/12 text-[#047857]"
+                      : "bg-[#E11D48]/10 text-[#BE123C]"
                   }`}
                 >
                   {currentWorkload.status}
                 </span>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 py-3.5 text-[15px]">
-                <span className="flex items-center gap-3 font-medium text-white">
+                <span className="flex items-center gap-3 font-semibold text-[#09090B]">
                   <Fan className="h-4.5 w-4.5 text-[#E11D48]" />
                   Custom braided cable &amp; airflow audit
                 </span>
-                <span className="rounded-md bg-white/12 px-3 py-1 font-mono text-[11.5px] font-bold text-white">
+                <span className="rounded-md bg-[#E4E4E7] px-3 py-1 font-mono text-[11.5px] font-bold text-[#09090B]">
                   PASS · SIGNED
                 </span>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 py-3.5 text-[15px]">
-                <span className="flex items-center gap-3 font-medium text-white">
+                <span className="flex items-center gap-3 font-semibold text-[#09090B]">
                   <ShieldCheck className="h-4.5 w-4.5 text-[#E11D48]" />
                   Anti-static foam-injected transit crate
                 </span>
-                <span className="rounded-md bg-white/12 px-3 py-1 font-mono text-[11.5px] font-bold text-white">
+                <span className="rounded-md bg-[#E4E4E7] px-3 py-1 font-mono text-[11.5px] font-bold text-[#09090B]">
                   INSURED · READY
                 </span>
               </div>
