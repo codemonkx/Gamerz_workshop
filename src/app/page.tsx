@@ -35,6 +35,7 @@ const TEARDOWN_PARTS = [
   {
     id: "mesh",
     num: "01",
+    tabLabel: "Aluminum Shell",
     label: "Perforated Aluminum Shell",
     metric: "6061-T6 CNC",
     summary:
@@ -45,6 +46,7 @@ const TEARDOWN_PARTS = [
   {
     id: "block",
     num: "02",
+    tabLabel: "Copper Block",
     label: "Copper Cold Plate Block",
     metric: "24 dBA floor",
     summary:
@@ -55,6 +57,7 @@ const TEARDOWN_PARTS = [
   {
     id: "board",
     num: "03",
+    tabLabel: "ATX & DDR5",
     label: "Creator ATX & DDR5 Array",
     metric: "128GB ready",
     summary:
@@ -65,6 +68,7 @@ const TEARDOWN_PARTS = [
   {
     id: "cables",
     num: "04",
+    tabLabel: "Cable Harness",
     label: "Hand-Combed Harness",
     metric: "±0.5 mm cut",
     summary:
@@ -75,6 +79,7 @@ const TEARDOWN_PARTS = [
   {
     id: "gpu",
     num: "05",
+    tabLabel: "GPU Assembly",
     label: "Flagship GPU Assembly",
     metric: "62°C sustained",
     summary:
@@ -85,6 +90,7 @@ const TEARDOWN_PARTS = [
   {
     id: "psu",
     num: "06",
+    tabLabel: "Platinum PSU",
     label: "Modular Platinum Power",
     metric: "92% efficiency",
     summary:
@@ -280,14 +286,14 @@ export default function HomePage() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-[620px]"
+            className="max-w-[700px]"
           >
             <p className="mb-5 inline-flex items-center gap-2 text-[13px] font-medium text-[#3F3F46]">
               <span className="h-2 w-2 rounded-full bg-[#DC1F3B]" />
               <span>Gaya Workshop · Open 10:30 AM – 9:00 PM</span>
             </p>
 
-            <h1 className="text-[clamp(3rem,5.4vw,4.9rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[#0A0A0B]">
+            <h1 className="text-[clamp(2.8rem,4.7vw,4.35rem)] font-bold leading-[1.04] tracking-[-0.04em] text-[#0A0A0B]">
               Custom rigs, built
               <br />
               without compromise.
@@ -298,7 +304,7 @@ export default function HomePage() {
               shipped across India with full GST and insured crating.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-5">
+            <div className="mt-9 flex flex-wrap items-center gap-6">
               <Link
                 href="/configurator"
                 className="inline-flex h-12 items-center justify-center rounded-full bg-[#0A0A0B] px-7 text-[14.5px] font-semibold text-white transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0B] focus-visible:ring-offset-2"
@@ -307,7 +313,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/prebuilds"
-                className="inline-flex h-12 items-center justify-center gap-1.5 border-b border-[#0A0A0B] px-1 text-[14.5px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
+                className="inline-flex items-center justify-center gap-1.5 border-b border-[#0A0A0B]/70 pb-1 text-[14.5px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
               >
                 Explore prebuilds
                 <ArrowUpRight className="h-4 w-4" />
@@ -422,7 +428,7 @@ export default function HomePage() {
 
         {/* Clean Single-Line Selector + Seamless Active Readout (No Heavy Boxes) */}
         <div className="mx-auto mt-6 max-w-[1280px] px-6 md:px-10 lg:px-12">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-[#0A0A0B]/12 pb-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 border-b border-[#0A0A0B]/12 lg:flex-nowrap">
             {TEARDOWN_PARTS.map((part) => {
               const active = part.id === activePartId;
               return (
@@ -430,7 +436,7 @@ export default function HomePage() {
                   key={part.id}
                   type="button"
                   onClick={() => setActivePartId(part.id)}
-                  className={`relative cursor-pointer pb-2 text-[13.5px] font-medium transition-colors ${
+                  className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-4 text-[13.5px] font-medium transition-colors ${
                     active
                       ? "font-semibold text-[#0A0A0B]"
                       : "text-[#52525B] hover:text-[#0A0A0B]"
@@ -443,7 +449,7 @@ export default function HomePage() {
                   >
                     {part.num}
                   </span>
-                  {part.label}
+                  {part.tabLabel}
                   {active && (
                     <motion.span
                       layoutId="teardownUnderline"
@@ -452,7 +458,7 @@ export default function HomePage() {
                         stiffness: 420,
                         damping: 34,
                       }}
-                      className="absolute inset-x-0 -bottom-[21px] h-[2px] bg-[#DC1F3B]"
+                      className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-[#DC1F3B]"
                     />
                   )}
                 </button>
@@ -551,12 +557,12 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
           {/* Header + Clean Single-Row Underlined Selector */}
-          <div className="flex flex-col items-start justify-between gap-6 border-b border-[#0A0A0B]/12 pb-6 lg:flex-row lg:items-end">
-            <h2 className="text-[clamp(2.2rem,3.8vw,3.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B]">
+          <div className="flex flex-col items-start justify-between gap-6 border-b border-[#0A0A0B]/12 pb-6 lg:flex-row lg:items-end lg:pb-0">
+            <h2 className="text-[clamp(2.2rem,3.8vw,3.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B] lg:pb-6">
               Pick your architecture.
             </h2>
 
-            <div className="flex w-full gap-6 overflow-x-auto lg:w-auto">
+            <div className="flex w-full gap-6 overflow-x-auto lg:w-auto lg:overflow-visible">
               {PREBUILDS_DATA.map((rig, idx) => {
                 const active = idx === activeRigIdx;
                 return (
@@ -564,7 +570,7 @@ export default function HomePage() {
                     key={rig.slug}
                     type="button"
                     onClick={() => setActiveRigIdx(idx)}
-                    className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-3 text-[14px] font-medium transition-colors ${
+                    className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-4 text-[14px] font-medium transition-colors lg:pb-6 ${
                       active
                         ? "font-semibold text-[#0A0A0B]"
                         : "text-[#52525B] hover:text-[#0A0A0B]"
@@ -579,7 +585,7 @@ export default function HomePage() {
                           stiffness: 420,
                           damping: 34,
                         }}
-                        className="absolute inset-x-0 -bottom-[25px] h-[2px] bg-[#0A0A0B] lg:-bottom-[1px]"
+                        className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-[#0A0A0B]"
                       />
                     )}
                   </button>
@@ -659,7 +665,7 @@ export default function HomePage() {
                       </Link>
                       <Link
                         href="/configurator"
-                        className="inline-flex h-12 items-center justify-center border-b border-[#0A0A0B]/30 px-1 text-[14px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
+                        className="inline-flex items-center justify-center border-b border-[#0A0A0B]/40 pb-1 text-[14px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
                       >
                         Customize
                       </Link>
@@ -765,7 +771,7 @@ export default function HomePage() {
                     </span>
                   )}
                   <span className="absolute right-4 top-4 font-mono text-[11.5px] font-medium text-[#3F3F46]">
-                    {build.badge}
+                    {build.acousticDba} dBA
                   </span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
