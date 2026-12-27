@@ -1,6 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Clock,
+  MapPin,
+  MessageCircle,
+  PackageCheck,
+  Phone,
+  Plus,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
 import { WORKSHOP_INFO } from "@/lib/workshop";
 
 const FAQS = [
@@ -27,189 +39,288 @@ const FAQS = [
 ];
 
 const TRACK_STAGES = [
-  "Parts Allocated",
-  "In Assembly",
-  "24h Burn-In",
-  "Shipped",
+  { num: "01", label: "Parts Allocated", note: "Checked & serialized" },
+  { num: "02", label: "In Assembly", note: "Single-tech build" },
+  { num: "03", label: "24h Burn-In", note: "OCCT thermal soak" },
+  { num: "04", label: "Shipped", note: "Insured foam crate" },
+];
+
+const PILLARS = [
+  {
+    icon: ShieldCheck,
+    title: "3-year warranty",
+    detail:
+      "Full parts and labor coverage with advance component replacement and prepaid insured return transit.",
+  },
+  {
+    icon: Wrench,
+    title: "1-on-1 diagnostics",
+    detail:
+      "Speak directly with the Gaya workshop engineers who built your rig—no call centers or ticket queues.",
+  },
+  {
+    icon: PackageCheck,
+    title: "Insured pan-India freight",
+    detail:
+      "Internal expanding Instapak foam locks every GPU and cooler in place for full-value transit protection.",
+  },
 ];
 
 export default function SupportPage() {
   const [openFaq, setOpenFaq] = useState<number>(0);
   const [serial, setSerial] = useState("#GW-0942");
-  const [tracked, setTracked] = useState(true);
+  const [trackedSerial, setTrackedSerial] = useState("#GW-0942");
+
+  const activeStageIndex = 2; // Stage 03: 24h Burn-In
 
   return (
-    <div className="studio-cyclorama min-h-screen pb-20 pt-28 text-[#0E0F12] lg:pt-32">
-      <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-10 px-6 md:px-10 lg:px-12">
-        {/* Header */}
-        <div className="flex flex-col gap-2">
-          <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#E60000]">
-            CONCIERGE SUPPORT // 3-YEAR COVERAGE
-          </p>
-          <h1 className="font-display text-[32px] font-extrabold leading-[1.04] tracking-[-0.02em] text-[#0E0F12] sm:text-[42px]">
-            BUILT TO LAST. BACKED FOR LIFE.
-          </h1>
-        </div>
+    <div className="min-h-screen bg-white pb-24 pt-28 font-sans text-[#0A0A0B] lg:pt-32">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-16 px-6 md:px-10 lg:gap-20 lg:px-12">
+        {/* 1. CLEAN STUDIO HEADER */}
+        <header className="flex flex-col items-start justify-between gap-8 border-b border-[#0A0A0B]/10 pb-12 lg:flex-row lg:items-end">
+          <div>
+            <p className="text-[13px] font-semibold text-[#DC1F3B]">
+              Concierge support &amp; 3-year coverage
+            </p>
+            <h1 className="mt-2 max-w-[18ch] text-[clamp(2.5rem,4.6vw,4.1rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#0A0A0B]">
+              Built to last. Backed for life.
+            </h1>
+            <p className="mt-4 max-w-[54ch] text-[16.5px] leading-[1.6] text-[#3F3F46]">
+              Track your serialized build, talk directly with our workshop
+              technicians in Gaya, or get instant warranty help.
+            </p>
+          </div>
 
-        {/* 2-Column Layout */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          {/* Left Column: 3 Support Cards */}
-          <div className="flex flex-col gap-4 lg:col-span-5">
-            <div className="rounded-2xl border border-[#0E0F12]/[0.08] bg-white p-6">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-[16px] font-bold text-[#0E0F12]">
-                  3-Year Zero-Downtime Warranty
-                </h2>
-                <span className="font-mono text-[10px] font-bold text-[#E60000]">
-                  INCLUDED
-                </span>
-              </div>
-              <p className="mt-2 text-[13px] leading-[1.55] text-[#52525B]">
-                Full parts &amp; labor coverage with cross-shipped advance
-                component replacement and prepaid insured return transit.
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={`https://wa.me/${WORKSHOP_INFO.whatsappNumber}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#0A0A0B] px-6 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              WhatsApp support
+            </a>
+            <a
+              href={WORKSHOP_INFO.phoneHref}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#0A0A0B]/15 bg-white px-6 text-[14px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#0A0A0B]"
+            >
+              <Phone className="h-4 w-4" />
+              {WORKSHOP_INFO.phoneDisplay}
+            </a>
+          </div>
+        </header>
 
-            <div className="rounded-2xl border border-[#0E0F12]/[0.08] bg-white p-6">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-[16px] font-bold text-[#0E0F12]">
-                  1-on-1 Engineer Diagnostics
-                </h2>
-                <span className="font-mono text-[10px] font-bold text-[#52525B]">
-                  DIRECT LINE
-                </span>
+        {/* 2. 3-COLUMN COVERAGE PILLARS */}
+        <section className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {PILLARS.map(({ icon: Icon, title, detail }) => (
+            <div
+              key={title}
+              className="flex flex-col rounded-2xl bg-[#F5F6F8] p-7"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0A0A0B] shadow-sm">
+                <Icon className="h-5 w-5 text-[#DC1F3B]" />
               </div>
-              <p className="mt-2 text-[13px] leading-[1.55] text-[#52525B]">
-                Speak directly with our Gaya workshop engineers for custom build
-                consultations, diagnostics, and warranty support.
-              </p>
-              <div className="mt-4 space-y-1.5 border-t border-[#0E0F12]/[0.08] pt-3 font-mono text-[11px] text-[#52525B]">
-                <p className="text-[#0E0F12] font-semibold">
-                  {WORKSHOP_INFO.address}
-                </p>
-                <p>{WORKSHOP_INFO.hours}</p>
-                <div className="flex flex-wrap gap-3 pt-1">
-                  <a
-                    href={WORKSHOP_INFO.phoneHref}
-                    className="font-bold text-[#0E0F12] underline decoration-[#E60000]/40 underline-offset-4 hover:decoration-[#E60000]"
-                  >
-                    Call {WORKSHOP_INFO.phoneDisplay}
-                  </a>
-                  <a
-                    href={`https://wa.me/${WORKSHOP_INFO.whatsappNumber}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-bold text-[#E60000] hover:underline"
-                  >
-                    WhatsApp Support →
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border-[1.5px] border-[#0E0F12] bg-white p-6">
-              <h2 className="text-[16px] font-bold text-[#0E0F12]">
-                Track Your Build Status
+              <h2 className="mt-5 text-[19px] font-semibold tracking-[-0.015em] text-[#0A0A0B]">
+                {title}
               </h2>
-              <p className="mt-1.5 text-[13px] leading-[1.5] text-[#52525B]">
-                Enter your serialized build ID to inspect assembly milestones,
-                24h burn-in progress, and freight telemetry.
+              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#3F3F46]">
+                {detail}
               </p>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setTracked(true);
-                }}
-                className="mt-4 flex gap-2.5"
-              >
-                <input
-                  type="text"
-                  value={serial}
-                  onChange={(e) => setSerial(e.target.value)}
-                  placeholder="#GW-XXXX"
-                  className="h-11 flex-1 rounded-xl border border-[#0E0F12]/15 bg-[#F8F9FA] px-4 font-mono text-[13px] font-medium text-[#0E0F12] focus:border-[#0E0F12] focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="h-11 rounded-xl bg-[#0E0F12] px-5 text-[13px] font-semibold text-white transition-transform hover:scale-[1.02]"
-                >
-                  Track →
-                </button>
-              </form>
+            </div>
+          ))}
+        </section>
 
-              {tracked && (
-                <div className="mt-5 border-t border-[#0E0F12]/[0.08] pt-4">
-                  <div className="mb-2 flex items-center justify-between font-mono text-[10px]">
-                    <span className="font-bold text-[#0E0F12]">
-                      UNIT {serial || "#GW-0942"} · STAGE 03 OF 04
-                    </span>
-                    <span className="font-bold text-[#E60000]">
-                      24H BURN-IN ACTIVE
-                    </span>
-                  </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#F4F4F5]">
-                    <div className="h-full w-3/4 rounded-full bg-[#E60000]" />
-                  </div>
-                  <div className="mt-2 grid grid-cols-4 gap-1 font-mono text-[10px] text-[#52525B]">
-                    {TRACK_STAGES.map((st, idx) => (
+        {/* 3. CLEAN SERIAL BUILD TRACKER */}
+        <section className="rounded-3xl bg-[#F5F6F8] p-7 sm:p-10">
+          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+            <div>
+              <h2 className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold tracking-[-0.03em] text-[#0A0A0B]">
+                Track your build status.
+              </h2>
+              <p className="mt-1.5 text-[15px] text-[#3F3F46]">
+                Enter your serialized ID to inspect assembly milestones and
+                24-hour burn-in progress.
+              </p>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setTrackedSerial(serial.trim() || "#GW-0942");
+              }}
+              className="flex w-full max-w-md gap-2.5"
+            >
+              <input
+                type="text"
+                value={serial}
+                onChange={(e) => setSerial(e.target.value)}
+                placeholder="#GW-0942"
+                aria-label="Serialized build ID"
+                className="h-12 flex-1 rounded-full bg-white px-5 font-mono text-[13.5px] font-medium text-[#0A0A0B] shadow-sm ring-1 ring-[#0A0A0B]/10 placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0B]"
+              />
+              <button
+                type="submit"
+                className="h-12 shrink-0 cursor-pointer rounded-full bg-[#0A0A0B] px-6 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]"
+              >
+                Track
+              </button>
+            </form>
+          </div>
+
+          <div className="mt-9 border-t border-[#0A0A0B]/10 pt-8">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <p className="font-mono text-[12.5px] font-semibold text-[#0A0A0B]">
+                Unit {trackedSerial} · Stage 03 of 04
+              </p>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 font-mono text-[11.5px] font-semibold text-[#DC1F3B] shadow-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#DC1F3B]" />
+                24h burn-in active
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {TRACK_STAGES.map((stage, idx) => {
+                const done = idx < activeStageIndex;
+                const active = idx === activeStageIndex;
+                return (
+                  <div
+                    key={stage.num}
+                    className={`rounded-2xl p-5 transition-colors ${
+                      active
+                        ? "bg-white shadow-sm ring-1 ring-[#0A0A0B]/12"
+                        : done
+                          ? "bg-white/70"
+                          : "bg-white/40"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
                       <span
-                        key={st}
-                        className={
-                          idx <= 2 ? "font-bold text-[#0E0F12]" : "text-[#A1A1AA]"
-                        }
+                        className={`font-mono text-[12px] font-bold ${
+                          active
+                            ? "text-[#DC1F3B]"
+                            : done
+                              ? "text-[#0A0A0B]"
+                              : "text-[#71717A]"
+                        }`}
                       >
-                        {st}
+                        {stage.num}
                       </span>
-                    ))}
+                      <span
+                        className={`h-2 w-2 rounded-full ${
+                          active
+                            ? "bg-[#DC1F3B]"
+                            : done
+                              ? "bg-[#0A0A0B]"
+                              : "bg-[#0A0A0B]/15"
+                        }`}
+                      />
+                    </div>
+                    <p
+                      className={`mt-3 text-[15.5px] font-semibold ${
+                        idx <= activeStageIndex
+                          ? "text-[#0A0A0B]"
+                          : "text-[#71717A]"
+                      }`}
+                    >
+                      {stage.label}
+                    </p>
+                    <p className="mt-0.5 text-[13px] text-[#52525B]">
+                      {stage.note}
+                    </p>
                   </div>
-                </div>
-              )}
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. FAQ & WORKSHOP VISIT SPLIT */}
+        <section
+          id="faq"
+          className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16"
+        >
+          {/* Left Sticky Context & Address */}
+          <div className="lg:col-span-4">
+            <h2 className="text-[clamp(1.9rem,3vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0B]">
+              Frequently asked questions.
+            </h2>
+            <p className="mt-3 text-[15.5px] leading-[1.6] text-[#3F3F46]">
+              Everything you need to know about crating, stress testing,
+              upgrades, and warranty coverage.
+            </p>
+
+            <div className="mt-8 space-y-3 border-t border-[#0A0A0B]/10 pt-6 text-[14px] text-[#3F3F46]">
+              <p className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DC1F3B]" />
+                <span>{WORKSHOP_INFO.address}</span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Clock className="h-4 w-4 shrink-0 text-[#DC1F3B]" />
+                <span>{WORKSHOP_INFO.hours}</span>
+              </p>
+              <a
+                href={`https://wa.me/${WORKSHOP_INFO.whatsappNumber}`}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex items-center gap-1 border-b border-[#0A0A0B]/35 pb-0.5 font-semibold text-[#0A0A0B] hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
+              >
+                Ask our workshop directly
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
 
-          {/* Right Column: 5-Item FAQ Accordion */}
-          <div className="rounded-2xl border border-[#0E0F12]/[0.08] bg-white px-6 py-2 sm:px-8 lg:col-span-7">
+          {/* Right Open Hairline Accordion */}
+          <div className="divide-y divide-[#0A0A0B]/12 border-y border-[#0A0A0B]/12 lg:col-span-8">
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div
-                  key={item.q}
-                  className={`border-b border-[#0E0F12]/[0.08] py-5 last:border-b-0 ${
-                    isOpen ? "border-l-2 border-l-[#E60000] pl-4" : ""
-                  }`}
-                >
+                <div key={item.q} className="py-5 sm:py-6">
                   <button
                     type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="flex w-full items-center justify-between gap-4 text-left"
+                    className="flex w-full cursor-pointer items-center justify-between gap-6 text-left"
                   >
-                    <span
-                      className={`text-[15px] ${
-                        isOpen
-                          ? "font-bold text-[#0E0F12]"
-                          : "font-semibold text-[#0E0F12]"
-                      }`}
-                    >
+                    <span className="text-[17px] font-semibold leading-snug text-[#0A0A0B]">
                       {item.q}
                     </span>
                     <span
-                      className={`font-mono text-[16px] font-bold ${
-                        isOpen ? "text-[#E60000]" : "text-[#71717A]"
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
+                        isOpen
+                          ? "bg-[#0A0A0B] text-white"
+                          : "bg-[#F3F4F6] text-[#0A0A0B]"
                       }`}
                     >
-                      {isOpen ? "−" : "+"}
+                      <Plus
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          isOpen ? "rotate-45" : ""
+                        }`}
+                      />
                     </span>
                   </button>
-                  {isOpen && (
-                    <p className="mt-2.5 text-[13px] leading-[1.55] text-[#52525B]">
-                      {item.a}
-                    </p>
-                  )}
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="max-w-[64ch] pt-3.5 text-[15px] leading-[1.65] text-[#3F3F46]">
+                          {item.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );
