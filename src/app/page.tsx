@@ -10,21 +10,9 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  CheckCircle2,
-  Cpu,
-  Fan,
-  Gauge,
-  MessageCircle,
-  ShieldCheck,
-  Volume2,
-  Zap,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { WORKSHOP_INFO } from "@/lib/workshop";
 import { PREBUILDS_DATA } from "@/lib/prebuilds";
-import { HardwareCard } from "@/components/HardwareCard";
 
 type FilterCategory = "All Builds" | "4K Gaming" | "Creator" | "AI / Render";
 type WorkloadId = "gaming" | "render" | "idle";
@@ -42,84 +30,94 @@ function formatINR(slug: string, fallbackUsd: number): string {
   return `₹${inr.toLocaleString("en-IN")}`;
 }
 
-const CHAPTERS = [
-  { id: "hero", num: "01", label: "Studio" },
-  { id: "lineup", num: "02", label: "Systems" },
-  { id: "architecture", num: "03", label: "Teardown" },
-  { id: "builds", num: "04", label: "Catalog" },
-  { id: "telemetry", num: "05", label: "Lab" },
-] as const;
-
-const HERO_PINS = [
+// Verified directly against public/images/exploded-light.jpg (1344 x 756)
+const TEARDOWN_PARTS = [
+  {
+    id: "mesh",
+    num: "01",
+    label: "Perforated Aluminum Shell",
+    metric: "6061-T6 CNC",
+    summary:
+      "Bead-blasted anodized front and top panels milled for unrestricted front-to-back laminar intake.",
+    pinX: 19,
+    pinY: 70,
+  },
+  {
+    id: "block",
+    num: "02",
+    label: "Copper Cold Plate Block",
+    metric: "24 dBA floor",
+    summary:
+      "High-density micro-fin copper loop drawing heat directly away from sustained multi-core loads.",
+    pinX: 37,
+    pinY: 44,
+  },
+  {
+    id: "board",
+    num: "03",
+    label: "Creator ATX & DDR5 Array",
+    metric: "128GB ready",
+    summary:
+      "EXPO-validated low-latency memory seated on workstation-grade VRM cooling for zero throttling.",
+    pinX: 45,
+    pinY: 50,
+  },
+  {
+    id: "cables",
+    num: "04",
+    label: "Hand-Combed Harness",
+    metric: "±0.5 mm cut",
+    summary:
+      "Individually sleeved paracord leads measured per chassis so airflow channels remain completely open.",
+    pinX: 54,
+    pinY: 50,
+  },
   {
     id: "gpu",
-    shortLabel: "RTX 5090",
-    label: "RTX 5090 GPU Core",
-    detail: "Vertical cold-air intake path · 62°C sustained load",
-    metric: "62°C MAX",
-    x: 67,
-    y: 58,
+    num: "05",
+    label: "Flagship GPU Assembly",
+    metric: "62°C sustained",
+    summary:
+      "Triple-fan thermal shroud isolated in its own fresh-air zone for quiet 4K ray-tracing and AI inference.",
+    pinX: 59,
+    pinY: 29,
   },
   {
-    id: "cooling",
-    shortLabel: "360mm AIO",
-    label: "360mm Liquid Loop",
-    detail: "Push-pull static pressure fans · whisper-quiet pump",
-    metric: "24 dBA",
-    x: 76,
-    y: 25,
-  },
-  {
-    id: "chassis",
-    shortLabel: "CNC Frame",
-    label: "Anodized Aluminum Frame",
-    detail: "Precision-machined shell · hand-combed paracord leads",
-    metric: "6061-T6",
-    x: 88,
-    y: 44,
+    id: "psu",
+    num: "06",
+    label: "Modular Platinum Power",
+    metric: "92% efficiency",
+    summary:
+      "ATX 3.1 transient-ready delivery with dedicated 12V-2x6 cabling and zero-RPM acoustic stop at idle.",
+    pinX: 68,
+    pinY: 54,
   },
 ] as const;
 
-const TEARDOWN_ZONES = [
+const COMPONENT_CRAFT = [
   {
-    num: "01",
-    title: "Chassis & Airflow",
-    shortLabel: "CNC Aluminum Mesh",
-    desc: "Precision-machined enclosure engineered for laminar front-to-back intake with zero turbulent dead zones.",
-    specs: ["Anodized 6061 Aluminum", "Laminar Flow Path"],
-    metric: "380 CFM",
-    pinX: 83,
-    pinY: 32,
+    image: "/images/gpu-light.jpg",
+    alt: "Triple-fan brushed aluminum graphics card with copper heatsink and red trim",
+    label: "Graphics Architecture",
+    title: "Sustained peak clocks without acoustic spike.",
+    detail:
+      "Isolated fresh-air intake feeds flagship RTX 50-series GPUs, holding under 62°C across multi-hour renders and 4K gaming.",
   },
   {
-    num: "02",
-    title: "GPU Thermal Path",
-    shortLabel: "Triple-Fan Cold Intake",
-    desc: "Direct bottom-to-top cold air feed supplies the triple-fan GPU directly, holding peak clocks under 62°C.",
-    specs: ["RTX 5090 Ready", "62°C Peak Load"],
-    metric: "62°C MAX",
-    pinX: 43,
-    pinY: 64,
+    image: "/images/cooling-light.jpg",
+    alt: "Custom CNC aluminum and copper liquid cooling assembly with anodized fittings",
+    label: "Liquid Thermal Loop",
+    title: "Machined cooling tuned for silence.",
+    detail:
+      "Custom pressure-tested loops and calibrated static-pressure fan curves keep everyday workstation loads quieter than a library.",
   },
   {
-    num: "03",
-    title: "Liquid Cooling",
-    shortLabel: "360mm Top Radiator",
-    desc: "Custom-tuned static pressure fans and a silent matte-black pump block sustain full boost under 24 dBA.",
-    specs: ["24 dBA Acoustic Floor", "360mm Radiator"],
-    metric: "24 dBA",
-    pinX: 73,
-    pinY: 16,
-  },
-  {
-    num: "04",
-    title: "Cable Routing",
-    shortLabel: "Paracord Sleeved Leads",
-    desc: "Hand-combed paracord cables cut to exact millimeter lengths for clean geometry and unobstructed exhaust.",
-    specs: ["Hand-Combed Harness", "Zero GPU Sag"],
-    metric: "±0.5 MM",
-    pinX: 56,
-    pinY: 42,
+    image: "/images/mobo-light.jpg",
+    alt: "Matte-black workstation motherboard with brushed aluminum memory heatspreaders",
+    label: "Board & Memory",
+    title: "Verified silicon from the ground up.",
+    detail:
+      "AM5 and Threadripper creator boards paired with EXPO-tuned DDR5 kits and Gen5 NVMe storage, tested before final assembly.",
   },
 ] as const;
 
@@ -137,12 +135,12 @@ const WORKLOAD_PROFILES: Record<
     gpuTemp: string;
     cpuTemp: string;
     noise: string;
+    power: string;
     note: string;
     gpuPath: string;
     gpuArea: string;
     cpuPath: string;
     status: string;
-    statusTone: "red" | "emerald";
   }
 > = {
   gaming: {
@@ -150,91 +148,53 @@ const WORKLOAD_PROFILES: Record<
     gpuTemp: "61°C",
     cpuTemp: "56°C",
     noise: "23.8 dBA",
-    note: "Sustained Cyberpunk 2077 4K Path-Tracing soak · 24h continuous",
+    power: "640 W",
+    note: "Sustained 4K path-tracing soak test across 24 continuous hours",
     gpuPath:
-      "M 46 84 L 96 68 L 146 64 L 196 66 L 246 62 L 296 64 L 346 62 L 396 65 L 446 63 L 496 62 L 546 64 L 592 62",
+      "M 48 92 L 116 74 L 184 70 L 252 72 L 320 68 L 388 70 L 456 68 L 524 70 L 592 68 L 656 69",
     gpuArea:
-      "M 46 84 L 96 68 L 146 64 L 196 66 L 246 62 L 296 64 L 346 62 L 396 65 L 446 63 L 496 62 L 546 64 L 592 62 L 592 150 L 46 150 Z",
+      "M 48 92 L 116 74 L 184 70 L 252 72 L 320 68 L 388 70 L 456 68 L 524 70 L 592 68 L 656 69 L 656 170 L 48 170 Z",
     cpuPath:
-      "M 46 102 L 96 86 L 146 82 L 196 84 L 246 80 L 296 82 L 346 80 L 396 82 L 446 83 L 496 80 L 546 82 L 592 80",
-    status: "PASS · 0 ERRORS",
-    statusTone: "emerald",
+      "M 48 112 L 116 94 L 184 90 L 252 92 L 320 88 L 388 90 L 456 89 L 524 91 L 592 88 L 656 89",
+    status: "Passed · 0 errors",
   },
   render: {
     label: "AI Render",
     gpuTemp: "67°C",
     cpuTemp: "63°C",
     noise: "26.4 dBA",
-    note: "Dual-load Blender Cycles + local LLM inference · 24h continuous",
+    power: "760 W",
+    note: "Dual-load Blender Cycles and local LLM inference soak across 24 hours",
     gpuPath:
-      "M 46 68 L 96 50 L 146 46 L 196 48 L 246 44 L 296 46 L 346 42 L 396 45 L 446 43 L 496 44 L 546 42 L 592 43",
+      "M 48 74 L 116 56 L 184 52 L 252 54 L 320 50 L 388 52 L 456 49 L 524 51 L 592 49 L 656 50",
     gpuArea:
-      "M 46 68 L 96 50 L 146 46 L 196 48 L 246 44 L 296 46 L 346 42 L 396 45 L 446 43 L 496 44 L 546 42 L 592 43 L 592 150 L 46 150 Z",
+      "M 48 74 L 116 56 L 184 52 L 252 54 L 320 50 L 388 52 L 456 49 L 524 51 L 592 49 L 656 50 L 656 170 L 48 170 Z",
     cpuPath:
-      "M 46 86 L 96 68 L 146 64 L 196 66 L 246 62 L 296 64 L 346 61 L 396 63 L 446 61 L 496 62 L 546 61 L 592 62",
-    status: "PASS · ZERO THROTTLE",
-    statusTone: "emerald",
+      "M 48 94 L 116 74 L 184 70 L 252 72 L 320 68 L 388 70 L 456 67 L 524 69 L 592 67 L 656 68",
+    status: "Passed · Zero throttle",
   },
   idle: {
     label: "Idle / Studio",
     gpuTemp: "34°C",
     cpuTemp: "31°C",
     noise: "18.2 dBA",
-    note: "Zero-RPM acoustic stop engaged for mastering & edit suites",
+    power: "82 W",
+    note: "Zero-RPM acoustic stop engaged for color grading and audio rooms",
     gpuPath:
-      "M 46 128 L 96 126 L 146 127 L 196 126 L 246 125 L 296 126 L 346 125 L 396 126 L 446 125 L 496 126 L 546 125 L 592 125",
+      "M 48 144 L 116 142 L 184 143 L 252 142 L 320 141 L 388 142 L 456 141 L 524 142 L 592 141 L 656 141",
     gpuArea:
-      "M 46 128 L 96 126 L 146 127 L 196 126 L 246 125 L 296 126 L 346 125 L 396 126 L 446 125 L 496 126 L 546 125 L 592 125 L 592 150 L 46 150 Z",
+      "M 48 144 L 116 142 L 184 143 L 252 142 L 320 141 L 388 142 L 456 141 L 524 142 L 592 141 L 656 141 L 656 170 L 48 170 Z",
     cpuPath:
-      "M 46 138 L 96 136 L 146 137 L 196 136 L 246 135 L 296 136 L 346 135 L 396 136 L 446 135 L 496 136 L 546 135 L 592 135",
-    status: "SILENT · ZERO-RPM",
-    statusTone: "red",
+      "M 48 154 L 116 152 L 184 153 L 252 152 L 320 151 L 388 152 L 456 151 L 524 152 L 592 151 L 656 151",
+    status: "Silent · Zero-RPM",
   },
 };
 
-function StudioImage({
-  src,
-  alt,
-  className,
-  loading,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-  loading?: "lazy" | "eager";
-}) {
-  const [failed, setFailed] = useState(false);
-
-  if (failed) {
-    return (
-      <div
-        className={`flex items-center justify-center rounded-2xl border border-dashed border-current/20 font-mono text-xs ${className ?? ""}`}
-      >
-        {alt}
-      </div>
-    );
-  }
-
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      alt={alt}
-      loading={loading}
-      decoding="async"
-      onError={() => setFailed(true)}
-      className={className}
-    />
-  );
-}
-
 export default function HomePage() {
-  const [activePinId, setActivePinId] = useState<string>("gpu");
+  const [activePartId, setActivePartId] = useState<string>("gpu");
   const [activeRigIdx, setActiveRigIdx] = useState<number>(1);
-  const [activeZoneIdx, setActiveZoneIdx] = useState<number>(0);
   const [activeFilter, setActiveFilter] = useState<FilterCategory>("All Builds");
   const [activeWorkload, setActiveWorkload] = useState<WorkloadId>("gaming");
-  const [activeChapter, setActiveChapter] = useState<string>("hero");
   const [mounted, setMounted] = useState(false);
 
   const rawReducedMotion = useReducedMotion();
@@ -245,13 +205,12 @@ export default function HomePage() {
   }, []);
 
   const heroRef = useRef<HTMLElement>(null);
-  const lineupRef = useRef<HTMLElement>(null);
   const teardownRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress: pageScroll } = useScroll();
   const smoothPageScroll = useSpring(pageScroll, {
-    stiffness: 140,
-    damping: 26,
+    stiffness: 160,
+    damping: 30,
     restDelta: 0.001,
   });
 
@@ -259,320 +218,345 @@ export default function HomePage() {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const heroBgScale = useTransform(heroScroll, [0, 1], [1, 1.08]);
-  const heroBgY = useTransform(heroScroll, [0, 1], [0, 72]);
-  const heroContentY = useTransform(heroScroll, [0, 1], [0, -36]);
-
-  const { scrollYProgress: lineupScroll } = useScroll({
-    target: lineupRef,
-    offset: ["start end", "end start"],
-  });
-  const lineupStageY = useTransform(lineupScroll, [0, 0.5, 1], [48, 0, -40]);
-  const lineupStageScale = useTransform(
-    lineupScroll,
-    [0, 0.5, 1],
-    [0.94, 1.02, 0.96]
-  );
+  const heroImgScale = useTransform(heroScroll, [0, 1], [1, 1.06]);
+  const heroImgY = useTransform(heroScroll, [0, 1], [0, 48]);
 
   const { scrollYProgress: teardownScroll } = useScroll({
     target: teardownRef,
     offset: ["start end", "end start"],
   });
-  const teardownY = useTransform(teardownScroll, [0, 0.5, 1], [36, 0, -28]);
+  const teardownScale = useTransform(teardownScroll, [0, 0.5, 1], [0.97, 1.02, 0.99]);
 
-  useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    CHAPTERS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        (entries) => {
-          if (entries[0]?.isIntersecting) {
-            setActiveChapter(id);
-          }
-        },
-        { rootMargin: "-38% 0px -48% 0px", threshold: 0 }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-    return () => observers.forEach((o) => o.disconnect());
-  }, []);
-
-  const activePin =
-    HERO_PINS.find((p) => p.id === activePinId) ?? HERO_PINS[0];
+  const activePart =
+    TEARDOWN_PARTS.find((p) => p.id === activePartId) ?? TEARDOWN_PARTS[0];
   const activeRig = PREBUILDS_DATA[activeRigIdx] ?? PREBUILDS_DATA[0];
-  const activeZone = TEARDOWN_ZONES[activeZoneIdx] ?? TEARDOWN_ZONES[0];
   const visibleBuilds = PREBUILDS_DATA.filter((b) =>
     b.homeCategories.includes(activeFilter)
   );
-  const currentWorkload = WORKLOAD_PROFILES[activeWorkload];
+  const workload = WORKLOAD_PROFILES[activeWorkload];
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-white font-sans text-[#09090B]">
-      {/* Global Precision Scroll Progress Line */}
+    <div className="min-h-screen w-full overflow-x-clip bg-white font-sans text-[#0A0A0B]">
+      {/* Subtle 2px top scroll progress rule */}
       {!prefersReducedMotion && (
         <motion.div
           aria-hidden="true"
           style={{ scaleX: smoothPageScroll }}
-          className="fixed left-0 right-0 top-0 z-[60] h-[2px] origin-left bg-[#E11D48]"
+          className="fixed left-0 right-0 top-0 z-[60] h-[2px] origin-left bg-[#DC1F3B]"
         />
       )}
 
-      {/* Persistent High-Contrast Bottom Chapter Dock (Never Collides with PC or Edges) */}
-      <nav
-        aria-label="Homepage chapters"
-        className="fixed bottom-5 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-[#09090B]/92 p-1.5 text-white shadow-[0_18px_40px_rgba(9,9,11,0.34)] backdrop-blur-xl md:flex"
-      >
-        {CHAPTERS.map((ch) => {
-          const isActive = activeChapter === ch.id;
-          return (
-            <a
-              key={ch.id}
-              href={`#${ch.id}`}
-              className={`relative flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-[12px] font-semibold transition-colors ${
-                isActive ? "text-white" : "text-[#D4D4D8] hover:text-white"
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="chapterDockPill"
-                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                  className="absolute inset-0 rounded-full bg-white/15 ring-1 ring-white/20"
-                />
-              )}
-              <span
-                className={`relative z-10 font-mono text-[11px] font-bold tabular-nums ${
-                  isActive ? "text-[#E11D48]" : "text-[#A1A1AA]"
-                }`}
-              >
-                {ch.num}
-              </span>
-              <span className="relative z-10">{ch.label}</span>
-            </a>
-          );
-        })}
-      </nav>
-
       {/* =====================================================================
-          CHAPTER 01 — STUDIO HERO (Unobstructed Panoramic PC + Docked Inspector)
+          1. HERO — Unobstructed Full-Bleed Studio Photograph
          ===================================================================== */}
       <section
         ref={heroRef}
         id="hero"
-        className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#ECEEF1] pb-20 pt-28 lg:pb-24 lg:pt-32"
+        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#ECEEF0] pt-28"
       >
-        {/* Full-Bleed Studio Photograph with Weighted Parallax */}
+        {/* Full-bleed panorama — PC cleanly framed on right, zero overlay cards */}
         <motion.div
           aria-hidden="true"
           style={
-            prefersReducedMotion
-              ? undefined
-              : { scale: heroBgScale, y: heroBgY }
+            prefersReducedMotion ? undefined : { scale: heroImgScale, y: heroImgY }
           }
           className="pointer-events-none absolute inset-0 will-change-transform"
         >
-          <StudioImage
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src="/images/hero-studio-panorama.jpg"
             alt="GAMERZWORKSHOP custom matte-black and brushed-aluminum PC tower"
             loading="eager"
-            className="h-full w-full object-cover object-right lg:object-center"
+            decoding="async"
+            className="h-full w-full object-cover object-[78%_center] lg:object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#F4F5F7] via-[#F4F5F7]/75 to-transparent lg:from-[#F2F3F5]/95 lg:via-[#F2F3F5]/45 lg:to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white/85 via-white/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F4F5F6] via-[#F4F5F6]/80 to-transparent lg:from-[#F2F4F6]/92 lg:via-[#F2F4F6]/38 lg:to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#ECEEF0]/90 to-transparent" />
         </motion.div>
 
-        {/* Minimal Pulsing Hardware Target Pins on the PC (Zero Cards Covering the Glass!) */}
-        <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
-          {HERO_PINS.map((pin) => {
-            const active = activePinId === pin.id;
-            return (
-              <button
-                key={pin.id}
-                type="button"
-                aria-label={`Inspect ${pin.label}`}
-                aria-pressed={active}
-                onClick={() => setActivePinId(pin.id)}
-                onMouseEnter={() => setActivePinId(pin.id)}
-                style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
-                className="pointer-events-auto group absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
-              >
-                <span
-                  className={`absolute inset-0 rounded-full transition-transform duration-300 ${
-                    active
-                      ? "scale-100 bg-[#E11D48]/30 ring-1 ring-[#E11D48]/60"
-                      : "scale-75 bg-white/50 group-hover:scale-100"
-                  }`}
-                />
-                <span
-                  className={`relative h-3.5 w-3.5 rounded-full border-2 border-white shadow-md transition-colors ${
-                    active ? "bg-[#E11D48]" : "bg-[#09090B]"
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Main Hero Content Grid */}
-        <motion.div
-          style={prefersReducedMotion ? undefined : { y: heroContentY }}
-          className="relative z-10 mx-auto my-auto grid w-full max-w-[1480px] grid-cols-1 items-end gap-10 px-6 md:px-10 lg:grid-cols-12 lg:px-12"
-        >
-          {/* Left Editorial Stack */}
-          <div className="lg:col-span-6">
-            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#09090B]/15 bg-white px-4 py-1.5 text-[12.5px] font-semibold text-[#09090B] shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-[#E11D48]" />
+        {/* Left Editorial Lockup — Confident Scale, Generous Breathing Room */}
+        <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] px-6 py-12 md:px-10 lg:px-12">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-[620px]"
+          >
+            <p className="mb-5 inline-flex items-center gap-2 text-[13px] font-medium text-[#3F3F46]">
+              <span className="h-2 w-2 rounded-full bg-[#DC1F3B]" />
               <span>Gaya Workshop · Open 10:30 AM – 9:00 PM</span>
-            </div>
+            </p>
 
-            <h1 className="text-[clamp(2.85rem,5vw,4.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#09090B]">
+            <h1 className="text-[clamp(3rem,5.4vw,4.9rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[#0A0A0B]">
               Custom rigs, built
               <br />
               without compromise.
             </h1>
 
-            <p className="mt-6 max-w-[44ch] text-[17px] leading-[1.6] text-[#27272A]">
-              Hand-assembled end-to-end by one lead technician, 24-hour thermal
-              burn-in tested, and delivered across India with full GST and
-              insured transit.
+            <p className="mt-6 max-w-[42ch] text-[17.5px] leading-[1.6] text-[#27272A]">
+              Hand-assembled by one lead technician, 24-hour stress tested, and
+              shipped across India with full GST and insured crating.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <div className="mt-9 flex flex-wrap items-center gap-5">
               <Link
                 href="/configurator"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[#09090B] px-7 text-[14.5px] font-semibold text-white shadow-[0_8px_24px_rgba(9,9,11,0.18)] transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09090B] focus-visible:ring-offset-2"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-[#0A0A0B] px-7 text-[14.5px] font-semibold text-white transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0B] focus-visible:ring-offset-2"
               >
                 Configure a build
               </Link>
               <Link
                 href="/prebuilds"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#09090B]/20 bg-white px-6 text-[14.5px] font-semibold text-[#09090B] transition-colors hover:border-[#09090B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09090B] focus-visible:ring-offset-2"
+                className="inline-flex h-12 items-center justify-center gap-1.5 border-b border-[#0A0A0B] px-1 text-[14.5px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
               >
                 Explore prebuilds
+                <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
-          </div>
+          </motion.div>
+        </div>
 
-          {/* Right Bottom Docked Hardware Inspector — Zero Overlap on the GPU Glass */}
-          <div className="flex flex-col items-start gap-3 lg:col-span-6 lg:items-end">
-            <div className="w-full max-w-[390px] rounded-2xl border border-[#09090B]/12 bg-white/95 p-4 shadow-[0_18px_40px_rgba(9,9,11,0.10)] backdrop-blur-md">
-              <div className="flex items-center gap-1.5 border-b border-[#09090B]/10 pb-3">
-                {HERO_PINS.map((pin) => {
-                  const active = pin.id === activePinId;
-                  return (
-                    <button
-                      key={pin.id}
-                      type="button"
-                      onClick={() => setActivePinId(pin.id)}
-                      className={`cursor-pointer rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors ${
-                        active
-                          ? "bg-[#09090B] text-white"
-                          : "bg-[#F3F4F6] text-[#27272A] hover:bg-[#E4E4E7]"
-                      }`}
-                    >
-                      {pin.shortLabel}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activePin.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="pt-3"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-[15px] font-bold text-[#09090B]">
-                      {activePin.label}
-                    </p>
-                    <span className="shrink-0 rounded-md bg-[#E11D48]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#E11D48]">
-                      {activePin.metric}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[13.5px] leading-[1.45] text-[#27272A]">
-                    {activePin.detail}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Bottom Anchored Proof Strip + Scroll Cue */}
-        <div className="relative z-10 mx-auto mt-12 w-full max-w-[1480px] px-6 md:px-10 lg:px-12">
-          <div className="flex flex-col items-start justify-between gap-6 border-t border-[#09090B]/15 pt-6 sm:flex-row sm:items-center">
-            <div className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4 sm:gap-x-10">
-              <div>
-                <p className="text-[22px] font-bold leading-none tracking-[-0.02em] text-[#09090B] tabular-nums">
-                  24H
-                </p>
-                <p className="mt-1.5 text-[12.5px] font-medium text-[#27272A]">
-                  Burn-in tested
-                </p>
-              </div>
-              <div>
-                <p className="whitespace-nowrap text-[22px] font-bold leading-none tracking-[-0.02em] text-[#09090B] tabular-nums">
+        {/* Clean Hairline Bottom Strip — Clear of the PC Chassis */}
+        <div className="relative z-10 w-full border-t border-[#0A0A0B]/10 bg-white/65 backdrop-blur-md">
+          <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center md:px-10 lg:px-12">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[13.5px] text-[#27272A]">
+              <span>
+                <strong className="font-semibold text-[#0A0A0B] tabular-nums">
+                  24h
+                </strong>{" "}
+                burn-in tested
+              </span>
+              <span>
+                <strong className="font-semibold text-[#0A0A0B] tabular-nums">
                   &lt;24 dBA
-                </p>
-                <p className="mt-1.5 text-[12.5px] font-medium text-[#27272A]">
-                  Acoustic floor
-                </p>
-              </div>
-              <div>
-                <p className="text-[22px] font-bold leading-none tracking-[-0.02em] text-[#09090B] tabular-nums">
-                  3-Year
-                </p>
-                <p className="mt-1.5 text-[12.5px] font-medium text-[#27272A]">
-                  Full warranty
-                </p>
-              </div>
-              <div>
-                <p className="text-[22px] font-bold leading-none tracking-[-0.02em] text-[#09090B] tabular-nums">
-                  100%
-                </p>
-                <p className="mt-1.5 text-[12.5px] font-medium text-[#27272A]">
-                  Insured transit
-                </p>
-              </div>
+                </strong>{" "}
+                acoustic floor
+              </span>
+              <span>
+                <strong className="font-semibold text-[#0A0A0B]">3-year</strong>{" "}
+                warranty
+              </span>
+              <span>
+                <strong className="font-semibold text-[#0A0A0B]">100%</strong>{" "}
+                insured transit
+              </span>
             </div>
 
             <a
-              href="#lineup"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#09090B]/15 bg-white px-4 py-2 text-[13px] font-semibold text-[#09090B] shadow-sm transition-colors hover:border-[#09090B]"
+              href="#architecture"
+              className="inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-semibold text-[#0A0A0B] transition-colors hover:text-[#DC1F3B]"
             >
-              <span>Explore systems</span>
-              <ArrowDown className="h-3.5 w-3.5 text-[#E11D48]" />
+              <span>Inspect the build</span>
+              <ArrowDown className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          CHAPTER 02 — FLAGSHIP SYSTEMS STAGE (Solid Studio Architectural Stage)
+          2. INTERACTIVE EXPLODED TEARDOWN — Full-Bleed Studio Canvas
          ===================================================================== */}
       <section
-        ref={lineupRef}
-        id="lineup"
-        className="relative flex min-h-screen flex-col justify-center overflow-hidden border-t border-[#09090B]/15 bg-[#F2F3F5] py-20 text-[#09090B] lg:py-24"
+        ref={teardownRef}
+        id="architecture"
+        className="w-full bg-[#ECEFF2] py-20 lg:py-28"
       >
-        <div className="relative z-10 mx-auto w-full max-w-[1480px] px-6 md:px-10 lg:px-12">
-          {/* Header + Single-Row Underlined System Switcher */}
-          <div className="flex flex-col items-start justify-between gap-8 border-b-2 border-[#09090B] pb-6 lg:flex-row lg:items-end">
-            <div>
-              <p className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#E11D48]">
-                02 / Flagship Systems
-              </p>
-              <h2 className="mt-2 text-[clamp(2.4rem,4.2vw,3.75rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#09090B]">
-                Pick your architecture.
-              </h2>
-            </div>
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
+          <div className="mx-auto max-w-[700px] text-center">
+            <h2 className="text-[clamp(2.2rem,4vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B]">
+              Every millimeter, accounted for.
+            </h2>
+            <p className="mt-4 text-[17px] leading-[1.6] text-[#3F3F46]">
+              Select any point on the teardown to inspect how airflow, cooling,
+              and power come together inside a single enclosure.
+            </p>
+          </div>
+        </div>
 
-            <div className="flex w-full gap-2 overflow-x-auto pb-1 lg:w-auto lg:gap-7 lg:pb-0">
+        {/* Seamless Panoramic Exploded Studio Photograph — Zero Box Border */}
+        <motion.div
+          style={prefersReducedMotion ? undefined : { scale: teardownScale }}
+          className="relative mx-auto mt-8 w-full max-w-[1520px] px-2 will-change-transform sm:px-6 lg:mt-10"
+        >
+          <div className="relative aspect-[16/9] w-full overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/exploded-light.jpg"
+              alt="Exploded industrial design teardown of a GAMERZWORKSHOP custom PC"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+
+            {/* Precision-Aligned Interactive Pins (Zero Ugly Diagonal Lines) */}
+            {TEARDOWN_PARTS.map((part) => {
+              const active = part.id === activePartId;
+              return (
+                <button
+                  key={part.id}
+                  type="button"
+                  aria-label={`Inspect ${part.label}`}
+                  aria-pressed={active}
+                  onClick={() => setActivePartId(part.id)}
+                  onMouseEnter={() => setActivePartId(part.id)}
+                  style={{ left: `${part.pinX}%`, top: `${part.pinY}%` }}
+                  className="group absolute z-20 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC1F3B]"
+                >
+                  <span
+                    className={`absolute inset-0 rounded-full transition-all duration-300 ${
+                      active
+                        ? "scale-125 bg-[#DC1F3B]/25 ring-1 ring-[#DC1F3B]/60"
+                        : "scale-75 bg-white/70 group-hover:scale-100"
+                    }`}
+                  />
+                  <span
+                    className={`relative h-3 w-3 rounded-full border-2 border-white shadow-sm transition-colors ${
+                      active ? "bg-[#DC1F3B]" : "bg-[#0A0A0B]"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Clean Single-Line Selector + Seamless Active Readout (No Heavy Boxes) */}
+        <div className="mx-auto mt-6 max-w-[1280px] px-6 md:px-10 lg:px-12">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-[#0A0A0B]/12 pb-5">
+            {TEARDOWN_PARTS.map((part) => {
+              const active = part.id === activePartId;
+              return (
+                <button
+                  key={part.id}
+                  type="button"
+                  onClick={() => setActivePartId(part.id)}
+                  className={`relative cursor-pointer pb-2 text-[13.5px] font-medium transition-colors ${
+                    active
+                      ? "font-semibold text-[#0A0A0B]"
+                      : "text-[#52525B] hover:text-[#0A0A0B]"
+                  }`}
+                >
+                  <span
+                    className={`mr-1.5 font-mono text-[11.5px] tabular-nums ${
+                      active ? "text-[#DC1F3B]" : "text-[#71717A]"
+                    }`}
+                  >
+                    {part.num}
+                  </span>
+                  {part.label}
+                  {active && (
+                    <motion.span
+                      layoutId="teardownUnderline"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute inset-x-0 -bottom-[21px] h-[2px] bg-[#DC1F3B]"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activePart.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto mt-7 flex max-w-[780px] flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"
+            >
+              <div>
+                <p className="text-[19px] font-semibold tracking-[-0.015em] text-[#0A0A0B]">
+                  {activePart.label}
+                </p>
+                <p className="mt-1.5 max-w-[54ch] text-[15px] leading-[1.6] text-[#3F3F46]">
+                  {activePart.summary}
+                </p>
+              </div>
+              <p className="shrink-0 font-mono text-[14px] font-semibold text-[#DC1F3B] tabular-nums">
+                {activePart.metric}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          3. HARDWARE CRAFT — Pure White Gallery with Full-Resolution Macro Shots
+         ===================================================================== */}
+      <section className="w-full bg-white py-24 lg:py-32">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
+          <div className="flex flex-col items-start justify-between gap-4 pb-12 sm:flex-row sm:items-end">
+            <h2 className="max-w-[18ch] text-[clamp(2.2rem,3.8vw,3.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B]">
+              Built from parts that outlast the trend.
+            </h2>
+            <Link
+              href="/brands"
+              className="inline-flex shrink-0 items-center gap-1.5 border-b border-[#0A0A0B]/30 pb-1 text-[14px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
+            >
+              Authorized partner brands
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
+            {COMPONENT_CRAFT.map((item, idx) => (
+              <motion.article
+                key={item.label}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.5,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group flex flex-col"
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#ECEFF2]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <p className="mt-5 text-[12.5px] font-semibold text-[#DC1F3B]">
+                  {item.label}
+                </p>
+                <h3 className="mt-1.5 text-[21px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0A0A0B]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-[15px] leading-[1.6] text-[#3F3F46]">
+                  {item.detail}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          4. INTERACTIVE SYSTEMS STAGE — Frameless Floating Cutout on Alabaster
+         ===================================================================== */}
+      <section
+        id="lineup"
+        className="w-full bg-[#F5F6F8] py-24 lg:py-32"
+      >
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
+          {/* Header + Clean Single-Row Underlined Selector */}
+          <div className="flex flex-col items-start justify-between gap-6 border-b border-[#0A0A0B]/12 pb-6 lg:flex-row lg:items-end">
+            <h2 className="text-[clamp(2.2rem,3.8vw,3.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B]">
+              Pick your architecture.
+            </h2>
+
+            <div className="flex w-full gap-6 overflow-x-auto lg:w-auto">
               {PREBUILDS_DATA.map((rig, idx) => {
                 const active = idx === activeRigIdx;
                 return (
@@ -580,25 +564,22 @@ export default function HomePage() {
                     key={rig.slug}
                     type="button"
                     onClick={() => setActiveRigIdx(idx)}
-                    className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-3 text-left text-[14px] font-bold transition-colors ${
+                    className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-3 text-[14px] font-medium transition-colors ${
                       active
-                        ? "text-[#09090B]"
-                        : "text-[#52525B] hover:text-[#09090B]"
+                        ? "font-semibold text-[#0A0A0B]"
+                        : "text-[#52525B] hover:text-[#0A0A0B]"
                     }`}
                   >
-                    <span className="mr-2 font-mono text-[11.5px] font-bold text-[#E11D48]">
-                      0{idx + 1}
-                    </span>
                     {rig.name}
                     {active && (
                       <motion.span
-                        layoutId="lineupUnderline"
+                        layoutId="systemsActiveLine"
                         transition={{
                           type: "spring",
-                          stiffness: 400,
-                          damping: 32,
+                          stiffness: 420,
+                          damping: 34,
                         }}
-                        className="absolute inset-x-0 -bottom-[2px] h-[3px] bg-[#E11D48]"
+                        className="absolute inset-x-0 -bottom-[25px] h-[2px] bg-[#0A0A0B] lg:-bottom-[1px]"
                       />
                     )}
                   </button>
@@ -607,366 +588,137 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 2-Column Connected Product Stage */}
-          <div className="mt-12 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Left Live Spec Panel */}
+          <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Left Clean Editorial Specs — Zero Nested Boxes */}
             <div className="lg:col-span-5">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeRig.slug}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-[12.5px] font-bold text-[#E11D48]">
-                      {activeRig.id}
-                    </span>
-                    <span className="rounded-full border border-[#09090B]/20 bg-white px-3 py-1 font-mono text-[11px] font-bold text-[#09090B] shadow-sm">
-                      {activeRig.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 text-[clamp(2.2rem,3.4vw,3.1rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#09090B]">
+                  <p className="font-mono text-[12.5px] font-semibold text-[#DC1F3B]">
+                    {activeRig.id}
+                  </p>
+                  <h3 className="mt-2.5 text-[clamp(2rem,3vw,2.85rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0B]">
                     {activeRig.name}
                   </h3>
-
-                  <p className="mt-4 max-w-[42ch] text-[16.5px] leading-[1.6] text-[#18181B]">
+                  <p className="mt-4 max-w-[42ch] text-[16px] leading-[1.6] text-[#3F3F46]">
                     {activeRig.tagline}
                   </p>
 
-                  {/* Spec Lines */}
-                  <div className="mt-7 space-y-3 border-y border-[#09090B]/20 py-5">
-                    {activeRig.cardSpecs.map((spec) => (
+                  {/* Hairline Spec Ledger */}
+                  <dl className="mt-8 divide-y divide-[#0A0A0B]/10 border-y border-[#0A0A0B]/10">
+                    {activeRig.cardSpecs.map((spec, i) => (
                       <div
                         key={spec}
-                        className="flex items-center gap-3 text-[15.5px] font-semibold text-[#09090B]"
+                        className="flex items-center justify-between gap-4 py-3.5 text-[14.5px]"
                       >
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#E11D48]" />
-                        <span>{spec}</span>
+                        <dt className="text-[#52525B]">
+                          {i === 0 ? "Compute" : "Memory & cooling"}
+                        </dt>
+                        <dd className="text-right font-semibold text-[#0A0A0B]">
+                          {spec}
+                        </dd>
                       </div>
                     ))}
-                  </div>
+                    <div className="flex items-center justify-between gap-4 py-3.5 text-[14.5px]">
+                      <dt className="text-[#52525B]">Acoustics / thermal</dt>
+                      <dd className="font-semibold text-[#0A0A0B] tabular-nums">
+                        {activeRig.acousticDba} dBA · {activeRig.peakTempC}°C
+                        peak
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-4 py-3.5 text-[14.5px]">
+                      <dt className="text-[#52525B]">Power envelope</dt>
+                      <dd className="font-semibold text-[#0A0A0B] tabular-nums">
+                        {activeRig.powerDrawW}W sustained
+                      </dd>
+                    </div>
+                  </dl>
 
-                  {/* Live Acoustic / Thermal / Power Mini Bento */}
-                  <div className="mt-6 grid grid-cols-3 gap-3.5">
-                    <div className="rounded-2xl border border-[#09090B]/15 bg-white p-4 shadow-[0_6px_18px_rgba(9,9,11,0.05)]">
-                      <Volume2 className="h-4.5 w-4.5 text-[#E11D48]" />
-                      <p className="mt-2.5 text-[21px] font-bold text-[#09090B] tabular-nums">
-                        {activeRig.acousticDba} dBA
-                      </p>
-                      <p className="text-[12px] font-medium text-[#3F3F46]">
-                        Noise floor
-                      </p>
-                    </div>
-                    <div className="rounded-2xl border border-[#09090B]/15 bg-white p-4 shadow-[0_6px_18px_rgba(9,9,11,0.05)]">
-                      <Gauge className="h-4.5 w-4.5 text-[#E11D48]" />
-                      <p className="mt-2.5 text-[21px] font-bold text-[#09090B] tabular-nums">
-                        {activeRig.peakTempC}°C
-                      </p>
-                      <p className="text-[12px] font-medium text-[#3F3F46]">
-                        Peak load
-                      </p>
-                    </div>
-                    <div className="rounded-2xl border border-[#09090B]/15 bg-white p-4 shadow-[0_6px_18px_rgba(9,9,11,0.05)]">
-                      <Zap className="h-4.5 w-4.5 text-[#E11D48]" />
-                      <p className="mt-2.5 text-[21px] font-bold text-[#09090B] tabular-nums">
-                        {activeRig.powerDrawW}W
-                      </p>
-                      <p className="text-[12px] font-medium text-[#3F3F46]">
-                        Draw peak
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Price & CTAs */}
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
+                  {/* Price & Actions */}
+                  <div className="mt-9 flex flex-wrap items-end justify-between gap-6">
                     <div>
-                      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#3F3F46]">
-                        Starting at (incl. GST)
+                      <p className="text-[12.5px] font-medium text-[#52525B]">
+                        Starting at, incl. GST
                       </p>
-                      <p className="text-[38px] font-bold leading-tight tracking-[-0.03em] text-[#09090B] tabular-nums">
+                      <p className="mt-0.5 text-[36px] font-bold leading-none tracking-[-0.03em] text-[#0A0A0B] tabular-nums">
                         {formatINR(activeRig.slug, activeRig.basePrice)}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-4">
                       <Link
                         href={`/prebuilds/${activeRig.slug}`}
-                        className="inline-flex h-12 items-center justify-center rounded-full bg-[#09090B] px-7 text-[14.5px] font-bold text-white shadow-[0_10px_24px_rgba(9,9,11,0.18)] transition-transform hover:scale-[1.02]"
+                        className="inline-flex h-12 items-center justify-center rounded-full bg-[#0A0A0B] px-7 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]"
                       >
                         Inspect build
                       </Link>
-                      <a
-                        href="#architecture"
-                        className="inline-flex h-12 items-center justify-center rounded-full border border-[#09090B]/25 bg-white px-5 text-[14px] font-semibold text-[#09090B] transition-colors hover:border-[#09090B]"
+                      <Link
+                        href="/configurator"
+                        className="inline-flex h-12 items-center justify-center border-b border-[#0A0A0B]/30 px-1 text-[14px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
                       >
-                        View teardown
-                      </a>
+                        Customize
+                      </Link>
                     </div>
                   </div>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            {/* Right Grounded High-Impact Studio Stage */}
-            <div className="flex items-center justify-center lg:col-span-7">
-              <div className="relative flex h-[430px] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#09090B]/15 bg-gradient-to-b from-white to-[#EAECEF] p-6 shadow-[0_24px_60px_rgba(9,9,11,0.09)] sm:h-[500px] lg:h-[580px]">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-6 top-5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#52525B]"
-                >
-                  {activeRig.id} // Studio Render
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-6 top-5 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#09090B]"
-                >
-                  <span className="h-2 w-2 rounded-full bg-[#E11D48]" />
-                  In Stock · Custom Built
-                </span>
-
-                <motion.div
-                  style={
-                    prefersReducedMotion
-                      ? undefined
-                      : { y: lineupStageY, scale: lineupStageScale }
-                  }
-                  className="relative flex h-full w-full items-center justify-center will-change-transform"
-                >
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeRig.slug}
-                      initial={{ opacity: 0, scale: 0.92, y: 18 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 1.03, y: -14 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      className="flex h-full w-full items-center justify-center p-4"
-                    >
-                      <StudioImage
-                        src={activeRig.image}
-                        alt={activeRig.name}
-                        className="max-h-[92%] w-full object-contain drop-shadow-[0_34px_56px_rgba(9,9,11,0.24)]"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-                </motion.div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          CHAPTER 03 — CONNECTED TEARDOWN LAB (SVG Connector Lines + Accordion)
-         ===================================================================== */}
-      <section
-        ref={teardownRef}
-        id="architecture"
-        className="relative flex min-h-screen flex-col justify-center border-t border-[#09090B]/15 bg-white py-20 lg:py-24"
-      >
-        <div className="mx-auto w-full max-w-[1480px] px-6 md:px-10 lg:px-12">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b-2 border-[#09090B] pb-6">
-            <div>
-              <p className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#E11D48]">
-                03 / Internal Teardown
-              </p>
-              <h2 className="mt-2 text-[clamp(2.4rem,4.2vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#09090B]">
-                Engineered from the inside out.
-              </h2>
-            </div>
-
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#09090B]/20 bg-[#F2F3F5] px-4 py-2 text-[13px] font-bold text-[#09090B] shadow-sm">
-              <Cpu className="h-4 w-4 text-[#E11D48]" />
-              <span>Inspecting: {activeRig.name}</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Connected Zone Selector */}
-            <div className="space-y-3 lg:col-span-5">
-              {TEARDOWN_ZONES.map((zone, idx) => {
-                const active = activeZoneIdx === idx;
-                return (
-                  <button
-                    key={zone.num}
-                    type="button"
-                    onClick={() => setActiveZoneIdx(idx)}
-                    onMouseEnter={() => setActiveZoneIdx(idx)}
-                    className={`relative w-full cursor-pointer rounded-2xl border-2 p-5 text-left transition-all ${
-                      active
-                        ? "border-[#09090B] bg-[#09090B] text-white shadow-[0_20px_44px_rgba(9,9,11,0.20)]"
-                        : "border-[#09090B]/15 bg-[#F4F5F7] text-[#09090B] hover:border-[#09090B]/40 hover:bg-white"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-3.5">
-                        <span
-                          className={`font-mono text-[13px] font-bold ${
-                            active ? "text-[#E11D48]" : "text-[#3F3F46]"
-                          }`}
-                        >
-                          {zone.num}
-                        </span>
-                        <span className="text-[17px] font-bold">
-                          {zone.title}
-                        </span>
-                      </div>
-                      <span
-                        className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-bold ${
-                          active
-                            ? "bg-white/15 text-white"
-                            : "bg-white text-[#27272A] ring-1 ring-[#09090B]/10"
-                        }`}
-                      >
-                        {zone.metric}
-                      </span>
-                    </div>
-
-                    {active && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                        className="mt-3 pl-8"
-                      >
-                        <p className="text-[14.5px] leading-[1.6] text-[#E4E4E7]">
-                          {zone.desc}
-                        </p>
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {zone.specs.map((spec) => (
-                            <span
-                              key={spec}
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1 font-mono text-[11.5px] font-semibold text-white"
-                            >
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
-                              {spec}
-                            </span>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right Blueprint Exploded Diagram with Live Animated SVG Connector */}
-            <div className="lg:col-span-7">
+            {/* Right Frameless Floating Cutout on Soft Radial Studio Light */}
+            <div className="relative flex h-[380px] items-center justify-center sm:h-[460px] lg:col-span-7 lg:h-[540px]">
               <div
-                className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#09090B]/18 bg-[#F2F3F5] p-6 shadow-[0_24px_60px_rgba(9,9,11,0.08)] sm:p-10"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(rgba(9,9,11,0.13) 1px, transparent 1px)",
-                  backgroundSize: "22px 22px",
-                }}
-              >
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-12 bottom-6 h-12 rounded-full bg-black/15 blur-3xl"
+              />
+              <AnimatePresence mode="wait">
                 <motion.div
-                  style={prefersReducedMotion ? undefined : { y: teardownY }}
-                  className="relative h-full w-full will-change-transform"
+                  key={activeRig.slug}
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0, scale: 0.94, y: 16 }
+                  }
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 1.03, y: -10 }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative flex h-full w-full items-center justify-center"
                 >
-                  <StudioImage
-                    src="/images/pc-exploded.png"
-                    alt="Exploded 3D Custom PC Architecture"
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={activeRig.image}
+                    alt={activeRig.name}
                     loading="lazy"
-                    className="h-full w-full object-contain drop-shadow-[0_28px_48px_rgba(9,9,11,0.18)]"
+                    decoding="async"
+                    className="max-h-[92%] w-full object-contain drop-shadow-[0_32px_48px_rgba(10,10,11,0.18)]"
                   />
-
-                  {/* Dynamic SVG Connector Line from Active Edge Directly to Active Pin */}
-                  <svg
-                    viewBox="0 0 100 100"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-20 hidden h-full w-full sm:block"
-                  >
-                    <motion.line
-                      key={activeZone.num}
-                      x1="0"
-                      y1="50"
-                      x2={activeZone.pinX}
-                      y2={activeZone.pinY}
-                      stroke="#E11D48"
-                      strokeWidth="0.45"
-                      strokeDasharray="1.5 1.2"
-                      initial={
-                        prefersReducedMotion
-                          ? { pathLength: 1 }
-                          : { pathLength: 0 }
-                      }
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  </svg>
-
-                  {/* Interactive Pin Reticles */}
-                  <div className="pointer-events-none absolute inset-0 z-30">
-                    {TEARDOWN_ZONES.map((zone, idx) => {
-                      const active = idx === activeZoneIdx;
-                      return (
-                        <button
-                          key={zone.num}
-                          type="button"
-                          onClick={() => setActiveZoneIdx(idx)}
-                          aria-label={`Select zone ${zone.title}`}
-                          style={{
-                            left: `${zone.pinX}%`,
-                            top: `${zone.pinY}%`,
-                          }}
-                          className="pointer-events-auto absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full"
-                        >
-                          <span
-                            className={`absolute inset-0 rounded-full transition-transform duration-300 ${
-                              active
-                                ? "scale-125 bg-[#E11D48]/25 ring-2 ring-[#E11D48]/50"
-                                : "scale-75 bg-white/75 shadow-sm"
-                            }`}
-                          />
-                          <span
-                            className={`relative h-3.5 w-3.5 rounded-full border-2 border-white shadow-md ${
-                              active ? "bg-[#E11D48]" : "bg-[#09090B]"
-                            }`}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
                 </motion.div>
-
-                {/* Docked Bottom-Right Active Zone Readout inside Stage */}
-                <div className="absolute bottom-4 right-4 z-30 rounded-xl border border-[#09090B]/15 bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur-md">
-                  <p className="font-mono text-[11px] font-bold text-[#E11D48]">
-                    Zone {activeZone.num} active
-                  </p>
-                  <p className="text-[14px] font-bold text-[#09090B]">
-                    {activeZone.shortLabel}
-                  </p>
-                </div>
-              </div>
+              </AnimatePresence>
             </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          CHAPTER 04 — SIGNATURE FLEET CATALOG (Full-Viewport Soft Studio Grid)
+          5. FULL LINEUP — Borderless Studio Tiles on Pure White
          ===================================================================== */}
-      <section
-        id="builds"
-        className="flex min-h-screen flex-col justify-center border-t border-[#09090B]/15 bg-[#F2F3F5] py-20 lg:py-24"
-      >
-        <div className="mx-auto flex w-full max-w-[1480px] flex-col gap-10 px-6 md:px-10 lg:px-12">
-          <div className="flex flex-col items-start justify-between gap-6 border-b-2 border-[#09090B] pb-6 lg:flex-row lg:items-end">
+      <section id="builds" className="w-full bg-white py-24 lg:py-32">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
+          <div className="flex flex-col items-start justify-between gap-6 pb-12 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#E11D48]">
-                04 / Signature Catalog
-              </p>
-              <h2 className="mt-2 text-[clamp(2.4rem,4.2vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#09090B]">
-                Curated for peak workloads.
+              <h2 className="text-[clamp(2.2rem,3.8vw,3.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B]">
+                Signature lineup.
               </h2>
+              <p className="mt-2.5 text-[16px] text-[#3F3F46]">
+                Four proven architectures, ready to customize down to the cable.
+              </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 rounded-full border border-[#09090B]/20 bg-white p-1.5 shadow-sm sm:flex-nowrap">
+            <div className="flex flex-wrap items-center gap-1 rounded-full bg-[#F1F3F5] p-1">
               {FILTER_TABS.map((tab) => {
                 const isActive = activeFilter === tab;
                 return (
@@ -974,21 +726,21 @@ export default function HomePage() {
                     key={tab}
                     type="button"
                     onClick={() => setActiveFilter(tab)}
-                    className={`relative cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
+                    className={`relative cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
                       isActive
                         ? "text-white"
-                        : "text-[#27272A] hover:text-[#09090B]"
+                        : "text-[#3F3F46] hover:text-[#0A0A0B]"
                     }`}
                   >
                     {isActive && (
                       <motion.span
-                        layoutId="catalogFilterPill"
+                        layoutId="lineupFilterPill"
                         transition={{
                           type: "spring",
-                          stiffness: 400,
-                          damping: 32,
+                          stiffness: 420,
+                          damping: 34,
                         }}
-                        className="absolute inset-0 rounded-full bg-[#09090B]"
+                        className="absolute inset-0 rounded-full bg-[#0A0A0B]"
                       />
                     )}
                     <span className="relative z-10">{tab}</span>
@@ -998,122 +750,142 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {visibleBuilds.map((build, idx) => (
-              <motion.div
+          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {visibleBuilds.map((build) => (
+              <Link
                 key={build.slug}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.42,
-                  delay: idx * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+                href={`/prebuilds/${build.slug}`}
+                prefetch={true}
+                className="group flex h-full flex-col"
               >
-                <HardwareCard
-                  slug={build.slug}
-                  id={build.id}
-                  name={build.name}
-                  price={formatINR(build.slug, build.basePrice)}
-                  badge={build.badge}
-                  flagship={build.flagship}
-                  image={build.image}
-                  specs={build.cardSpecs}
-                  variant="vertical"
-                />
-              </motion.div>
-            ))}
-          </div>
+                <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F3F4F6] p-7 transition-colors duration-300 group-hover:bg-[#EAECEF]">
+                  {build.flagship && (
+                    <span className="absolute left-4 top-4 rounded-full bg-[#DC1F3B] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                      Flagship
+                    </span>
+                  )}
+                  <span className="absolute right-4 top-4 font-mono text-[11.5px] font-medium text-[#3F3F46]">
+                    {build.badge}
+                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={build.image}
+                    alt={build.name}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ viewTransitionName: `pc-hero-${build.slug}` }}
+                    className="h-full max-h-[82%] w-full object-contain drop-shadow-[0_20px_28px_rgba(10,10,11,0.16)]"
+                  />
+                </div>
 
-          {/* Strong Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-[#09090B]/15 bg-white px-7 py-5 shadow-[0_12px_30px_rgba(9,9,11,0.06)]">
-            <p className="text-[15px] font-medium text-[#27272A]">
-              Want custom components, water-cooling, or studio color matching?
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/configurator"
-                className="inline-flex h-11 items-center justify-center rounded-full bg-[#09090B] px-5 text-[13.5px] font-semibold text-white transition-transform hover:scale-[1.02]"
-              >
-                Launch Configurator
+                <div className="mt-5 flex flex-1 flex-col justify-between">
+                  <div>
+                    <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-[#0A0A0B] group-hover:text-[#DC1F3B] transition-colors">
+                      {build.name}
+                    </h3>
+                    <p className="mt-1.5 text-[14px] leading-[1.55] text-[#52525B]">
+                      {build.cardSpecs[0]}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between border-t border-[#0A0A0B]/10 pt-3.5">
+                    <span className="text-[18px] font-bold tracking-[-0.02em] text-[#0A0A0B] tabular-nums">
+                      {formatINR(build.slug, build.basePrice)}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0A0A0B]">
+                      Configure
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </div>
               </Link>
-              <Link
-                href="/prebuilds"
-                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#09090B]/20 bg-white px-5 text-[13.5px] font-semibold text-[#09090B] transition-colors hover:border-[#09090B]"
-              >
-                View full catalog
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          CHAPTER 05 — 24-HOUR STRESS LAB TELEMETRY (Clean Light Studio Lab)
+          6. THE WORKSHOP & 24-HOUR TELEMETRY — Authentic Craft + Clean Data
          ===================================================================== */}
-      <section
-        id="telemetry"
-        className="flex min-h-[90vh] flex-col justify-center border-t border-[#09090B]/15 bg-white py-20 text-[#09090B] lg:py-24"
-      >
-        <div className="mx-auto grid w-full max-w-[1480px] grid-cols-1 items-center gap-12 px-6 md:px-10 lg:grid-cols-12 lg:gap-16 lg:px-12">
-          {/* Left Narrative & Key Proof */}
-          <div className="flex flex-col gap-8 lg:col-span-5">
-            <div>
-              <p className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#E11D48]">
-                05 / The Workshop Standard
-              </p>
-              <h2 className="mt-2 text-[clamp(2.4rem,4.2vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#09090B]">
-                Tested to the limit before it ships.
-              </h2>
-              <p className="mt-5 text-[16.5px] leading-[1.6] text-[#18181B]">
-                Every GAMERZWORKSHOP rig is hand-built by a single lead
-                technician, soaked for 24 continuous hours, and delivered with a
-                signed thermal and acoustic certification report.
-              </p>
+      <section className="w-full bg-[#F5F6F8] py-24 lg:py-32">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
+          {/* Editorial Workshop Split */}
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="overflow-hidden rounded-2xl bg-[#E4E7EB] lg:col-span-7">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/workshop-bench.png"
+                alt="GAMERZWORKSHOP assembly bench with custom anodized PC chassis and sleeved cables"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[3/2] h-full w-full object-cover"
+              />
             </div>
 
-            <div className="grid grid-cols-3 gap-4 border-t-2 border-[#09090B] pt-6">
-              <div>
-                <p className="text-[28px] font-bold tracking-[-0.02em] text-[#09090B] tabular-nums">
-                  24H
-                </p>
-                <p className="mt-1 text-[13px] font-medium text-[#3F3F46]">
-                  Continuous burn-in
-                </p>
+            <div className="lg:col-span-5">
+              <p className="text-[13px] font-semibold text-[#DC1F3B]">
+                Gaya, Bihar · Single-Technician Studio
+              </p>
+              <h2 className="mt-3 text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0B]">
+                One bench. One pair of hands. Zero assembly line.
+              </h2>
+              <p className="mt-5 text-[16px] leading-[1.65] text-[#3F3F46]">
+                Every build begins with individual part inspection and ends with
+                hand-combed cabling, BIOS memory tuning, and a signed 24-hour
+                thermal sheet before it leaves our studio.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-[#0A0A0B]/12 pt-6">
+                <div>
+                  <p className="text-[22px] font-bold text-[#0A0A0B] tabular-nums">
+                    4.9 ★
+                  </p>
+                  <p className="text-[13px] text-[#52525B]">71+ Google reviews</p>
+                </div>
+                <div>
+                  <p className="text-[22px] font-bold text-[#0A0A0B] tabular-nums">
+                    6–8h
+                  </p>
+                  <p className="text-[13px] text-[#52525B]">
+                    Hand assembly per rig
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="whitespace-nowrap text-[28px] font-bold tracking-[-0.02em] text-[#09090B] tabular-nums">
-                  {currentWorkload.noise}
-                </p>
-                <p className="mt-1 text-[13px] font-medium text-[#3F3F46]">
-                  Acoustic reading
-                </p>
-              </div>
-              <div>
-                <p className="text-[28px] font-bold tracking-[-0.02em] text-[#09090B] tabular-nums">
-                  3-Year
-                </p>
-                <p className="mt-1 text-[13px] font-medium text-[#3F3F46]">
-                  Workshop warranty
-                </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <Link
+                  href="/process"
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-[#0A0A0B] px-6 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]"
+                >
+                  See our process
+                </Link>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-1.5 border-b border-[#0A0A0B]/30 pb-0.5 text-[14px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
+                >
+                  Visit the workshop
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
           </div>
 
-          {/* Right Crisp White Telemetry Lab Card */}
-          <div className="rounded-3xl border-2 border-[#09090B]/15 bg-[#F4F5F7] p-6 shadow-[0_24px_60px_rgba(9,9,11,0.09)] sm:p-8 lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#09090B]/10 pb-5">
-              <div className="flex items-center gap-2.5">
-                <span className="h-2 w-2 rounded-full bg-[#E11D48]" />
-                <span className="font-mono text-[12px] font-bold text-[#09090B]">
-                  QC Telemetry · Unit #GW-0942
-                </span>
+          {/* Calm Borderless 24-Hour Telemetry Band */}
+          <div
+            id="telemetry"
+            className="mt-24 border-t border-[#0A0A0B]/12 pt-20"
+          >
+            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+              <div>
+                <h2 className="text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0B]">
+                  24 hours under full load.
+                </h2>
+                <p className="mt-3 max-w-[50ch] text-[16px] leading-[1.6] text-[#3F3F46]">
+                  {workload.note}
+                </p>
               </div>
 
-              <div className="flex items-center gap-1 rounded-full border border-[#09090B]/12 bg-white p-1 shadow-sm">
+              <div className="flex items-center gap-1 rounded-full bg-white p-1 shadow-sm ring-1 ring-[#0A0A0B]/10">
                 {(Object.keys(WORKLOAD_PROFILES) as WorkloadId[]).map((id) => {
                   const active = activeWorkload === id;
                   return (
@@ -1121,21 +893,21 @@ export default function HomePage() {
                       key={id}
                       type="button"
                       onClick={() => setActiveWorkload(id)}
-                      className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
+                      className={`relative cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
                         active
                           ? "text-white"
-                          : "text-[#3F3F46] hover:text-[#09090B]"
+                          : "text-[#3F3F46] hover:text-[#0A0A0B]"
                       }`}
                     >
                       {active && (
                         <motion.span
-                          layoutId="labWorkloadPill"
+                          layoutId="telemetryTabPill"
                           transition={{
                             type: "spring",
                             stiffness: 420,
                             damping: 34,
                           }}
-                          className="absolute inset-0 rounded-full bg-[#09090B]"
+                          className="absolute inset-0 rounded-full bg-[#0A0A0B]"
                         />
                       )}
                       <span className="relative z-10">
@@ -1147,148 +919,171 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Clean Light Studio SVG Thermal Chart */}
-            <div className="my-6 rounded-2xl border border-[#09090B]/10 bg-white p-5">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-[13px] font-medium text-[#27272A]">
-                <span>{currentWorkload.note}</span>
-                <div className="flex items-center gap-5 font-semibold text-[#09090B]">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="h-[3px] w-4 rounded-full bg-[#E11D48]" />
-                    GPU {currentWorkload.gpuTemp}
+            {/* Clean Chart + Live Metrics */}
+            <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="rounded-2xl bg-white p-6 sm:p-8 lg:col-span-8">
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+                  <span className="font-mono text-[12px] font-semibold text-[#52525B]">
+                    Unit #GW-0942 · Continuous Thermal Log
                   </span>
-                  <span className="inline-flex items-center gap-2">
-                    <span className="h-[3px] w-4 rounded-full bg-[#09090B]" />
-                    CPU {currentWorkload.cpuTemp}
-                  </span>
+                  <div className="flex items-center gap-5 text-[13px] font-semibold text-[#0A0A0B]">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="h-[3px] w-4 rounded-full bg-[#DC1F3B]" />
+                      GPU {workload.gpuTemp}
+                    </span>
+                    <span className="inline-flex items-center gap-2">
+                      <span className="h-[3px] w-4 rounded-full bg-[#0A0A0B]" />
+                      CPU {workload.cpuTemp}
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              <svg
-                viewBox="0 0 600 170"
-                className="h-[180px] w-full overflow-visible"
-                role="img"
-                aria-label="24-hour thermal stability telemetry chart"
-              >
-                <defs>
-                  <linearGradient id="gpuGlowFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#E11D48" stopOpacity="0.18" />
-                    <stop offset="100%" stopColor="#E11D48" stopOpacity="0.0" />
-                  </linearGradient>
-                </defs>
+                <svg
+                  viewBox="0 0 680 185"
+                  className="h-[195px] w-full overflow-visible"
+                  role="img"
+                  aria-label="24-hour thermal stability telemetry chart"
+                >
+                  <defs>
+                    <linearGradient
+                      id="studioGpuFill"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop
+                        offset="0%"
+                        stopColor="#DC1F3B"
+                        stopOpacity="0.16"
+                      />
+                      <stop
+                        offset="100%"
+                        stopColor="#DC1F3B"
+                        stopOpacity="0.0"
+                      />
+                    </linearGradient>
+                  </defs>
 
-                {[30, 82, 134].map((y, i) => (
-                  <g key={y}>
-                    <line
-                      x1="46"
-                      y1={y}
-                      x2="592"
-                      y2={y}
-                      stroke="rgba(9,9,11,0.12)"
-                      strokeWidth="1"
-                      strokeDasharray={i === 1 ? "4 4" : undefined}
-                    />
+                  {[34, 92, 150].map((y, i) => (
+                    <g key={y}>
+                      <line
+                        x1="48"
+                        y1={y}
+                        x2="656"
+                        y2={y}
+                        stroke="rgba(10,10,11,0.10)"
+                        strokeWidth="1"
+                        strokeDasharray={i === 1 ? "4 4" : undefined}
+                      />
+                      <text
+                        x="0"
+                        y={y + 4}
+                        fill="#3F3F46"
+                        fontSize="12"
+                        fontWeight="500"
+                        className="font-mono"
+                      >
+                        {["80°C", "60°C", "40°C"][i]}
+                      </text>
+                    </g>
+                  ))}
+
+                  <motion.path
+                    key={`area-${activeWorkload}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.35 }}
+                    d={workload.gpuArea}
+                    fill="url(#studioGpuFill)"
+                  />
+
+                  <motion.path
+                    key={`cpu-${activeWorkload}`}
+                    initial={prefersReducedMotion ? false : { pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    fill="none"
+                    stroke="#0A0A0B"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d={workload.cpuPath}
+                  />
+
+                  <motion.path
+                    key={`gpu-${activeWorkload}`}
+                    initial={prefersReducedMotion ? false : { pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{
+                      duration: 0.85,
+                      delay: 0.06,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    fill="none"
+                    stroke="#DC1F3B"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d={workload.gpuPath}
+                  />
+
+                  {["00h", "06h", "12h", "18h", "24h"].map((label, idx) => (
                     <text
-                      x="0"
-                      y={y + 4}
-                      fill="#27272A"
+                      key={label}
+                      x={48 + idx * 146}
+                      y="178"
+                      fill="#3F3F46"
                       fontSize="12"
-                      fontWeight="600"
+                      fontWeight="500"
                       className="font-mono"
                     >
-                      {["80°C", "60°C", "40°C"][i]}
+                      {label}
                     </text>
-                  </g>
-                ))}
-
-                <motion.path
-                  key={`area-${activeWorkload}`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.4 }}
-                  d={currentWorkload.gpuArea}
-                  fill="url(#gpuGlowFill)"
-                />
-
-                <motion.path
-                  key={`cpu-${activeWorkload}`}
-                  initial={prefersReducedMotion ? false : { pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  fill="none"
-                  stroke="#09090B"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d={currentWorkload.cpuPath}
-                />
-
-                <motion.path
-                  key={`gpu-${activeWorkload}`}
-                  initial={prefersReducedMotion ? false : { pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{
-                    duration: 0.85,
-                    delay: 0.08,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  fill="none"
-                  stroke="#E11D48"
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d={currentWorkload.gpuPath}
-                />
-
-                {["00H", "06H", "12H", "18H", "24H"].map((label, idx) => (
-                  <text
-                    key={label}
-                    x={46 + idx * 130}
-                    y="162"
-                    fill="#27272A"
-                    fontSize="12"
-                    fontWeight="600"
-                    className="font-mono"
-                  >
-                    {label}
-                  </text>
-                ))}
-              </svg>
-            </div>
-
-            {/* High-Contrast Certification Checklist */}
-            <div className="divide-y divide-[#09090B]/10">
-              <div className="flex flex-wrap items-center justify-between gap-3 py-3.5 text-[15px]">
-                <span className="flex items-center gap-3 font-semibold text-[#09090B]">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-[#059669]" />
-                  OCCT 24-hour full-load stability
-                </span>
-                <span
-                  className={`rounded-md px-3 py-1 font-mono text-[11.5px] font-bold ${
-                    currentWorkload.statusTone === "emerald"
-                      ? "bg-[#10B981]/12 text-[#047857]"
-                      : "bg-[#E11D48]/10 text-[#BE123C]"
-                  }`}
-                >
-                  {currentWorkload.status}
-                </span>
+                  ))}
+                </svg>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 py-3.5 text-[15px]">
-                <span className="flex items-center gap-3 font-semibold text-[#09090B]">
-                  <Fan className="h-4.5 w-4.5 text-[#E11D48]" />
-                  Custom braided cable &amp; airflow audit
-                </span>
-                <span className="rounded-md bg-[#E4E4E7] px-3 py-1 font-mono text-[11.5px] font-bold text-[#09090B]">
-                  PASS · SIGNED
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 py-3.5 text-[15px]">
-                <span className="flex items-center gap-3 font-semibold text-[#09090B]">
-                  <ShieldCheck className="h-4.5 w-4.5 text-[#E11D48]" />
-                  Anti-static foam-injected transit crate
-                </span>
-                <span className="rounded-md bg-[#E4E4E7] px-3 py-1 font-mono text-[11.5px] font-bold text-[#09090B]">
-                  INSURED · READY
-                </span>
+
+              <div className="lg:col-span-4">
+                <div className="grid grid-cols-2 gap-6 pb-7 border-b border-[#0A0A0B]/12">
+                  <div>
+                    <p className="text-[30px] font-bold tracking-[-0.025em] text-[#0A0A0B] tabular-nums">
+                      {workload.noise}
+                    </p>
+                    <p className="mt-1 text-[13.5px] text-[#52525B]">
+                      Acoustic level
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[30px] font-bold tracking-[-0.025em] text-[#0A0A0B] tabular-nums">
+                      {workload.power}
+                    </p>
+                    <p className="mt-1 text-[13.5px] text-[#52525B]">
+                      Sustained draw
+                    </p>
+                  </div>
+                </div>
+
+                <ul className="mt-6 space-y-4">
+                  <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
+                    <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
+                    <span>
+                      <strong>OCCT stability:</strong> {workload.status}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
+                    <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
+                    <span>
+                      <strong>Cable &amp; airflow sign-off</strong> included
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
+                    <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
+                    <span>
+                      <strong>Foam-injected insured crate</strong> pan-India
+                    </span>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -1296,11 +1091,10 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          HIGH-CONTRAST ARCHITECTURAL FOOTER
+          7. CALM ARCHITECTURAL FOOTER — Crisp High-Contrast Closure
          ===================================================================== */}
-      <footer className="border-t border-white/15 bg-[#09090B] pb-28 pt-16 text-white">
-        <div className="mx-auto flex w-full max-w-[1480px] flex-col gap-14 px-6 md:px-10 lg:px-12">
-          {/* Closing CTA Row */}
+      <footer className="bg-[#0A0A0B] py-20 text-white">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-14 px-6 md:px-10 lg:px-12">
           <div className="flex flex-col items-start justify-between gap-6 border-b border-white/15 pb-12 lg:flex-row lg:items-center">
             <h2 className="text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
               Ready to spec your machine?
@@ -1308,24 +1102,22 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/configurator"
-                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-white px-7 text-[14.5px] font-bold text-[#09090B] transition-transform hover:scale-[1.02]"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-[14.5px] font-semibold text-[#0A0A0B] transition-transform hover:scale-[1.02]"
               >
-                <span className="h-2 w-2 rounded-full bg-[#E11D48]" />
                 Start your build
               </Link>
               <a
                 href={`https://wa.me/${WORKSHOP_INFO.whatsappNumber}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-[14px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-[14px] font-medium text-white transition-colors hover:border-white hover:bg-white/10"
               >
                 <MessageCircle className="h-4 w-4" />
-                WhatsApp concierge
+                WhatsApp workshop
               </a>
             </div>
           </div>
 
-          {/* 4-Column High-Contrast Directory */}
           <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
             <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
               <div className="flex items-center gap-3">
@@ -1335,78 +1127,74 @@ export default function HomePage() {
                   alt="GAMERZWORKSHOP"
                   className="h-8 w-8 object-contain"
                 />
-                <span className="text-[17px] font-bold tracking-[-0.02em] text-white">
+                <span className="text-[16px] font-bold tracking-[0.04em] text-white">
                   GAMERZWORKSHOP
                 </span>
               </div>
-              <p className="max-w-[280px] text-[14.5px] leading-[1.6] text-[#E4E4E7]">
+              <p className="max-w-[260px] text-[14.5px] leading-[1.6] text-[#D4D4D8]">
                 Hand-built custom PCs engineered in Gaya, Bihar for quiet,
                 sustained flagship performance.
               </p>
             </div>
 
             <div className="flex flex-col gap-3">
-              <h3 className="font-mono text-[12px] font-bold tracking-[0.06em] text-white">
-                Systems
-              </h3>
+              <h3 className="text-[13px] font-semibold text-white">Systems</h3>
               <Link
                 href="/configurator"
-                className="text-[14.5px] text-[#E4E4E7] transition-colors hover:text-white"
+                className="text-[14.5px] text-[#E4E4E7] hover:text-white"
               >
                 Custom Configurator
               </Link>
               <Link
                 href="/prebuilds/gw-01-studio"
-                className="text-[14.5px] text-[#E4E4E7] transition-colors hover:text-white"
+                className="text-[14.5px] text-[#E4E4E7] hover:text-white"
               >
                 Studio Silence
               </Link>
               <Link
                 href="/prebuilds/gw-02-apex"
-                className="text-[14.5px] text-[#E4E4E7] transition-colors hover:text-white"
+                className="text-[14.5px] text-[#E4E4E7] hover:text-white"
               >
                 Apex 4K Ultra
               </Link>
               <Link
                 href="/prebuilds/gw-03-monolith"
-                className="text-[14.5px] text-[#E4E4E7] transition-colors hover:text-white"
+                className="text-[14.5px] text-[#E4E4E7] hover:text-white"
               >
                 Monolith AI
               </Link>
             </div>
 
             <div className="flex flex-col gap-3">
-              <h3 className="font-mono text-[12px] font-bold tracking-[0.06em] text-white">
-                Workshop
-              </h3>
+              <h3 className="text-[13px] font-semibold text-white">Workshop</h3>
               <Link
                 href="/process"
-                className="text-[14.5px] text-[#E4E4E7] transition-colors hover:text-white"
+                className="text-[14.5px] text-[#E4E4E7] hover:text-white"
               >
                 Process &amp; Stress Lab
               </Link>
               <Link
                 href="/gallery"
-                className="text-[14.5px] text-[#E4E4E7] transition-colors hover:text-white"
+                className="text-[14.5px] text-[#E4E4E7] hover:text-white"
               >
                 Client Gallery
               </Link>
               <Link
                 href="/about"
-                className="text-[14.5px] text-[#E4E4E7] transition-colors hover:text-white"
+                className="text-[14.5px] text-[#E4E4E7] hover:text-white"
               >
                 About &amp; Reviews
               </Link>
               <Link
                 href="/support"
-                className="text-[14.5px] text-[#E4E4E7] transition-colors hover:text-white"
+                className="text-[14.5px] text-[#E4E4E7] hover:text-white"
               >
                 Support &amp; Warranty
               </Link>
             </div>
 
             <div className="flex flex-col gap-3">
-              <h3 className="font-mono text-[12px] font-bold tracking-[0.06em] text-white">
+              <h3 className="text-[13px] font-semibold text-white">
                 Visit &amp; Contact
               </h3>
               <p className="text-[14.5px] leading-[1.6] text-[#E4E4E7]">
@@ -1414,7 +1202,7 @@ export default function HomePage() {
               </p>
               <a
                 href={WORKSHOP_INFO.phoneHref}
-                className="font-mono text-[14.5px] font-bold text-white transition-colors hover:text-[#E11D48]"
+                className="font-mono text-[14.5px] font-semibold text-white hover:text-[#DC1F3B]"
               >
                 {WORKSHOP_INFO.phoneDisplay}
               </a>
@@ -1424,12 +1212,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Bottom Legal Row */}
           <div className="flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-7 sm:flex-row sm:items-center">
-            <p className="text-[13.5px] text-[#E4E4E7]">
+            <p className="text-[13.5px] text-[#D4D4D8]">
               © 2026 GAMERZWORKSHOP. All rights reserved.
             </p>
-            <p className="font-mono text-[13px] font-semibold text-white">
+            <p className="text-[13.5px] font-medium text-[#E4E4E7]">
               {WORKSHOP_INFO.ratingSummary}
             </p>
           </div>
