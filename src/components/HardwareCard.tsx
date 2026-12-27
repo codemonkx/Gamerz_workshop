@@ -39,7 +39,7 @@ export function HardwareCard({
       <Link
         href={`/prebuilds/${slug}`}
         prefetch={true}
-        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#0E0F12]/[0.08] bg-white transition-[border-color,box-shadow] duration-300 hover:border-[#0E0F12]/20 hover:shadow-[0_20px_48px_rgba(14,15,18,0.08)] ${
+        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#0E0F12]/15 bg-white shadow-[0_2px_10px_rgba(14,15,18,0.03)] transition-[border-color,box-shadow] duration-300 hover:border-[#0E0F12]/35 hover:shadow-[0_20px_48px_rgba(14,15,18,0.10)] ${
         isHorizontal ? "gap-6 p-5 pb-12 sm:flex-row sm:items-stretch" : "p-6 pb-14"
       }`}
     >
@@ -70,7 +70,7 @@ export function HardwareCard({
             <CardTop id={id} badge={badge} flagship={flagship} />
             <CardBody name={name} specs={specs} />
             <div className="pt-1">
-              <span className="text-[22px] font-bold text-[#0E0F12]">
+              <span className="font-sans text-[22px] font-bold tracking-[-0.02em] text-[#0E0F12]">
                 {price}
               </span>
             </div>
@@ -102,8 +102,8 @@ export function HardwareCard({
 
           <CardBody name={name} specs={specs} />
 
-          <div className="mt-5 border-t border-[#0E0F12]/[0.08] pt-4">
-            <span className="text-[20px] font-bold text-[#0E0F12]">
+          <div className="mt-5 border-t border-[#0E0F12]/10 pt-4">
+            <span className="font-sans text-[21px] font-bold tracking-[-0.02em] text-[#0E0F12]">
               {price}
             </span>
           </div>
@@ -139,8 +139,8 @@ function CardTop({
       <div className="flex items-center gap-2">
         {flagship && <span className="h-1.5 w-1.5 rounded-full bg-[#E60000]" />}
         <span
-          className={`font-mono text-[11px] font-bold ${
-            flagship ? "text-[#0E0F12]" : "text-[#52525B]"
+          className={`font-mono text-[11.5px] font-bold ${
+            flagship ? "text-[#0E0F12]" : "text-[#27272A]"
           }`}
         >
           {id}
@@ -161,11 +161,11 @@ function CardTop({
 
 function CardBody({ name, specs }: { name: string; specs: string[] }) {
   return (
-    <div className="flex flex-col gap-2.5">
-      <h3 className="font-display text-[22px] font-bold text-[#0E0F12]">
+    <div className="flex flex-col gap-2">
+      <h3 className="font-sans text-[20px] font-bold tracking-[-0.02em] text-[#0E0F12]">
         {name}
       </h3>
-      <div className="font-mono text-[12px] leading-[1.6] text-[#52525B]">
+      <div className="font-sans text-[13.5px] font-medium leading-[1.6] text-[#27272A]">
         {specs.map((line) => (
           <p key={line}>{line}</p>
         ))}

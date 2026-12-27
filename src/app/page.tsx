@@ -13,7 +13,7 @@ import {
 } from "framer-motion";
 import { HardwareCard } from "@/components/HardwareCard";
 import { PREBUILDS_DATA } from "@/lib/prebuilds";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
 type FilterCategory = "All Builds" | "4K Gaming" | "Creator" | "AI / Render";
 type WorkloadId = "gaming" | "render" | "idle";
@@ -26,27 +26,43 @@ const PAGE_SECTIONS = [
   { id: "about", label: "05 Telemetry" },
 ] as const;
 
+const PREBUILD_INR_PRICES: Record<string, number> = {
+  "gw-01-studio": 295000,
+  "gw-02-apex": 415000,
+  "gw-03-monolith": 760000,
+  "gw-04-compact": 245000,
+};
+
+function formatRigPriceINR(slug: string, fallbackUsd: number): string {
+  const inr =
+    PREBUILD_INR_PRICES[slug] ?? Math.round((fallbackUsd * 85) / 1000) * 1000;
+  return `₹${inr.toLocaleString("en-IN")}`;
+}
+
 const HERO_HOTSPOTS = [
   {
     id: "cooling",
     label: "360mm Liquid Loop",
     spec: "24 dBA acoustic floor · Push-pull static pressure",
     posClass: "top-[24%] right-[23%]",
-    cardClass: "right-10 top-1/2 -translate-y-1/2",
+    cardClass: "right-7 top-1/2 -translate-y-1/2",
+    lineClass: "w-14 lg:w-20",
   },
   {
     id: "gpu",
     label: "RTX 5090 Architecture",
     spec: "Vertical cold-air intake · 62°C max sustained load",
-    posClass: "top-[57%] right-[33%]",
-    cardClass: "top-10 left-1/2 -translate-x-1/2",
+    posClass: "top-[58%] right-[33%]",
+    cardClass: "right-7 top-1/2 -translate-y-1/2",
+    lineClass: "w-24 lg:w-36 xl:w-44",
   },
   {
     id: "chassis",
     label: "Brushed Aluminum Frame",
     spec: "CNC anodized front panel · Hand-combed paracord leads",
     posClass: "top-[44%] right-[11%]",
-    cardClass: "right-10 top-1/2 -translate-y-1/2",
+    cardClass: "right-7 top-1/2 -translate-y-1/2",
+    lineClass: "w-14 lg:w-20",
   },
 ] as const;
 
@@ -229,22 +245,13 @@ export default function HomePage() {
     [0.93, 1.02, 0.98]
   );
 
-  // Section 03 — Internal Architecture scroll-linked X-Ray laser wipe
+  // Section 03 — Internal Architecture scroll-linked parallax
   const { scrollYProgress: archScroll } = useScroll({
     target: archRef,
     offset: ["start end", "end start"],
   });
-  const explodedClipPath = useTransform(
-    archScroll,
-    [0.2, 0.62],
-    ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]
-  );
-  const laserLeft = useTransform(archScroll, [0.2, 0.62], ["0%", "100%"]);
-  const laserOpacity = useTransform(
-    archScroll,
-    [0.18, 0.24, 0.59, 0.65],
-    [0, 1, 1, 0]
-  );
+  const archPcY = useTransform(archScroll, [0, 0.5, 1], [36, 0, -28]);
+  const archPcScale = useTransform(archScroll, [0, 0.5, 1], [0.96, 1.02, 0.99]);
 
   // Track active section via IntersectionObserver (zero scroll-event setState)
   useEffect(() => {
@@ -283,33 +290,40 @@ export default function HomePage() {
         />
       )}
 
-      {/* Floating Desktop Section Telemetry Rail */}
+      {/* Persistent Floating Desktop Section Rail */}
       <nav
         aria-label="Homepage sections"
-        className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-2.5 xl:flex"
+        className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-2.5 rounded-full border border-[#0A0A0A]/20 bg-white px-3 py-3.5 shadow-[0_12px_32px_rgba(10,10,10,0.14)] xl:right-5 xl:flex"
       >
         {PAGE_SECTIONS.map((sec) => {
           const active = activeSection === sec.id;
+          const num = sec.label.slice(0, 2);
           return (
             <a
               key={sec.id}
               href={`#${sec.id}`}
-              className="group flex items-center gap-2 rounded-full bg-white/85 px-2.5 py-1 font-mono text-[10px] backdrop-blur-md transition-colors hover:bg-white"
+              aria-label={sec.label}
+              className="group relative flex items-center gap-2 py-0.5 font-mono text-[12px]"
             >
               <span
-                className={
-                  active
-                    ? "font-bold text-[#0A0A0A]"
-                    : "text-[#71717A] group-hover:text-[#0A0A0A]"
-                }
+                className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full border border-[#0A0A0A]/15 bg-white px-3 py-1.5 text-[11.5px] font-bold text-[#0A0A0A] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100"
               >
                 {sec.label}
               </span>
               <span
-                className={`h-1.5 w-1.5 rounded-full transition-transform duration-300 ${
+                className={`text-[12px] tabular-nums transition-colors ${
                   active
-                    ? "scale-125 bg-[#E11D48]"
-                    : "bg-[#0A0A0A]/20 group-hover:bg-[#0A0A0A]/60"
+                    ? "font-extrabold text-[#E11D48]"
+                    : "font-bold text-[#18181B] group-hover:text-[#0A0A0A]"
+                }`}
+              >
+                {num}
+              </span>
+              <span
+                className={`rounded-full transition-all duration-300 ${
+                  active
+                    ? "h-2.5 w-2.5 bg-[#E11D48] ring-4 ring-[#E11D48]/20"
+                    : "h-2 w-2 bg-[#0A0A0A]/65 group-hover:bg-[#0A0A0A]"
                 }`}
               />
             </a>
@@ -379,22 +393,28 @@ export default function HomePage() {
                 <AnimatePresence>
                   {isOpen && (
                     <motion.div
-                      initial={{ opacity: 0, y: 6, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 4, scale: 0.96 }}
+                      initial={{ opacity: 0, x: 8, scale: 0.96 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                      exit={{ opacity: 0, x: 6, scale: 0.96 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      className={`pointer-events-none absolute ${spot.cardClass} w-64 rounded-2xl border border-[#0A0A0A]/10 bg-white/95 px-4 py-3 shadow-[0_16px_40px_rgba(10,10,10,0.12)] backdrop-blur-md`}
+                      className={`pointer-events-none absolute ${spot.cardClass} flex items-center`}
                     >
-                      <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.06em] text-[#E11D48]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
-                        VERIFIED SPEC
-                      </p>
-                      <p className="mt-1 text-[13.5px] font-semibold text-[#0A0A0A]">
-                        {spot.label}
-                      </p>
-                      <p className="mt-0.5 text-[12px] leading-snug text-[#52525B]">
-                        {spot.spec}
-                      </p>
+                      <div className="w-[232px] rounded-2xl border border-[#0A0A0A]/12 bg-white/95 px-3.5 py-2.5 shadow-[0_14px_34px_rgba(10,10,10,0.12)] backdrop-blur-md">
+                        <p className="flex items-center gap-1.5 font-mono text-[10.5px] font-bold tracking-[0.06em] text-[#E11D48]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
+                          VERIFIED SPEC
+                        </p>
+                        <p className="mt-1 text-[14px] font-semibold leading-snug text-[#0A0A0A]">
+                          {spot.label}
+                        </p>
+                        <p className="mt-1 text-[13px] leading-[1.45] text-[#3F3F46]">
+                          {spot.spec}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={`h-[1.5px] bg-gradient-to-r from-[#E11D48]/50 to-[#E11D48] ${spot.lineClass}`}
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -403,15 +423,7 @@ export default function HomePage() {
           })}
         </div>
 
-        {/* Top Badge */}
-        <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 md:px-10 lg:px-12">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#0A0A0A]/10 bg-white/85 px-3.5 py-1.5 text-[12px] font-medium text-[#3F3F46] backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
-            <span>Gaya Workshop · Open 10:30 AM – 9:00 PM</span>
-          </div>
-        </div>
-
-        {/* Left Editorial Statement */}
+        {/* Left Editorial Statement — Unified High-Contrast Stack */}
         <motion.div
           style={
             prefersReducedMotion
@@ -420,12 +432,18 @@ export default function HomePage() {
           }
           className="relative z-10 mx-auto my-auto w-full max-w-[1600px] px-6 py-10 will-change-transform md:px-10 lg:px-12"
         >
-          <div className="max-w-[540px]">
-            <h1 className="font-display text-[clamp(2.5rem,4.4vw,4.35rem)] font-extrabold leading-[0.96] tracking-[-0.03em] text-[#0A0A0A]">
-              Custom rigs, built without compromise.
+          <div className="max-w-[640px]">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#0A0A0A]/15 bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#0A0A0A] shadow-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
+              <span>Gaya Workshop · Open 10:30 AM – 9:00 PM</span>
+            </div>
+
+            <h1 className="font-sans text-[clamp(2.6rem,4.2vw,4rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0A]">
+              Custom rigs, built
+              <br className="hidden sm:block" /> without compromise.
             </h1>
 
-            <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.6] text-[#3F3F46]">
+            <p className="mt-5 max-w-[38ch] text-[16px] leading-[1.6] text-[#27272A]">
               Hand-assembled by one lead technician, 24-hour thermal burn-in
               tested, and delivered across India with full GST &amp; insured
               transit.
@@ -440,47 +458,59 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/prebuilds"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#0A0A0A]/15 bg-white/85 px-6 text-[14px] font-medium text-[#0A0A0A] backdrop-blur-md transition-colors hover:border-[#0A0A0A] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#0A0A0A]/20 bg-white px-6 text-[14px] font-semibold text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
               >
                 Explore prebuilds
               </Link>
             </div>
+
+            {/* Anchored High-Contrast 4-Metric Proof Strip */}
+            <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#0A0A0A]/15 pt-6 sm:grid-cols-4">
+              <div>
+                <p className="font-sans text-[22px] font-bold leading-none tracking-[-0.02em] text-[#0A0A0A] sm:text-[26px]">
+                  24H
+                </p>
+                <p className="mt-1.5 font-sans text-[12px] font-medium text-[#3F3F46]">
+                  Burn-In Tested
+                </p>
+              </div>
+              <div>
+                <p className="font-sans whitespace-nowrap text-[22px] font-bold leading-none tracking-[-0.02em] text-[#0A0A0A] sm:text-[26px]">
+                  &lt;24 dBA
+                </p>
+                <p className="mt-1.5 font-sans text-[12px] font-medium text-[#3F3F46]">
+                  Acoustic Floor
+                </p>
+              </div>
+              <div>
+                <p className="font-sans text-[22px] font-bold leading-none tracking-[-0.02em] text-[#0A0A0A] sm:text-[26px]">
+                  3-YR
+                </p>
+                <p className="mt-1.5 font-sans text-[12px] font-medium text-[#3F3F46]">
+                  Full Warranty
+                </p>
+              </div>
+              <div>
+                <p className="font-sans text-[22px] font-bold leading-none tracking-[-0.02em] text-[#0A0A0A] sm:text-[26px]">
+                  100%
+                </p>
+                <p className="mt-1.5 font-sans text-[12px] font-medium text-[#3F3F46]">
+                  Insured Transit
+                </p>
+              </div>
+            </div>
           </div>
         </motion.div>
 
-        {/* Bottom Quick-Nav & Scroll Cue */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-wrap items-center justify-between gap-4 px-6 md:px-10 lg:px-12">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <Link
-              href="/store"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A]/10 bg-white/85 px-4 py-2 text-[12.5px] font-medium text-[#0A0A0A] backdrop-blur-md transition-colors hover:border-[#0A0A0A] hover:bg-white"
-            >
-              <span>Component Store</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#52525B]" />
-            </Link>
-            <Link
-              href="/gaming-centre"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A]/10 bg-white/85 px-4 py-2 text-[12.5px] font-medium text-[#0A0A0A] backdrop-blur-md transition-colors hover:border-[#0A0A0A] hover:bg-white"
-            >
-              <span>360Hz Gaming Arena</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#52525B]" />
-            </Link>
-            <Link
-              href="/brands"
-              className="hidden items-center gap-1.5 rounded-full border border-[#0A0A0A]/10 bg-white/85 px-4 py-2 text-[12.5px] font-medium text-[#0A0A0A] backdrop-blur-md transition-colors hover:border-[#0A0A0A] hover:bg-white sm:inline-flex"
-            >
-              <span>Partner Brands</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#52525B]" />
-            </Link>
-          </div>
-
+        {/* Bottom Scroll Cue */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-center justify-center px-6 md:px-10 lg:px-12">
           <a
             href="#lineup"
-            className="inline-flex items-center gap-2 rounded-full border border-[#0A0A0A]/10 bg-white/85 px-4 py-2 text-[12.5px] font-medium text-[#0A0A0A] backdrop-blur-md transition-colors hover:border-[#0A0A0A] hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-full border border-[#0A0A0A]/15 bg-white/90 px-4 py-2 text-[12.5px] font-medium text-[#0A0A0A] shadow-sm backdrop-blur-md transition-colors hover:border-[#0A0A0A] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
-            <span>Explore lineup</span>
-            <ArrowDown className="h-3.5 w-3.5 text-[#52525B]" />
+            <span>Scroll to explore</span>
+            <ArrowDown className="h-3.5 w-3.5 text-[#3F3F46]" />
           </a>
         </div>
       </section>
@@ -491,7 +521,7 @@ export default function HomePage() {
       <section
         ref={lineupRef}
         id="lineup"
-        className="border-t border-[#0A0A0A]/[0.08] bg-white py-20 lg:py-24"
+        className="flex min-h-screen flex-col justify-center border-t border-[#0A0A0A]/[0.08] bg-white py-24 lg:py-28"
       >
         <div className="mx-auto w-full max-w-[1600px] px-6 md:px-10 lg:px-12">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
@@ -499,13 +529,13 @@ export default function HomePage() {
               <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#E11D48]">
                 02 // FLAGSHIP LINEUP
               </p>
-              <h2 className="font-display mt-2 text-[clamp(2rem,3.4vw,3.1rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#0A0A0A]">
-                PICK YOUR ARCHITECTURE
+              <h2 className="mt-2 font-sans text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#0A0A0A]">
+                Pick Your Architecture
               </h2>
             </div>
 
-            {/* Interactive Rig Switcher Tabs */}
-            <div className="flex flex-wrap items-center gap-1 rounded-full border border-[#0A0A0A]/10 bg-[#FAFAFA] p-1">
+            {/* Interactive Rig Switcher Tabs — single row on desktop */}
+            <div className="flex shrink-0 flex-wrap items-center gap-1 rounded-full border border-[#0A0A0A]/12 bg-[#FAFAFA] p-1 lg:flex-nowrap">
               {PREBUILDS_DATA.map((rig, idx) => {
                 const active = idx === activeLineupIdx;
                 return (
@@ -513,10 +543,10 @@ export default function HomePage() {
                     key={rig.slug}
                     type="button"
                     onClick={() => setActiveLineupIdx(idx)}
-                    className={`relative cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-[12.5px] font-medium transition-colors ${
+                    className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-[12px] font-semibold transition-colors xl:px-4 ${
                       active
                         ? "text-white"
-                        : "text-[#52525B] hover:text-[#0A0A0A]"
+                        : "text-[#3F3F46] hover:text-[#0A0A0A]"
                     }`}
                   >
                     {active && (
@@ -562,19 +592,19 @@ export default function HomePage() {
                     </span>
                   </div>
 
-                  <h3 className="font-display mt-3 text-[34px] font-extrabold leading-[1.02] tracking-[-0.02em] text-[#0A0A0A] sm:text-[42px]">
+                  <h3 className="mt-3 font-sans text-[32px] font-bold leading-[1.08] tracking-[-0.02em] text-[#0A0A0A] sm:text-[38px]">
                     {activeRig.name}
                   </h3>
 
-                  <p className="mt-3 max-w-[44ch] text-[15px] leading-[1.6] text-[#52525B]">
+                  <p className="mt-3 max-w-[44ch] text-[16px] leading-[1.6] text-[#27272A]">
                     {activeRig.tagline}
                   </p>
 
-                  <div className="mt-6 space-y-2.5 border-y border-[#0A0A0A]/10 py-5">
+                  <div className="mt-6 space-y-2.5 border-y border-[#0A0A0A]/12 py-5">
                     {activeRig.cardSpecs.map((spec) => (
                       <div
                         key={spec}
-                        className="flex items-center gap-2.5 font-mono text-[12.5px] text-[#0A0A0A]"
+                        className="flex items-center gap-2.5 font-sans text-[14.5px] font-medium text-[#18181B]"
                       >
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D48]" />
                         <span>{spec}</span>
@@ -584,11 +614,11 @@ export default function HomePage() {
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <p className="font-mono text-[10px] font-semibold tracking-[0.06em] text-[#71717A]">
-                        STARTING AT
+                      <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#3F3F46]">
+                        STARTING AT (INCL. GST)
                       </p>
-                      <p className="font-display text-[30px] font-extrabold text-[#0A0A0A]">
-                        ${activeRig.basePrice.toLocaleString()}
+                      <p className="font-sans text-[30px] font-bold tracking-[-0.02em] text-[#0A0A0A]">
+                        {formatRigPriceINR(activeRig.slug, activeRig.basePrice)}
                       </p>
                     </div>
 
@@ -613,32 +643,34 @@ export default function HomePage() {
 
             {/* Right Scroll-Linked Parallax Stage */}
             <div className="flex items-center justify-center lg:col-span-7">
-              <motion.div
-                style={
-                  prefersReducedMotion
-                    ? undefined
-                    : { y: lineupPcY, scale: lineupPcScale }
-                }
-                className="relative flex h-[340px] w-full max-w-[560px] items-center justify-center will-change-transform sm:h-[420px] lg:h-[480px]"
-              >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeRig.slug}
-                    initial={{ opacity: 0, scale: 0.94, y: 16 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 1.03, y: -12 }}
-                    transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full w-full"
-                  >
-                    <StudioImage
-                      src={activeRig.image}
-                      alt={activeRig.name}
-                      className="h-full w-full object-contain drop-shadow-[0_32px_52px_rgba(10,10,10,0.16)]"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-                <div className="pointer-events-none absolute -bottom-2 h-8 w-[68%] rounded-full bg-black/15 blur-2xl" />
-              </motion.div>
+              <div className="flex w-full items-center justify-center rounded-3xl border border-[#0A0A0A]/[0.08] bg-[#F5F6F8] p-6 sm:p-10">
+                <motion.div
+                  style={
+                    prefersReducedMotion
+                      ? undefined
+                      : { y: lineupPcY, scale: lineupPcScale }
+                  }
+                  className="relative flex h-[320px] w-full max-w-[520px] items-center justify-center will-change-transform sm:h-[390px] lg:h-[430px]"
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeRig.slug}
+                      initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 1.03, y: -12 }}
+                      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full w-full"
+                    >
+                      <StudioImage
+                        src={activeRig.image}
+                        alt={activeRig.name}
+                        className="h-full w-full object-contain drop-shadow-[0_32px_52px_rgba(10,10,10,0.16)]"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                  <div className="pointer-events-none absolute -bottom-2 h-8 w-[68%] rounded-full bg-black/15 blur-2xl" />
+                </motion.div>
+              </div>
             </div>
           </div>
         </div>
@@ -650,7 +682,7 @@ export default function HomePage() {
       <section
         ref={archRef}
         id="architecture"
-        className="border-t border-[#0A0A0A]/[0.08] bg-gradient-to-b from-[#FAFAFA] to-[#F4F5F7] py-20 lg:py-24"
+        className="flex min-h-screen flex-col justify-center border-t border-[#0A0A0A]/[0.08] bg-gradient-to-b from-[#FAFAFA] to-[#F4F5F7] py-24 lg:py-28"
       >
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-10 px-6 md:px-10 lg:grid-cols-12 lg:gap-12 lg:px-12">
           {/* Left Interactive Spec Accordion */}
@@ -658,14 +690,14 @@ export default function HomePage() {
             <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#E11D48]">
               03 // INTERNAL ARCHITECTURE
             </p>
-            <h2 className="font-display mt-2.5 text-[clamp(2rem,3.3vw,3rem)] font-extrabold leading-[1.03] tracking-[-0.02em] text-[#0A0A0A]">
-              ENGINEERED FROM
+            <h2 className="mt-2.5 font-sans text-[clamp(2rem,3.3vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0A]">
+              Engineered From
               <br />
-              THE INSIDE OUT
+              the Inside Out
             </h2>
-            <p className="mt-3 max-w-[44ch] text-[15px] leading-[1.6] text-[#52525B]">
-              Scroll to sweep the red X-Ray line across the chassis, or select
-              any engineering zone to inspect its exact thermal path.
+            <p className="mt-3 max-w-[44ch] text-[16px] leading-[1.6] text-[#27272A]">
+              Select any engineering zone to inspect its thermal path, airflow
+              channels, and acoustic geometry.
             </p>
 
             <div className="mt-6 space-y-2">
@@ -707,14 +739,14 @@ export default function HomePage() {
                     </div>
                     {active && (
                       <>
-                        <p className="mt-2 pl-7 text-[13px] leading-relaxed text-[#52525B]">
+                        <p className="mt-2 pl-7 text-[14px] leading-relaxed text-[#27272A]">
                           {spec.desc}
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2 pl-7">
                           {spec.pills.map((pill) => (
                             <span
                               key={pill}
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FAFAFA] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0A0A0A] ring-1 ring-[#0A0A0A]/[0.06]"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F5F7] px-2.5 py-1 font-mono text-[11px] font-bold text-[#0A0A0A] ring-1 ring-[#0A0A0A]/10"
                             >
                               <span className="h-1 w-1 rounded-full bg-[#E11D48]" />
                               {pill}
@@ -729,92 +761,91 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right Scroll-Linked X-Ray Laser Wipe Stage */}
+          {/* Right Exploded Architecture Stage */}
           <div className="relative flex flex-col items-center lg:col-span-7">
-            <div className="relative aspect-[4/3] w-full max-w-[680px]">
-              {/* Base Layer: Closed Chassis */}
-              <div className="absolute inset-0">
-                <StudioImage
-                  src="/images/pc-apex.png"
-                  alt="Closed Apex 4K Custom PC"
-                  loading="lazy"
-                  className="h-full w-full object-contain drop-shadow-[0_28px_48px_rgba(10,10,10,0.14)]"
-                />
-              </div>
-
-              {/* Masked Top Layer: Exploded Architecture Revealed by Scroll */}
+            <div
+              className="relative flex w-full items-center justify-center rounded-3xl border border-[#0A0A0A]/[0.08] bg-white p-4 shadow-[0_16px_40px_rgba(10,10,10,0.04)] sm:p-8"
+              style={{
+                backgroundImage:
+                  "radial-gradient(rgba(10,10,10,0.07) 1px, transparent 1px)",
+                backgroundSize: "20px 20px",
+              }}
+            >
               <motion.div
-                style={{ clipPath: explodedClipPath }}
-                className="absolute inset-0 bg-[#F6F7F9]/60 will-change-transform"
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : { y: archPcY, scale: archPcScale }
+                }
+                className="relative aspect-[4/3] w-full max-w-[660px] will-change-transform"
               >
                 <StudioImage
                   src="/images/pc-exploded.png"
                   alt="Exploded 3D Custom PC Architecture"
                   loading="lazy"
-                  className="h-full w-full object-contain drop-shadow-[0_28px_48px_rgba(10,10,10,0.12)]"
+                  className="h-full w-full object-contain drop-shadow-[0_28px_48px_rgba(10,10,10,0.14)]"
                 />
-              </motion.div>
 
-              {/* Surgical Red Laser Line Scanning Across the PC */}
-              <motion.div
-                aria-hidden="true"
-                style={{ left: laserLeft, opacity: laserOpacity }}
-                className="pointer-events-none absolute inset-y-4 z-20 w-[2px] -translate-x-1/2 bg-[#E11D48] shadow-[0_0_16px_rgba(225,29,72,0.65)]"
-              >
-                <span className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#E11D48] px-2 py-0.5 font-mono text-[9px] font-bold text-white">
-                  X-RAY
-                </span>
-              </motion.div>
-
-              {/* Interactive Callout Markers */}
-              <div className="pointer-events-none absolute inset-0 z-30 hidden sm:block">
-                {ARCHITECTURE_SPECS.map((spec, idx) => {
-                  const isSelected = activeSpecIdx === idx;
-                  return (
-                    <div
-                      key={spec.num}
-                      className={`absolute ${spec.dotPos} -translate-x-1/2 -translate-y-1/2`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setActiveSpecIdx(idx)}
-                        aria-label={spec.title}
-                        className={`pointer-events-auto relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-transform ${
-                          isSelected ? "scale-110" : "hover:scale-110"
-                        }`}
+                {/* Interactive Callout Markers with Leader Lines */}
+                <div className="pointer-events-none absolute inset-0 z-30 hidden sm:block">
+                  {ARCHITECTURE_SPECS.map((spec, idx) => {
+                    const isSelected = activeSpecIdx === idx;
+                    const alignLeft = idx === 0 || idx === 2;
+                    return (
+                      <div
+                        key={spec.num}
+                        className={`absolute ${spec.dotPos} -translate-x-1/2 -translate-y-1/2`}
                       >
-                        <span
-                          className={`absolute h-7 w-7 rounded-full transition-colors ${
-                            isSelected ? "bg-[#E11D48]/25" : "bg-white/40"
-                          }`}
-                        />
-                        <span
-                          className={`relative h-3 w-3 rounded-full border-2 border-white shadow-md ${
-                            isSelected ? "bg-[#E11D48]" : "bg-[#0A0A0A]"
-                          }`}
-                        />
-                      </button>
-
-                      {isSelected && (
-                        <div
-                          className={`pointer-events-none absolute top-1/2 whitespace-nowrap -translate-y-1/2 rounded-xl border border-[#0A0A0A]/10 bg-white/95 px-3 py-1.5 shadow-lg backdrop-blur-md ${
-                            idx === 0 || idx === 2 ? "right-9" : "left-9"
+                        <button
+                          type="button"
+                          onClick={() => setActiveSpecIdx(idx)}
+                          aria-label={spec.title}
+                          className={`pointer-events-auto relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-transform ${
+                            isSelected ? "scale-110" : "hover:scale-110"
                           }`}
                         >
-                          <p className="font-mono text-[10px] font-bold text-[#E11D48]">
-                            {spec.num} // ACTIVE
-                          </p>
-                          <p className="text-[12px] font-semibold text-[#0A0A0A]">
-                            {spec.calloutLabel}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                          <span
+                            className={`absolute h-7 w-7 rounded-full transition-colors ${
+                              isSelected
+                                ? "bg-[#E11D48]/25 ring-1 ring-[#E11D48]/40"
+                                : "bg-white/75 shadow-sm"
+                            }`}
+                          />
+                          <span
+                            className={`relative h-3 w-3 rounded-full border-2 border-white shadow-md ${
+                              isSelected ? "bg-[#E11D48]" : "bg-[#0A0A0A]"
+                            }`}
+                          />
+                        </button>
+
+                        {isSelected && (
+                          <div
+                            className={`pointer-events-none absolute top-1/2 flex -translate-y-1/2 items-center ${
+                              alignLeft
+                                ? "right-7 flex-row"
+                                : "left-7 flex-row-reverse"
+                            }`}
+                          >
+                            <div className="whitespace-nowrap rounded-xl border border-[#0A0A0A]/15 bg-white/95 px-3.5 py-2 shadow-[0_12px_28px_rgba(10,10,10,0.12)] backdrop-blur-md">
+                              <p className="font-mono text-[10.5px] font-bold tracking-[0.04em] text-[#E11D48]">
+                                {spec.num} // ACTIVE ZONE
+                              </p>
+                              <p className="mt-0.5 text-[13px] font-semibold text-[#0A0A0A]">
+                                {spec.calloutLabel}
+                              </p>
+                            </div>
+                            <span
+                              aria-hidden="true"
+                              className="h-[1.5px] w-7 bg-[#E11D48]"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </motion.div>
             </div>
-            <div className="-mt-4 h-8 w-3/4 max-w-[460px] rounded-full bg-black/10 blur-3xl" />
           </div>
         </div>
       </section>
@@ -824,7 +855,7 @@ export default function HomePage() {
          =================================================================== */}
       <section
         id="builds"
-        className="border-t border-[#0A0A0A]/[0.08] bg-white py-20 lg:py-24"
+        className="flex min-h-screen flex-col justify-center border-t border-[#0A0A0A]/[0.08] bg-white py-24 lg:py-28"
       >
         <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-10 px-6 md:px-10 lg:px-12">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
@@ -832,8 +863,8 @@ export default function HomePage() {
               <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#E11D48]">
                 04 // SIGNATURE BUILDS
               </p>
-              <h2 className="font-display text-[28px] font-extrabold leading-[1.06] tracking-[-0.02em] text-[#0A0A0A] sm:text-[36px]">
-                CURATED FOR PEAK WORKLOADS
+              <h2 className="font-sans text-[28px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0A] sm:text-[36px]">
+                Curated for Peak Workloads
               </h2>
             </div>
 
@@ -887,7 +918,7 @@ export default function HomePage() {
                   slug={build.slug}
                   id={build.id}
                   name={build.name}
-                  price={`$${build.basePrice.toLocaleString()}`}
+                  price={formatRigPriceINR(build.slug, build.basePrice)}
                   badge={build.badge}
                   flagship={build.flagship}
                   image={build.image}
@@ -898,16 +929,16 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="flex items-center justify-between pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#0A0A0A]/12 pt-5">
             <Link
               href="/configurator"
-              className="text-[13px] font-medium text-[#0A0A0A] transition-opacity hover:opacity-70"
+              className="text-[14px] font-semibold text-[#0A0A0A] underline-offset-4 transition-colors hover:text-[#E11D48] hover:underline"
             >
               Want full control? Launch Blank Configurator →
             </Link>
             <Link
               href="/prebuilds"
-              className="font-mono text-[12px] font-medium text-[#52525B] hover:text-[#0A0A0A]"
+              className="text-[14px] font-semibold text-[#18181B] underline-offset-4 transition-colors hover:text-[#0A0A0A] hover:underline"
             >
               View Full Catalog →
             </Link>
@@ -919,7 +950,7 @@ export default function HomePage() {
           SECTION 05 — WORKSHOP TELEMETRY LAB (Self-Drawing SVG + Live Toggle)
          =================================================================== */}
       <section id="about" className="w-full">
-        <div className="border-t border-[#0A0A0A]/[0.08] bg-[#FAFAFA] py-20 lg:py-24">
+        <div className="flex min-h-[82vh] flex-col justify-center border-t border-[#0A0A0A]/[0.08] bg-[#FAFAFA] py-24 lg:py-28">
           <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 px-6 md:px-10 lg:grid-cols-12 lg:px-12">
             {/* Left Column */}
             <div className="flex flex-col gap-8 lg:col-span-5">
@@ -927,42 +958,40 @@ export default function HomePage() {
                 <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#E11D48]">
                   05 // THE WORKSHOP STANDARD
                 </p>
-                <h2 className="font-display text-[30px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#0A0A0A] sm:text-[36px]">
-                  TESTED TO THE
+                <h2 className="font-sans text-[30px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0A] sm:text-[36px]">
+                  Tested to the Limit
                   <br />
-                  LIMIT BEFORE
-                  <br />
-                  IT SHIPS
+                  Before It Ships
                 </h2>
-                <p className="text-[15px] leading-[1.55] text-[#52525B]">
+                <p className="text-[16px] leading-[1.6] text-[#27272A]">
                   Every GAMERZWORKSHOP system is hand-assembled by a single lead
                   technician, load-tested for 24 continuous hours, and delivered
                   with its own signed thermal &amp; acoustic certification.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-start justify-between gap-6 border-t border-[#0A0A0A]/10 pt-6">
+              <div className="flex flex-wrap items-start justify-between gap-6 border-t border-[#0A0A0A]/12 pt-6">
                 <div>
-                  <p className="font-display text-[22px] font-extrabold text-[#0A0A0A] sm:text-[26px]">
+                  <p className="font-sans text-[24px] font-bold tracking-[-0.02em] text-[#0A0A0A] sm:text-[28px]">
                     24H
                   </p>
-                  <p className="font-mono text-[11px] text-[#52525B]">
+                  <p className="mt-1 font-sans text-[13px] font-semibold text-[#27272A]">
                     Continuous Burn-In
                   </p>
                 </div>
                 <div>
-                  <p className="font-display whitespace-nowrap text-[22px] font-extrabold text-[#0A0A0A] sm:text-[26px]">
+                  <p className="whitespace-nowrap font-sans text-[24px] font-bold tracking-[-0.02em] text-[#0A0A0A] sm:text-[28px]">
                     {currentWorkload.noise}
                   </p>
-                  <p className="font-mono text-[11px] text-[#52525B]">
+                  <p className="mt-1 font-sans text-[13px] font-semibold text-[#27272A]">
                     Live Acoustic Reading
                   </p>
                 </div>
                 <div>
-                  <p className="font-display text-[22px] font-extrabold text-[#0A0A0A] sm:text-[26px]">
+                  <p className="font-sans text-[24px] font-bold tracking-[-0.02em] text-[#0A0A0A] sm:text-[28px]">
                     3-YR
                   </p>
-                  <p className="font-mono text-[11px] text-[#52525B]">
+                  <p className="mt-1 font-sans text-[13px] font-semibold text-[#27272A]">
                     Zero-Downtime Warranty
                   </p>
                 </div>
@@ -1017,41 +1046,43 @@ export default function HomePage() {
               </div>
 
               {/* SVG Thermal Line Chart */}
-              <div className="my-5 rounded-xl border border-[#0A0A0A]/[0.06] bg-[#FAFAFA] p-4">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-medium text-[#52525B]">
+              <div className="my-5 rounded-xl border border-[#0A0A0A]/12 bg-[#F8F9FA] p-4 sm:p-5">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px] font-medium text-[#27272A]">
                   <span>{currentWorkload.note}</span>
                   <div className="flex items-center gap-4">
                     <span className="inline-flex items-center gap-1.5 font-semibold text-[#0A0A0A]">
-                      <span className="h-[2px] w-3 bg-[#E11D48]" />
+                      <span className="h-[3px] w-3.5 rounded-full bg-[#E11D48]" />
                       GPU {currentWorkload.gpuTemp}
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-semibold text-[#0A0A0A]">
-                      <span className="h-[2px] w-3 bg-[#0A0A0A]" />
+                      <span className="h-[3px] w-3.5 rounded-full bg-[#0A0A0A]" />
                       CPU {currentWorkload.cpuTemp}
                     </span>
                   </div>
                 </div>
                 <svg
-                  viewBox="0 0 600 130"
-                  className="h-[130px] w-full overflow-visible"
+                  viewBox="0 0 600 135"
+                  className="h-[145px] w-full overflow-visible"
                   role="img"
                   aria-label="24-hour thermal stability telemetry chart"
                 >
                   {[20, 62, 104].map((y, i) => (
                     <g key={y}>
                       <line
-                        x1="36"
+                        x1="40"
                         y1={y}
                         x2="594"
                         y2={y}
-                        stroke="rgba(10,10,10,0.06)"
+                        stroke="rgba(10,10,10,0.12)"
                         strokeWidth="1"
+                        strokeDasharray={i === 1 ? "4 4" : undefined}
                       />
                       <text
                         x="0"
-                        y={y + 3}
-                        fill="#71717A"
-                        fontSize="10"
+                        y={y + 4}
+                        fill="#3F3F46"
+                        fontSize="11"
+                        fontWeight="600"
                         className="font-mono"
                       >
                         {["80°C", "60°C", "40°C"][i]}
@@ -1066,7 +1097,7 @@ export default function HomePage() {
                     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                     fill="none"
                     stroke="#0A0A0A"
-                    strokeWidth="1.5"
+                    strokeWidth="2.5"
                     strokeLinejoin="round"
                     strokeLinecap="round"
                     points={currentWorkload.cpuPoints}
@@ -1083,7 +1114,7 @@ export default function HomePage() {
                     }}
                     fill="none"
                     stroke="#E11D48"
-                    strokeWidth="2"
+                    strokeWidth="3"
                     strokeLinejoin="round"
                     strokeLinecap="round"
                     points={currentWorkload.gpuPoints}
@@ -1092,10 +1123,11 @@ export default function HomePage() {
                   {["00H", "06H", "12H", "18H", "24H"].map((label, idx) => (
                     <text
                       key={label}
-                      x={36 + idx * 134}
-                      y="124"
-                      fill="#71717A"
-                      fontSize="10"
+                      x={40 + idx * 132}
+                      y="128"
+                      fill="#3F3F46"
+                      fontSize="11"
+                      fontWeight="600"
                       className="font-mono"
                     >
                       {label}
@@ -1104,28 +1136,37 @@ export default function HomePage() {
                 </svg>
               </div>
 
-              <div className="flex flex-col divide-y divide-[#0A0A0A]/[0.06]">
-                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-[13px]">
-                  <span className="font-medium text-[#0A0A0A]">
-                    01 &nbsp; OCCT 24-Hour Full-Load Stability
+              <div className="flex flex-col divide-y divide-[#0A0A0A]/12">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-3 text-[14.5px]">
+                  <span className="font-semibold text-[#0A0A0A]">
+                    <span className="mr-2.5 font-mono text-[12px] font-bold text-[#3F3F46]">
+                      01
+                    </span>
+                    OCCT 24-Hour Full-Load Stability
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-[#E11D48]">
+                  <span className="rounded-md bg-[#E11D48]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#E11D48]">
                     {currentWorkload.status}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-[13px]">
-                  <span className="font-medium text-[#0A0A0A]">
-                    02 &nbsp; Custom Braided Cable &amp; Airflow Audit
+                <div className="flex flex-wrap items-center justify-between gap-2 py-3 text-[14.5px]">
+                  <span className="font-semibold text-[#0A0A0A]">
+                    <span className="mr-2.5 font-mono text-[12px] font-bold text-[#3F3F46]">
+                      02
+                    </span>
+                    Custom Braided Cable &amp; Airflow Audit
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-[#0A0A0A]">
+                  <span className="rounded-md bg-[#E4E4E7] px-2.5 py-1 font-mono text-[11px] font-bold text-[#0A0A0A]">
                     PASS · SIGNED
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-[13px]">
-                  <span className="font-medium text-[#0A0A0A]">
-                    03 &nbsp; Anti-Static Foam-Injected Transit Crate
+                <div className="flex flex-wrap items-center justify-between gap-2 py-3 text-[14.5px]">
+                  <span className="font-semibold text-[#0A0A0A]">
+                    <span className="mr-2.5 font-mono text-[12px] font-bold text-[#3F3F46]">
+                      03
+                    </span>
+                    Anti-Static Foam-Injected Transit Crate
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-[#0A0A0A]">
+                  <span className="rounded-md bg-[#E4E4E7] px-2.5 py-1 font-mono text-[11px] font-bold text-[#0A0A0A]">
                     INSURED · READY
                   </span>
                 </div>
@@ -1137,9 +1178,9 @@ export default function HomePage() {
         {/* Lower Matte-Black Architectural Footer */}
         <footer className="bg-[#0A0A0A] py-14 text-white lg:py-16">
           <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-12 px-6 md:px-10 lg:px-12">
-            <div className="flex flex-col items-start justify-between gap-6 border-b border-white/15 pb-10 lg:flex-row lg:items-center">
-              <h2 className="font-display text-[26px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white sm:text-[34px]">
-                READY TO SPEC YOUR MACHINE?
+            <div className="flex flex-col items-start justify-between gap-6 border-b border-white/15 pb-10 lg:flex-row lg:items-center xl:pr-20">
+              <h2 className="font-sans text-[28px] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[36px]">
+                Ready to spec your machine?
               </h2>
               <Link
                 href="/configurator"
@@ -1163,82 +1204,82 @@ export default function HomePage() {
                     GAMERZWORKSHOP
                   </span>
                 </div>
-                <p className="max-w-[260px] text-[13px] leading-[1.55] text-[#A1A1AA]">
+                <p className="max-w-[280px] text-[14px] leading-[1.6] text-[#F4F4F5]">
                   Architectural custom PCs engineered for silent, sustained
                   performance.
                 </p>
               </div>
 
-              <div className="flex flex-col gap-2.5">
-                <h3 className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#A1A1AA]">
+              <div className="flex flex-col gap-3">
+                <h3 className="font-mono text-[12px] font-bold tracking-[0.06em] text-white">
                   SYSTEMS
                 </h3>
                 <Link
                   href="/configurator"
-                  className="text-[13px] text-[#D4D4D8] hover:text-white"
+                  className="text-[14px] text-[#F4F4F5] transition-colors hover:text-white"
                 >
                   Configurator
                 </Link>
                 <Link
                   href="/prebuilds"
-                  className="text-[13px] text-[#D4D4D8] hover:text-white"
+                  className="text-[14px] text-[#F4F4F5] transition-colors hover:text-white"
                 >
                   Studio Silence
                 </Link>
                 <Link
                   href="/prebuilds"
-                  className="text-[13px] text-[#D4D4D8] hover:text-white"
+                  className="text-[14px] text-[#F4F4F5] transition-colors hover:text-white"
                 >
                   Apex 4K Ultra
                 </Link>
                 <Link
                   href="/prebuilds"
-                  className="text-[13px] text-[#D4D4D8] hover:text-white"
+                  className="text-[14px] text-[#F4F4F5] transition-colors hover:text-white"
                 >
                   Monolith AI
                 </Link>
               </div>
 
-              <div className="flex flex-col gap-2.5">
-                <h3 className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#A1A1AA]">
+              <div className="flex flex-col gap-3">
+                <h3 className="font-mono text-[12px] font-bold tracking-[0.06em] text-white">
                   WORKSHOP
                 </h3>
                 <Link
                   href="/process"
-                  className="text-[13px] text-[#D4D4D8] hover:text-white"
+                  className="text-[14px] text-[#F4F4F5] transition-colors hover:text-white"
                 >
                   Process &amp; Stress Lab
                 </Link>
                 <Link
                   href="/gallery"
-                  className="text-[13px] text-[#D4D4D8] hover:text-white"
+                  className="text-[14px] text-[#F4F4F5] transition-colors hover:text-white"
                 >
                   Client Gallery
                 </Link>
                 <Link
                   href="/about"
-                  className="text-[13px] text-[#D4D4D8] hover:text-white"
+                  className="text-[14px] text-[#F4F4F5] transition-colors hover:text-white"
                 >
                   About &amp; Reviews
                 </Link>
                 <Link
                   href="/support"
-                  className="text-[13px] text-[#D4D4D8] hover:text-white"
+                  className="text-[14px] text-[#F4F4F5] transition-colors hover:text-white"
                 >
                   Support &amp; Warranty
                 </Link>
               </div>
 
-              <div className="flex flex-col gap-2.5">
-                <h3 className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#A1A1AA]">
+              <div className="flex flex-col gap-3">
+                <h3 className="font-mono text-[12px] font-bold tracking-[0.06em] text-white">
                   VISIT &amp; CONTACT
                 </h3>
-                <p className="text-[13px] leading-[1.55] text-[#D4D4D8]">
+                <p className="text-[14px] leading-[1.6] text-[#F4F4F5]">
                   {WORKSHOP_INFO.address}
                 </p>
                 <a
                   href={WORKSHOP_INFO.phoneHref}
-                  className="font-mono text-[13px] font-semibold text-white hover:text-[#E11D48]"
+                  className="font-mono text-[14px] font-bold text-white transition-colors hover:text-[#E11D48]"
                 >
                   {WORKSHOP_INFO.phoneDisplay}
                 </a>
@@ -1246,21 +1287,21 @@ export default function HomePage() {
                   href={`https://wa.me/${WORKSHOP_INFO.whatsappNumber}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[13px] text-[#D4D4D8] hover:text-white"
+                  className="text-[14px] text-[#F4F4F5] transition-colors hover:text-white"
                 >
                   WhatsApp Concierge ↗
                 </a>
-                <p className="font-mono text-[11px] text-[#A1A1AA]">
+                <p className="font-mono text-[12.5px] text-[#E4E4E7]">
                   {WORKSHOP_INFO.hours}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
-              <p className="font-mono text-[11px] text-[#A1A1AA]">
+            <div className="flex flex-col items-start justify-between gap-2 border-t border-white/20 pt-6 sm:flex-row sm:items-center">
+              <p className="font-mono text-[12.5px] text-[#F4F4F5]">
                 © 2026 GAMERZWORKSHOP. ALL RIGHTS RESERVED.
               </p>
-              <p className="font-mono text-[12px] text-[#A1A1AA]">
+              <p className="font-mono text-[13px] font-semibold text-white">
                 <span className="font-bold text-[#E11D48]">05</span> / 05
               </p>
             </div>
