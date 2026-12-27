@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build output
+.next/
+out/
+build/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables (keep .env.example)
+.env
+.env*.local
+
+# Logs & OS junk
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.pem
+
+# Agent & skill files
+.agents/
+skills-lock.json
+AGENTS.md
+**/__pycache__/
+*.pyc
+
+# Local design & raw video source files
+Design/
+*.mp4

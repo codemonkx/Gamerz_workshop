@@ -1,0 +1,47 @@
+{
+  "name": "gamerzworkshop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "db:seed": "tsx db/seed.ts",
+    "frames:extract": "rm -f public/frames/pc-explode/frame_*.webp && mkdir -p public/frames/pc-explode && ffmpeg -y -i pc-explode.mp4 -vf \"fps=5,scale=1080:-1\" -c:v libwebp -q:v 82 public/frames/pc-explode/frame_%03d.webp"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.0.0",
+    "@react-three/fiber": "^9.0.0",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "framer-motion": "^15.0.2",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lenis": "^1.3.32",
+    "lucide-react": "^0.475.0",
+    "next": "^16.0.0",
+    "next-view-transitions": "^0.3.5",
+    "pg": "^8.23.1",
+    "react": "^19.0.0",
+    "react-day-picker": "^10.0.3",
+    "react-dom": "^19.0.0",
+    "three": "^0.173.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.1.0",
+    "@gltf-transform/extensions": "^4.1.0",
+    "@gltf-transform/functions": "^4.1.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.173.0",
+    "draco3dgltf": "^1.5.7",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.0"
+  }
+}

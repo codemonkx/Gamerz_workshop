@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-syne), "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #0e0f12;
+  --color-muted: #52525b;
+  --color-red-accent: #e60000;
+  --color-studio-top: #f2f4f7;
+  --color-studio-floor: #e8ebef;
+}
+
+:root {
+  --bg-top: #f2f4f7;
+  --bg-mid: #ffffff;
+  --bg-floor: #e8ebef;
+  --ink: #0e0f12;
+  --muted: #52525b;
+  --accent-red: #e60000;
+}
+
+@layer base {
+  html {
+    background-color: #f2f4f7;
+    color: #0e0f12;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0e0f12;
+    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-syne), "Syne", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.studio-cyclorama {
+  background: linear-gradient(180deg, #f2f4f7 0%, #ffffff 55%, #e8ebef 100%);
+}
+
+.studio-cyclorama-reverse {
+  background: linear-gradient(180deg, #e8ebef 0%, #ffffff 50%, #f2f4f7 100%);
+}
+
+.frosted-pill {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(14, 15, 18, 0.08);
+  box-shadow: 0 8px 24px -4px rgba(14, 15, 18, 0.06);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2f4f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 15, 18, 0.22);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0e0f12;
+}
+
+/* Keep the floating navbar pinned cleanly above transitions */
+::view-transition-group(main-navbar) {
+  z-index: 9999;
+  animation: none;
+}
+
+/* Smooth Apple/Porsche flight for the PC image */
+::view-transition-group(*) {
+  animation-duration: 0.48s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Prevent any stretching or squashing on the flying PC image */
+::view-transition-old(*),
+::view-transition-new(*) {
+  object-fit: contain;
+}
+
+/* Pure, jitter-free studio crossfade for page backgrounds */
+::view-transition-old(root) {
+  animation: gw-fade-out 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+::view-transition-new(root) {
+  animation: gw-fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gw-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes gw-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+::selection {
+  background-color: #0E0F12;
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
