@@ -496,27 +496,29 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          3. HARDWARE CRAFT — Pure White Gallery (Single-Frame Showcase)
+          3. HARDWARE CRAFT — Pure White Gallery (Full-Frame Balanced Scale)
          ===================================================================== */}
       <section
         id="craft"
-        className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-white pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-12"
+        className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-white pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-12 lg:pt-24"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-12">
-          <div className="flex flex-col items-start justify-between gap-4 pb-8 sm:flex-row sm:items-end lg:pb-10">
-            <h2 className="max-w-[20ch] text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B]">
-              Built from parts that outlast the trend.
-            </h2>
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 md:px-10 lg:px-12">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="max-w-[20ch] text-[clamp(2.2rem,3.6vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0A0A0B]">
+                Built from parts that outlast the trend.
+              </h2>
+            </div>
             <Link
               href="/brands"
-              className="inline-flex shrink-0 items-center gap-1.5 border-b border-[#0A0A0B]/30 pb-1 text-[14px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
+              className="inline-flex shrink-0 items-center gap-1.5 border-b border-[#0A0A0B]/35 pb-1 text-[14px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
             >
               Authorized partner brands
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-3 lg:gap-9">
+          <div className="mt-8 grid flex-1 min-h-0 grid-cols-1 gap-7 md:grid-cols-3 lg:gap-9">
             {COMPONENT_CRAFT.map((item, idx) => (
               <motion.article
                 key={item.label}
@@ -528,9 +530,9 @@ export default function HomePage() {
                   delay: idx * 0.07,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex flex-col"
+                className="group flex min-h-0 flex-col"
               >
-                <div className="aspect-[4/3] max-h-[38vh] w-full overflow-hidden rounded-2xl bg-[#ECEFF2]">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#ECEFF2] md:aspect-auto md:flex-1 md:min-h-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.image}
@@ -540,15 +542,17 @@ export default function HomePage() {
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
-                <p className="mt-4 text-[12.5px] font-semibold text-[#DC1F3B]">
-                  {item.label}
-                </p>
-                <h3 className="mt-1 text-[19px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0A0A0B] lg:text-[20px]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[14px] leading-[1.55] text-[#3F3F46] lg:text-[14.5px]">
-                  {item.detail}
-                </p>
+                <div className="shrink-0 pt-5">
+                  <p className="text-[12.5px] font-semibold text-[#DC1F3B]">
+                    {item.label}
+                  </p>
+                  <h3 className="mt-1 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0A0A0B] lg:text-[22px]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[14.5px] leading-[1.55] text-[#3F3F46]">
+                    {item.detail}
+                  </p>
+                </div>
               </motion.article>
             ))}
           </div>
@@ -556,16 +560,16 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          4. INTERACTIVE SYSTEMS STAGE — Single-Frame Floating Cutout
+          4. INTERACTIVE SYSTEMS STAGE — Full-Frame Floating Cutout
          ===================================================================== */}
       <section
         id="lineup"
-        className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#F5F6F8] pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-12"
+        className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#F5F6F8] pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-10 lg:pt-24"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-12">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 md:px-10 lg:px-12">
           {/* Header + Clean Single-Row Underlined Selector */}
-          <div className="flex flex-col items-start justify-between gap-5 border-b border-[#0A0A0B]/12 pb-5 lg:flex-row lg:items-end lg:pb-0">
-            <h2 className="text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B] lg:pb-5">
+          <div className="flex shrink-0 flex-col items-start justify-between gap-5 border-b border-[#0A0A0B]/12 pb-5 lg:flex-row lg:items-end lg:pb-0">
+            <h2 className="text-[clamp(2.2rem,3.6vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0A0A0B] lg:pb-5">
               Pick your architecture.
             </h2>
 
@@ -577,7 +581,7 @@ export default function HomePage() {
                     key={rig.slug}
                     type="button"
                     onClick={() => setActiveRigIdx(idx)}
-                    className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-3 text-[13.5px] font-medium transition-colors lg:pb-5 ${
+                    className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-3 text-[14px] font-medium transition-colors lg:pb-5 ${
                       active
                         ? "font-semibold text-[#0A0A0B]"
                         : "text-[#52525B] hover:text-[#0A0A0B]"
@@ -601,8 +605,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-14">
-            {/* Left Clean Editorial Specs — Zero Nested Boxes */}
+          <div className="mt-6 grid min-h-0 flex-1 grid-cols-1 items-center gap-10 lg:mt-8 lg:grid-cols-12 lg:gap-14">
+            {/* Left Clean Editorial Specs */}
             <div className="lg:col-span-5">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -612,22 +616,22 @@ export default function HomePage() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <p className="font-mono text-[12px] font-semibold text-[#DC1F3B]">
+                  <p className="font-mono text-[12.5px] font-semibold text-[#DC1F3B]">
                     {activeRig.id}
                   </p>
-                  <h3 className="mt-2 text-[clamp(1.85rem,2.8vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0B]">
+                  <h3 className="mt-2.5 text-[clamp(2rem,3vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#0A0A0B]">
                     {activeRig.name}
                   </h3>
-                  <p className="mt-3 max-w-[42ch] text-[15px] leading-[1.55] text-[#3F3F46]">
+                  <p className="mt-3.5 max-w-[42ch] text-[16px] leading-[1.6] text-[#3F3F46]">
                     {activeRig.tagline}
                   </p>
 
                   {/* Hairline Spec Ledger */}
-                  <dl className="mt-6 divide-y divide-[#0A0A0B]/10 border-y border-[#0A0A0B]/10">
+                  <dl className="mt-7 divide-y divide-[#0A0A0B]/10 border-y border-[#0A0A0B]/10">
                     {activeRig.cardSpecs.map((spec, i) => (
                       <div
                         key={spec}
-                        className="flex items-center justify-between gap-4 py-3 text-[14px]"
+                        className="flex items-center justify-between gap-4 py-3.5 text-[14.5px]"
                       >
                         <dt className="text-[#52525B]">
                           {i === 0 ? "Compute" : "Memory & cooling"}
@@ -637,14 +641,14 @@ export default function HomePage() {
                         </dd>
                       </div>
                     ))}
-                    <div className="flex items-center justify-between gap-4 py-3 text-[14px]">
+                    <div className="flex items-center justify-between gap-4 py-3.5 text-[14.5px]">
                       <dt className="text-[#52525B]">Acoustics / thermal</dt>
                       <dd className="font-semibold text-[#0A0A0B] tabular-nums">
                         {activeRig.acousticDba} dBA · {activeRig.peakTempC}°C
                         peak
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between gap-4 py-3 text-[14px]">
+                    <div className="flex items-center justify-between gap-4 py-3.5 text-[14.5px]">
                       <dt className="text-[#52525B]">Power envelope</dt>
                       <dd className="font-semibold text-[#0A0A0B] tabular-nums">
                         {activeRig.powerDrawW}W sustained
@@ -653,12 +657,12 @@ export default function HomePage() {
                   </dl>
 
                   {/* Price & Actions */}
-                  <div className="mt-7 flex flex-wrap items-end justify-between gap-5">
+                  <div className="mt-8 flex flex-wrap items-end justify-between gap-5">
                     <div>
-                      <p className="text-[12px] font-medium text-[#52525B]">
+                      <p className="text-[12.5px] font-medium text-[#52525B]">
                         Starting at, incl. GST
                       </p>
-                      <p className="mt-0.5 text-[32px] font-bold leading-none tracking-[-0.03em] text-[#0A0A0B] tabular-nums">
+                      <p className="mt-0.5 text-[36px] font-bold leading-none tracking-[-0.03em] text-[#0A0A0B] tabular-nums">
                         {formatINR(activeRig.slug, activeRig.basePrice)}
                       </p>
                     </div>
@@ -666,7 +670,7 @@ export default function HomePage() {
                     <div className="flex flex-wrap items-center gap-4">
                       <Link
                         href={`/prebuilds/${activeRig.slug}`}
-                        className="inline-flex h-11 items-center justify-center rounded-full bg-[#0A0A0B] px-6 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]"
+                        className="inline-flex h-12 items-center justify-center rounded-full bg-[#0A0A0B] px-7 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]"
                       >
                         Inspect build
                       </Link>
@@ -682,11 +686,11 @@ export default function HomePage() {
               </AnimatePresence>
             </div>
 
-            {/* Right Frameless Floating Cutout — Scaled to Always Fit One Frame */}
-            <div className="relative flex h-[340px] items-center justify-center sm:h-[420px] lg:col-span-7 lg:h-[min(56vh,480px)]">
+            {/* Right Frameless Floating Cutout — Fills Full Vertical Height */}
+            <div className="relative flex h-[360px] min-h-0 items-center justify-center sm:h-[440px] lg:col-span-7 lg:h-full lg:max-h-[68vh]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-12 bottom-4 h-10 rounded-full bg-black/15 blur-3xl"
+                className="pointer-events-none absolute inset-x-12 bottom-3 h-12 rounded-full bg-black/15 blur-3xl"
               />
               <AnimatePresence mode="wait">
                 <motion.div
@@ -707,7 +711,7 @@ export default function HomePage() {
                     alt={activeRig.name}
                     loading="lazy"
                     decoding="async"
-                    className="max-h-full w-full object-contain drop-shadow-[0_28px_44px_rgba(10,10,11,0.18)]"
+                    className="max-h-full w-full object-contain drop-shadow-[0_32px_50px_rgba(10,10,11,0.2)]"
                   />
                 </motion.div>
               </AnimatePresence>
@@ -717,16 +721,16 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          5. FULL LINEUP — Single-Frame 4-Tile Studio Grid on Pure White
+          5. FULL LINEUP — Full-Frame 4-Tile Studio Grid on Pure White
          ===================================================================== */}
       <section
         id="builds"
-        className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-white pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-12"
+        className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-white pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-10 lg:pt-24"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-12">
-          <div className="flex flex-col items-start justify-between gap-5 pb-8 lg:flex-row lg:items-end lg:pb-9">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 md:px-10 lg:px-12">
+          <div className="flex shrink-0 flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
             <div>
-              <h2 className="text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0B]">
+              <h2 className="text-[clamp(2.2rem,3.6vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0A0A0B]">
                 Signature lineup.
               </h2>
               <p className="mt-2 text-[15.5px] text-[#3F3F46]">
@@ -742,7 +746,7 @@ export default function HomePage() {
                     key={tab}
                     type="button"
                     onClick={() => setActiveFilter(tab)}
-                    className={`relative cursor-pointer whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors ${
+                    className={`relative cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
                       isActive
                         ? "text-white"
                         : "text-[#3F3F46] hover:text-[#0A0A0B]"
@@ -766,15 +770,15 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-7 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid min-h-0 flex-1 grid-cols-1 gap-x-7 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {visibleBuilds.map((build) => (
               <Link
                 key={build.slug}
                 href={`/prebuilds/${build.slug}`}
                 prefetch={true}
-                className="group flex h-full flex-col"
+                className="group flex h-full min-h-0 flex-col"
               >
-                <div className="relative flex h-[270px] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F3F4F6] p-6 transition-colors duration-300 group-hover:bg-[#EAECEF] lg:h-[min(37vh,300px)]">
+                <div className="relative flex h-[280px] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F3F4F6] p-6 transition-colors duration-300 group-hover:bg-[#EAECEF] lg:h-auto lg:flex-1 lg:min-h-0">
                   {build.flagship && (
                     <span className="absolute left-3.5 top-3.5 rounded-full bg-[#DC1F3B] px-2.5 py-0.5 text-[11px] font-semibold text-white">
                       Flagship
@@ -790,22 +794,22 @@ export default function HomePage() {
                     loading="lazy"
                     decoding="async"
                     style={{ viewTransitionName: `pc-hero-${build.slug}` }}
-                    className="h-full max-h-[84%] w-full object-contain drop-shadow-[0_18px_24px_rgba(10,10,11,0.16)]"
+                    className="h-full max-h-[86%] w-full object-contain drop-shadow-[0_22px_30px_rgba(10,10,11,0.18)]"
                   />
                 </div>
 
-                <div className="mt-4 flex flex-1 flex-col justify-between">
+                <div className="mt-4 flex shrink-0 flex-col justify-between">
                   <div>
-                    <h3 className="text-[18px] font-semibold tracking-[-0.02em] text-[#0A0A0B] transition-colors group-hover:text-[#DC1F3B]">
+                    <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-[#0A0A0B] transition-colors group-hover:text-[#DC1F3B]">
                       {build.name}
                     </h3>
-                    <p className="mt-1 text-[13.5px] leading-[1.5] text-[#52525B]">
+                    <p className="mt-1 text-[13.5px] leading-[1.45] text-[#52525B]">
                       {build.cardSpecs[0]}
                     </p>
                   </div>
 
-                  <div className="mt-3.5 flex items-center justify-between border-t border-[#0A0A0B]/10 pt-3">
-                    <span className="text-[17.5px] font-bold tracking-[-0.02em] text-[#0A0A0B] tabular-nums">
+                  <div className="mt-3 flex items-center justify-between border-t border-[#0A0A0B]/10 pt-3">
+                    <span className="text-[18px] font-bold tracking-[-0.02em] text-[#0A0A0B] tabular-nums">
                       {formatINR(build.slug, build.basePrice)}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0A0A0B]">
@@ -817,75 +821,106 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+
+          <div className="mt-7 flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-[#0A0A0B]/10 pt-4">
+            <p className="text-[14px] text-[#3F3F46]">
+              Every build ships with full GST invoice, 3-year warranty, and
+              insured pan-India delivery.
+            </p>
+            <div className="flex items-center gap-5">
+              <Link
+                href="/configurator"
+                className="text-[14px] font-semibold text-[#0A0A0B] underline-offset-4 hover:text-[#DC1F3B] hover:underline"
+              >
+                Launch blank configurator
+              </Link>
+              <Link
+                href="/prebuilds"
+                className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#0A0A0B] underline-offset-4 hover:text-[#DC1F3B] hover:underline"
+              >
+                View all prebuilds
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* =====================================================================
-          6. THE WORKSHOP — Dedicated Single-Frame Craft Story
+          6. THE WORKSHOP — Full-Frame Craft Story
          ===================================================================== */}
       <section
         id="workshop"
-        className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#F5F6F8] pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-12"
+        className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#F5F6F8] pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-12 lg:pt-24"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-12">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="overflow-hidden rounded-2xl bg-[#E4E7EB] lg:col-span-7">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 items-center px-6 md:px-10 lg:px-12">
+          <div className="grid h-full max-h-[76vh] w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="h-full overflow-hidden rounded-2xl bg-[#E4E7EB] lg:col-span-7">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/workshop-bench.png"
                 alt="GAMERZWORKSHOP assembly bench with custom anodized PC chassis and sleeved cables"
                 loading="lazy"
                 decoding="async"
-                className="aspect-[3/2] max-h-[66vh] w-full object-cover"
+                className="aspect-[3/2] h-full w-full object-cover lg:aspect-auto"
               />
             </div>
 
-            <div className="lg:col-span-5">
-              <p className="text-[13px] font-semibold text-[#DC1F3B]">
-                Gaya, Bihar · Single-Technician Studio
-              </p>
-              <h2 className="mt-3 text-[clamp(2rem,3.3vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0B]">
-                One bench. One pair of hands. Zero assembly line.
-              </h2>
-              <p className="mt-4 text-[15.5px] leading-[1.6] text-[#3F3F46]">
-                Every build begins with individual part inspection and ends with
-                hand-combed cabling, BIOS memory tuning, and a signed 24-hour
-                thermal sheet before it leaves our studio.
-              </p>
+            <div className="flex flex-col justify-between lg:col-span-5 lg:py-4">
+              <div>
+                <p className="text-[13px] font-semibold text-[#DC1F3B]">
+                  Gaya, Bihar · Single-Technician Studio
+                </p>
+                <h2 className="mt-3 text-[clamp(2.1rem,3.5vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#0A0A0B]">
+                  One bench. One pair of hands. Zero assembly line.
+                </h2>
+                <p className="mt-5 text-[16px] leading-[1.6] text-[#3F3F46]">
+                  Every build begins with individual part inspection and ends
+                  with hand-combed cabling, BIOS memory tuning, and a signed
+                  24-hour thermal sheet before it leaves our studio.
+                </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-8 border-t border-[#0A0A0B]/12 pt-5">
-                <div>
-                  <p className="text-[22px] font-bold text-[#0A0A0B] tabular-nums">
-                    4.9 ★
-                  </p>
-                  <p className="text-[13px] text-[#52525B]">
-                    71+ Google reviews
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[22px] font-bold text-[#0A0A0B] tabular-nums">
-                    6–8h
-                  </p>
-                  <p className="text-[13px] text-[#52525B]">
-                    Hand assembly per rig
-                  </p>
+                <div className="mt-8 grid grid-cols-2 gap-6 border-y border-[#0A0A0B]/12 py-6">
+                  <div>
+                    <p className="text-[26px] font-bold text-[#0A0A0B] tabular-nums">
+                      4.9 ★
+                    </p>
+                    <p className="text-[13.5px] text-[#52525B]">
+                      71+ Google reviews
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[26px] font-bold text-[#0A0A0B] tabular-nums">
+                      6–8h
+                    </p>
+                    <p className="text-[13.5px] text-[#52525B]">
+                      Hand assembly per rig
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-5">
-                <Link
-                  href="/process"
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-[#0A0A0B] px-6 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]"
-                >
-                  See our process
-                </Link>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-1.5 border-b border-[#0A0A0B]/30 pb-0.5 text-[14px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
-                >
-                  Visit the workshop
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
+              <div className="mt-8">
+                <p className="text-[13.5px] leading-[1.55] text-[#52525B]">
+                  {WORKSHOP_INFO.address}
+                  <br />
+                  {WORKSHOP_INFO.hours}
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-5">
+                  <Link
+                    href="/process"
+                    className="inline-flex h-12 items-center justify-center rounded-full bg-[#0A0A0B] px-7 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]"
+                  >
+                    See our process
+                  </Link>
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-1.5 border-b border-[#0A0A0B]/35 pb-0.5 text-[14px] font-semibold text-[#0A0A0B] transition-colors hover:border-[#DC1F3B] hover:text-[#DC1F3B]"
+                  >
+                    Visit the workshop
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -893,19 +928,19 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          7. 24-HOUR TELEMETRY LAB — Dedicated Single-Frame White Showcase
+          7. 24-HOUR TELEMETRY LAB — Full-Frame Pure White Showcase
          ===================================================================== */}
       <section
         id="telemetry"
-        className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-white pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-12"
+        className="flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-white pb-10 pt-24 lg:h-[100svh] lg:max-h-[960px] lg:pb-12 lg:pt-24"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-12">
-          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 md:px-10 lg:px-12">
+          <div className="flex shrink-0 flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
             <div>
-              <h2 className="text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A0A0B]">
+              <h2 className="text-[clamp(2.2rem,3.6vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0A0A0B]">
                 24 hours under full load.
               </h2>
-              <p className="mt-2.5 max-w-[52ch] text-[15.5px] leading-[1.55] text-[#3F3F46]">
+              <p className="mt-2.5 max-w-[56ch] text-[16px] leading-[1.55] text-[#3F3F46]">
                 {workload.note}
               </p>
             </div>
@@ -944,14 +979,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Clean Chart + Live Metrics */}
-          <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-14">
-            <div className="rounded-2xl bg-[#F5F6F8] p-6 sm:p-8 lg:col-span-8">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-                <span className="font-mono text-[12px] font-semibold text-[#52525B]">
+          {/* Full-Height Chart + Right Metrics */}
+          <div className="mt-8 grid min-h-0 flex-1 grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col justify-between rounded-2xl bg-[#F5F6F8] p-6 sm:p-8 lg:col-span-8">
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-4">
+                <span className="font-mono text-[12.5px] font-semibold text-[#52525B]">
                   Unit #GW-0942 · Continuous Thermal Log
                 </span>
-                <div className="flex items-center gap-5 text-[13px] font-semibold text-[#0A0A0B]">
+                <div className="flex items-center gap-5 text-[13.5px] font-semibold text-[#0A0A0B]">
                   <span className="inline-flex items-center gap-2">
                     <span className="h-[3px] w-4 rounded-full bg-[#DC1F3B]" />
                     GPU {workload.gpuTemp}
@@ -965,7 +1000,8 @@ export default function HomePage() {
 
               <svg
                 viewBox="0 0 680 185"
-                className="h-[min(32vh,220px)] w-full overflow-visible"
+                className="mt-6 min-h-[200px] w-full flex-1 overflow-visible"
+                preserveAspectRatio="xMidYMid meet"
                 role="img"
                 aria-label="24-hour thermal stability telemetry chart"
               >
@@ -1061,46 +1097,61 @@ export default function HomePage() {
               </svg>
             </div>
 
-            <div className="lg:col-span-4">
-              <div className="grid grid-cols-2 gap-6 border-b border-[#0A0A0B]/12 pb-6">
-                <div>
-                  <p className="text-[30px] font-bold tracking-[-0.025em] text-[#0A0A0B] tabular-nums">
-                    {workload.noise}
-                  </p>
-                  <p className="mt-1 text-[13.5px] text-[#52525B]">
-                    Acoustic level
-                  </p>
+            <div className="flex flex-col justify-between rounded-2xl bg-[#F5F6F8] p-6 sm:p-8 lg:col-span-4">
+              <div>
+                <p className="font-mono text-[12px] font-semibold text-[#DC1F3B]">
+                  Live certification readout
+                </p>
+                <div className="mt-6 grid grid-cols-2 gap-6 border-b border-[#0A0A0B]/12 pb-6">
+                  <div>
+                    <p className="text-[32px] font-bold tracking-[-0.025em] text-[#0A0A0B] tabular-nums">
+                      {workload.noise}
+                    </p>
+                    <p className="mt-1 text-[13.5px] text-[#52525B]">
+                      Acoustic level
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[32px] font-bold tracking-[-0.025em] text-[#0A0A0B] tabular-nums">
+                      {workload.power}
+                    </p>
+                    <p className="mt-1 text-[13.5px] text-[#52525B]">
+                      Sustained draw
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[30px] font-bold tracking-[-0.025em] text-[#0A0A0B] tabular-nums">
-                    {workload.power}
-                  </p>
-                  <p className="mt-1 text-[13.5px] text-[#52525B]">
-                    Sustained draw
-                  </p>
-                </div>
+
+                <ul className="mt-6 space-y-5">
+                  <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
+                    <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
+                    <span>
+                      <strong>OCCT stability:</strong> {workload.status}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
+                    <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
+                    <span>
+                      <strong>Cable &amp; airflow sign-off</strong> included
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
+                    <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
+                    <span>
+                      <strong>Foam-injected insured crate</strong> pan-India
+                    </span>
+                  </li>
+                </ul>
               </div>
 
-              <ul className="mt-6 space-y-4">
-                <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
-                  <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
-                  <span>
-                    <strong>OCCT stability:</strong> {workload.status}
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
-                  <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
-                  <span>
-                    <strong>Cable &amp; airflow sign-off</strong> included
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-[15px] text-[#0A0A0B]">
-                  <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#DC1F3B]" />
-                  <span>
-                    <strong>Foam-injected insured crate</strong> pan-India
-                  </span>
-                </li>
-              </ul>
+              <div className="mt-8 border-t border-[#0A0A0B]/12 pt-5">
+                <Link
+                  href="/benchmarks"
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0A0A0B] hover:text-[#DC1F3B]"
+                >
+                  Explore full benchmark lab
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
