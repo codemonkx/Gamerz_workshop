@@ -110,7 +110,7 @@ export default function PrebuildDetailPage() {
     doc.setFontSize(9);
     doc.setTextColor(212, 212, 216);
     doc.text(
-      `${model.id}  |  CONFIGURED TOTAL: $${totalPrice.toLocaleString()}  |  ${totalWatts}W`,
+      `${model.id}  |  PRICING: CONTACT FOR LATEST QUOTE  |  ${totalWatts}W`,
       40,
       58
     );
@@ -156,7 +156,7 @@ export default function PrebuildDetailPage() {
       `*${WORKSHOP_INFO.name} — ${model.name} Reservation*`,
       `Name: ${clientName || "Customer"}`,
       `Contact: ${clientContact || "N/A"}`,
-      `Configured Total: $${totalPrice.toLocaleString()} (${totalWatts}W est.)`,
+      `Estimated Power: ${totalWatts}W (Contact for latest market pricing)`,
       "",
       "*Selected Configuration:*",
       ...liveSpecs.map((s) => `• ${s.label}: ${s.part}`),
@@ -345,11 +345,11 @@ export default function PrebuildDetailPage() {
               className="mt-8 flex flex-wrap items-center gap-4"
             >
               <div className="mr-2">
-                <p className="font-display text-[28px] font-extrabold leading-none text-[#0E0F12]">
-                  From ${model.basePrice.toLocaleString()}
+                <p className="font-sans text-[22px] font-bold leading-none text-[#0E0F12]">
+                  Contact for latest price
                 </p>
-                <p className="mt-1 font-mono text-[11px] text-[#52525B]">
-                  Ships in 5–7 Days
+                <p className="mt-1.5 font-mono text-[11px] text-[#52525B]">
+                  Market pricing · Ships in 5–7 Days
                 </p>
               </div>
 
@@ -827,12 +827,8 @@ export default function PrebuildDetailPage() {
                                 {opt.detail}
                               </p>
                             </div>
-                            <span className="shrink-0 text-[14px] font-medium text-[#0E0F12]">
-                              {opt.delta === 0
-                                ? "Included"
-                                : opt.delta > 0
-                                  ? `+$${opt.delta.toLocaleString()}`
-                                  : `-$${Math.abs(opt.delta).toLocaleString()}`}
+                            <span className="shrink-0 text-[13px] font-medium text-[#3F3F46]">
+                              {opt.delta === 0 ? "Standard" : "Ask for price"}
                             </span>
                           </button>
                         );
@@ -926,11 +922,11 @@ export default function PrebuildDetailPage() {
       >
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-6 py-4">
           <div>
-            <p className="font-display text-[24px] font-extrabold leading-none text-[#0E0F12]">
-              ${totalPrice.toLocaleString()}
+            <p className="font-sans text-[20px] font-bold leading-none text-[#0E0F12]">
+              Contact for latest price
             </p>
             <p className="mt-1 text-[12px] text-[#52525B]">
-              {totalWatts}W Est. Draw · Ships in 5–7 Days
+              Prices may vary · {totalWatts}W Est. Draw · Ships in 5–7 Days
             </p>
           </div>
 
@@ -981,9 +977,8 @@ export default function PrebuildDetailPage() {
                   {model.name} QUEUED
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.55] text-[#52525B]">
-                  Our lead builder will confirm stock allocation and delivery
-                  scheduling for your ${totalPrice.toLocaleString()} build
-                  shortly.
+                  Our lead builder will confirm stock allocation, latest market
+                  pricing, and delivery scheduling for your build shortly.
                 </p>
                 <button
                   type="button"
@@ -1003,7 +998,7 @@ export default function PrebuildDetailPage() {
               >
                 <div>
                   <p className="font-mono text-[11px] font-bold tracking-[0.08em] text-[#E60000]">
-                    {model.id} // ${totalPrice.toLocaleString()}
+                    {model.id} // QUOTE ON REQUEST
                   </p>
                   <h3 className="font-display text-[22px] font-extrabold text-[#0E0F12]">
                     RESERVE &amp; DISCUSS BUILD
